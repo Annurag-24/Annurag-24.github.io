@@ -82,3 +82,5 @@
   }
 }
 .crab-still * { animation: none !important; }
+/* Repeat visits in a session skip the loader before first paint. */
+[data-intro="skip"] #intro-loader { display: none; }

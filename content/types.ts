@@ -55,3 +55,8 @@ export type SideRole = {
   detail: string;
   period: string;
 };
+
+export type Faq = {
+  question: string;
+  answer: string;
+};

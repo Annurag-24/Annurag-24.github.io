@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { site } from "@/content/profile";
+import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { profile, site } from "@/content/profile";
 import "./globals.css";
 
 // Self-hosted from @fontsource so builds never depend on a font CDN.
@@ -26,19 +28,42 @@ const figtree = localFont({
   ],
 });
 
+const shareTitle = "Anurag Singh: apps for every screen, teams that ship them";
+const shareDescription =
+  "Senior Software Engineer and Module Lead in Mumbai. Flutter, React Native, native mobile and React, across FinTech, HealthTech and supply chain.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  authors: [{ name: "Anurag Singh" }],
+  applicationName: site.name,
+  authors: [{ name: profile.name, url: site.url }],
+  creator: profile.name,
+  publisher: profile.name,
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: "Anurag Singh: apps for every screen, teams that ship them",
-    description: "Senior Software Engineer and Module Lead. Flutter, React Native, native mobile and React, across FinTech, HealthTech and supply chain.",
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: site.name,
+    locale: site.locale,
+    title: shareTitle,
+    description: shareDescription,
+    firstName: "Anurag",
+    lastName: "Singh",
+    username: "annuragsingh",
+  },
+  twitter: { card: "summary_large_image", title: shareTitle, description: shareDescription },
+  // Set these in Vercel → Settings → Environment Variables once the site is verified.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = {
@@ -48,8 +73,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${outfit.variable} ${figtree.variable}`}>
-      <body>{children}</body>
+    <html lang="en-IN" className={`${outfit.variable} ${figtree.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-readable summary" />
+      </head>
+      <body>
+        <JsonLd />
+        {children}
+      </body>
     </html>
   );
 }

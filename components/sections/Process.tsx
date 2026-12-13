@@ -56,7 +56,7 @@ export function Process() {
                   go ? "before:border-coral before:bg-coral before:shadow-[0_0_16px_var(--color-coral)]" : "before:border-line before:bg-ink-2",
                 )}
                 initial={false}
-                animate={{ opacity: go ? 1 : 0.35, y: go ? 0 : 10 }}
+                animate={{ y: go ? 0 : 10 }}
                 transition={{ duration: 0.5, delay: reduce ? 0 : 0.2 + i * 0.7 }}
               >
                 <span className="text-[15px] font-bold text-coral">Step {i + 1}</span>

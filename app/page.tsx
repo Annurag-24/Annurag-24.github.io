@@ -2,6 +2,7 @@ import { CursorRing } from "@/components/chrome/CursorRing";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { IntroProvider } from "@/components/chrome/Intro";
+import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
@@ -26,6 +27,7 @@ export default function Home() {
         <Skills />
         <Process />
         <Experience />
+        <About />
         <Contact />
       </main>
       <Footer />
