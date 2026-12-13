@@ -44,11 +44,11 @@ export function Contact() {
           </p>
         </Reveal>
         <Reveal delay={0.3} className="flex flex-wrap justify-center gap-3">
-          <MagneticLink href="/hire-freelance-developer/#brief" variant="solid">
+          <MagneticLink href="/hire-flutter-react-native-developer/#brief" variant="solid">
             Send a project brief
           </MagneticLink>
           <MagneticLink href={whatsappUrl()}>WhatsApp me</MagneticLink>
-          <MagneticLink href={`mailto:${profile.email}?subject=Freelance%20project`}>Email me</MagneticLink>
+          <MagneticLink href={`mailto:${profile.email}?subject=Project%20inquiry`}>Email me</MagneticLink>
           {profile.links.map((l) => (
             <MagneticLink key={l.href} href={l.href}>
               {l.label}

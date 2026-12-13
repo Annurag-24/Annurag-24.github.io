@@ -71,7 +71,7 @@ export function Hero() {
         <motion.div initial={false} animate={{ y: show ? 0 : 24 }} transition={{ duration: 0.9, delay: 0.6 }}>
           <p className="mb-8 mt-7 max-w-[33em] text-[clamp(1.1rem,1.5vw,1.3rem)] text-soft">{profile.intro}</p>
           <div className="flex flex-wrap gap-3">
-            <MagneticLink href="/hire-freelance-developer/" variant="solid">Hire me for a project</MagneticLink>
+            <MagneticLink href="/hire-flutter-react-native-developer/" variant="solid">Hire me for a project</MagneticLink>
             <MagneticLink href="#work">See selected work</MagneticLink>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-soft">

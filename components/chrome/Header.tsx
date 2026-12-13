@@ -60,7 +60,7 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <MagneticLink href="/hire-freelance-developer/" variant="solid" className="ml-auto min-h-11 whitespace-nowrap px-5 lg:ml-0">
+          <MagneticLink href="/hire-flutter-react-native-developer/" variant="solid" className="ml-auto min-h-11 whitespace-nowrap px-5 lg:ml-0">
             Hire me
           </MagneticLink>
         </Container>

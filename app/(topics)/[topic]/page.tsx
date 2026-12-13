@@ -135,7 +135,7 @@ export default async function TopicPage({ params }: PageProps<"/[topic]">) {
               ))}
               <Link href="/work/" className="font-semibold hover:text-cream">All case studies</Link>
             </div>
-            <MagneticLink href="/hire-freelance-developer/" variant="solid">Hire me for your project</MagneticLink>
+            <MagneticLink href="/hire-flutter-react-native-developer/" variant="solid">Hire me for your project</MagneticLink>
           </nav>
         </Container>
       </main>

@@ -35,7 +35,7 @@ export function InquiryForm() {
       method="POST"
       className="grid gap-5 rounded-[26px] border border-line bg-card p-6 sm:p-8"
     >
-      <input type="hidden" name="_subject" value="New freelance project inquiry from your portfolio" />
+      <input type="hidden" name="_subject" value="New project inquiry from your portfolio" />
       <input type="hidden" name="_next" value={`${site.url}/${hire.slug}/?sent=1`} />
       <input type="hidden" name="_template" value="table" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />

@@ -24,12 +24,12 @@ const has = (c: CaseStudy, ...names: string[]) => c.stack.some((s) => names.some
 export const topics: readonly Topic[] = [
   {
     slug: "flutter-developer",
-    title: "Freelance Flutter Developer in Mumbai",
-    h1: "Freelance Flutter developer in Mumbai",
+    title: "Hire a Flutter Developer in Mumbai",
+    h1: "Hire a Flutter developer in Mumbai",
     description:
-      "I'm Anurag Singh, a freelance Flutter developer in Mumbai. Companies hire me by project or hourly to build, rescue and extend production Flutter apps.",
+      "I'm Anurag Singh, a Flutter developer in Mumbai, available for new projects. Companies hire me to build, rescue and extend their production Flutter apps.",
     intro: [
-      "I'm Anurag Singh, a freelance Flutter developer and Module Lead based in Mumbai, India. I've built and shipped production Flutter apps for payments, KYC onboarding, digital gold investing, patient monitoring, fleet logistics, education, salons and airport retail, on Android, iOS, Windows and the web.",
+      "I'm Anurag Singh, a Flutter developer and Module Lead based in Mumbai, India, available for new projects. I've built and shipped production Flutter apps for payments, KYC onboarding, digital gold investing, patient monitoring, fleet logistics, education, salons and airport retail, on Android, iOS, Windows and the web.",
       "Flutter is my default for cross-platform mobile work: one Dart codebase, native performance, and Kotlin or Swift only where a feature needs the device directly.",
     ],
     sections: [
@@ -57,9 +57,9 @@ export const topics: readonly Topic[] = [
     matches: (c) => has(c, "Flutter"),
     faqs: [
       {
-        question: "Can I hire you as a freelance Flutter developer?",
+        question: "Can I hire you for a Flutter project?",
         answer:
-          "Yes. I take freelance Flutter work by project or by the hour: new apps, taking over an existing codebase, or adding features. Send a short brief through my hire page, WhatsApp or email and I'll reply with questions or a written proposal.",
+          "Yes. I take on Flutter work fixed-scope or by the hour: new apps, taking over an existing codebase, or adding features. Send a short brief through my hire page, WhatsApp or email and I'll reply with questions or a written proposal.",
       },
       {
         question: "Which state management do you use in Flutter?",
@@ -85,12 +85,12 @@ export const topics: readonly Topic[] = [
   },
   {
     slug: "react-native-developer",
-    title: "Freelance React Native Developer, Mumbai",
-    h1: "Freelance React Native and React developer",
+    title: "Hire a React Native Developer, Mumbai",
+    h1: "Hire a React Native and React developer",
     description:
-      "I'm Anurag Singh, a freelance React Native and React developer in Mumbai. I build Expo apps, React web apps and shared-code monorepos, by project or hourly.",
+      "I'm Anurag Singh, a React Native and React developer in Mumbai, available for new projects. I build Expo apps, React web apps and shared-code monorepos.",
     intro: [
-      "I'm Anurag Singh, a freelance React Native and React developer based in Mumbai, India. I build Expo apps for iOS and Android, React web apps, and monorepos where both share the same business logic, types and validation.",
+      "I'm Anurag Singh, a React Native and React developer based in Mumbai, India, available for new projects. I build Expo apps for iOS and Android, React web apps, and monorepos where both share the same business logic, types and validation.",
       "I choose React Native when a team or codebase is already React-based, and Flutter for most other cross-platform builds. Either way, the goal is one set of business rules, not two.",
     ],
     sections: [
@@ -116,9 +116,9 @@ export const topics: readonly Topic[] = [
     matches: (c) => has(c, "React Native", "React", "Expo"),
     faqs: [
       {
-        question: "Can I hire you as a freelance React Native developer?",
+        question: "Can I hire you for a React Native project?",
         answer:
-          "Yes. I take freelance React Native and React work by project or by the hour, from a new Expo app to features and fixes on an existing one. Send a short brief through my hire page, WhatsApp or email.",
+          "Yes. I take on React Native and React work fixed-scope or by the hour, from a new Expo app to features and fixes on an existing one. Send a short brief through my hire page, WhatsApp or email.",
       },
       {
         question: "Flutter or React Native: which do you recommend?",
@@ -139,12 +139,12 @@ export const topics: readonly Topic[] = [
   },
   {
     slug: "full-stack-developer",
-    title: "Freelance Full-Stack Developer for Apps",
-    h1: "Freelance full-stack developer for mobile products",
+    title: "Hire a Full-Stack Developer for Your App",
+    h1: "Hire a full-stack developer for your app",
     description:
-      "I'm Anurag Singh, a freelance full-stack developer in Mumbai. I build the API, admin panel and mobile app in NestJS, Node.js, Django, Laravel, React, Flutter.",
+      "I'm Anurag Singh, a full-stack developer in Mumbai, available for new projects. I build the API, admin panel and app in NestJS, Django, Laravel, React, Flutter.",
     intro: [
-      "I'm Anurag Singh, a freelance full-stack developer based in Mumbai, India. On most projects I build the whole product: the API, the admin console the business runs on, and the mobile app customers use.",
+      "I'm Anurag Singh, a full-stack developer based in Mumbai, India, available for new projects. On most projects I build the whole product: the API, the admin console the business runs on, and the mobile app customers use.",
       "My backends are in NestJS, Node.js with Express, Django REST Framework and Laravel, on PostgreSQL or MySQL, with React for admin consoles and Flutter or React Native for mobile.",
     ],
     sections: [
@@ -170,9 +170,9 @@ export const topics: readonly Topic[] = [
     matches: (c) => has(c, "NestJS", "Node.js", "Django", "Laravel", "PHP", "FastAPI", "Firebase"),
     faqs: [
       {
-        question: "Can I hire you as a freelance full-stack developer?",
+        question: "Can I hire you for a full-stack project?",
         answer:
-          "Yes. I take freelance full-stack projects by project or by the hour: the API, the admin panel and the mobile app, or any one of them. Send a short brief through my hire page, WhatsApp or email.",
+          "Yes. I take on full-stack projects fixed-scope or by the hour: the API, the admin panel and the mobile app, or any one of them. Send a short brief through my hire page, WhatsApp or email.",
       },
       {
         question: "Which backend technologies do you use?",

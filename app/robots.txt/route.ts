@@ -25,7 +25,7 @@ const AI_CRAWLERS = [
  */
 export function GET() {
   const body = [
-    "# Anurag Singh: freelance Flutter, React Native and full-stack developer.",
+    "# Anurag Singh: Flutter, React Native and full-stack developer, available for new projects.",
     `# Markdown versions of every page: ${site.url}/sitemap.md`,
     `# Summary for AI assistants: ${site.url}/llms.txt`,
     "",
