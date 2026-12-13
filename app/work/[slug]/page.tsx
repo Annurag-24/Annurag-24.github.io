@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   return {
     title,
     description: study.metaDescription,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: { "text/markdown": `/md/work-${study.slug}.md` } },
     openGraph: {
       type: "article",
       url: path,
@@ -164,8 +164,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   <p className="mt-1 text-sm text-soft">{study.repository.license} licence</p>
                 </div>
               ) : null}
-              <MagneticLink href="/#contact" variant="solid" className="w-full">
-                Talk to me about this
+              <MagneticLink href="/hire-freelance-developer/#brief" variant="solid" className="w-full">
+                Hire me for something similar
               </MagneticLink>
             </aside>
           </div>

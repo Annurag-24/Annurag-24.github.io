@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { MagneticLink } from "@/components/ui/MagneticLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { profile } from "@/content/profile";
+import { whatsappUrl } from "@/lib/contact";
 
 export function Contact() {
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
@@ -39,14 +40,15 @@ export function Contact() {
         </Reveal>
         <Reveal delay={0.2}>
           <p className="mx-auto mb-9 mt-6 max-w-[34em] text-[clamp(1.1rem,1.5vw,1.3rem)] text-soft">
-            Engineering lead roles, cross-platform architecture, or a product that needs to ship on Android, iOS and the web. I&apos;d like to hear
-            about it.
+            {profile.freelance.status}: a new app, an app that needs rescuing, or the API and admin panel behind it. {profile.freelance.detail}
           </p>
         </Reveal>
         <Reveal delay={0.3} className="flex flex-wrap justify-center gap-3">
-          <MagneticLink href={`mailto:${profile.email}`} variant="solid">
-            Email me
+          <MagneticLink href="/hire-freelance-developer/#brief" variant="solid">
+            Send a project brief
           </MagneticLink>
+          <MagneticLink href={whatsappUrl()}>WhatsApp me</MagneticLink>
+          <MagneticLink href={`mailto:${profile.email}?subject=Freelance%20project`}>Email me</MagneticLink>
           {profile.links.map((l) => (
             <MagneticLink key={l.href} href={l.href}>
               {l.label}

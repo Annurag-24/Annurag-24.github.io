@@ -17,6 +17,7 @@ export function Footer() {
           </span>
         </Link>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
+          <Link href="/hire-freelance-developer/" className="hover:text-cream">Hire me</Link>
           <Link href="/work/" className="hover:text-cream">Work</Link>
           {topics.map((t) => (
             <Link key={t.slug} href={topicPath(t.slug)} className="hover:text-cream">

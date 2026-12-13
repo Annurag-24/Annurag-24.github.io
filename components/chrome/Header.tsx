@@ -60,8 +60,8 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <MagneticLink href="/#contact" variant="solid" className="ml-auto min-h-11 whitespace-nowrap px-5 lg:ml-0">
-            Let&apos;s talk
+          <MagneticLink href="/hire-freelance-developer/" variant="solid" className="ml-auto min-h-11 whitespace-nowrap px-5 lg:ml-0">
+            Hire me
           </MagneticLink>
         </Container>
       </header>

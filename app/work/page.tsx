@@ -17,7 +17,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: WORK_INDEX_PATH },
+  alternates: { canonical: WORK_INDEX_PATH, types: { "text/markdown": "/md/work.md" } },
   openGraph: {
     type: "website",
     url: WORK_INDEX_PATH,

@@ -3,6 +3,7 @@ import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
 import { photo, profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
+import { hire } from "@/content/hire";
 import type { Topic } from "@/content/topics";
 import type { CaseStudy } from "@/content/types";
 import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
@@ -32,6 +33,15 @@ export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "ho
       caption: photo.alt,
     },
     email: `mailto:${profile.email}`,
+    telephone: `+${profile.whatsapp.number}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "freelance project inquiries",
+      email: profile.email,
+      telephone: `+${profile.whatsapp.number}`,
+      url: `${site.url}/${hire.slug}/`,
+      areaServed: "Worldwide",
+    },
     jobTitle: profile.jobTitle,
     description: profile.about[0],
     worksFor: { "@type": "Organization", name: profile.employer.name },
@@ -43,6 +53,7 @@ export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "ho
       name: education.degree,
     },
     knowsAbout: profile.knowsAbout,
+    hasOfferCatalog: { "@id": `${site.url}/${hire.slug}/#services` },
     hasOccupation: {
       "@type": "Occupation",
       name: profile.jobTitle,
@@ -258,6 +269,56 @@ export function buildTopicSchema(topic: Topic, studies: readonly CaseStudy[]) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
           { "@type": "ListItem", position: 2, name: topic.h1, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** Services, FAQ and breadcrumb for the freelance hire page. No prices by owner decision. */
+export function buildHireSchema() {
+  const url = `${site.url}/${hire.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#page`,
+        url,
+        name: hire.h1,
+        description: hire.description,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        dateModified: site.lastUpdated,
+        inLanguage: "en",
+        mainEntity: { "@id": `${url}#services` },
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": `${url}#services`,
+        name: "Freelance development services",
+        itemListElement: hire.services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.title,
+            description: s.body,
+            provider: { "@id": PERSON_ID },
+            areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+            serviceType: "Software development",
+          },
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: hire.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Hire me", item: url },
         ],
       },
     ],

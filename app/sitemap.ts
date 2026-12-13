@@ -10,6 +10,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, lastModified: site.lastUpdated, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/hire-freelance-developer/`, lastModified: site.lastUpdated, changeFrequency: "monthly", priority: 0.95 },
     ...topics.map((t) => ({ url: topicUrl(t.slug), lastModified: site.lastUpdated, changeFrequency: "monthly" as const, priority: 0.9 })),
     { url: workIndexUrl, lastModified: site.lastUpdated, changeFrequency: "monthly", priority: 0.9 },
     ...caseStudies.map((c) => ({
