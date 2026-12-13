@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { education, roles, sideRoles } from "@/content/experience";
 import { launches } from "@/content/launches";
-import { profile, site } from "@/content/profile";
+import { photo, profile, site } from "@/content/profile";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
 
@@ -126,5 +128,25 @@ describe("IndexNow", () => {
     const { readFile } = await import("node:fs/promises");
     const key = await readFile(`public/${site.indexNowKey}.txt`, "utf8");
     expect(key.trim()).toBe(site.indexNowKey);
+  });
+});
+
+describe("photo and open source", () => {
+  it("uses the real headshot as the Person image", async () => {
+    const { buildSchemaGraph } = await import("@/lib/schema");
+    const person = buildSchemaGraph()["@graph"].find((n: unknown) => (n as { "@type": string })["@type"] === "Person") as {
+      image: { url: string };
+    };
+    expect(person.image.url).toBe(`${site.url}${photo.src}`);
+    expect(existsSync(join(process.cwd(), "public", photo.src))).toBe(true);
+    expect(existsSync(join(process.cwd(), "public", photo.small))).toBe(true);
+  });
+
+  it("publishes DevLens with its source code", async () => {
+    const { buildCaseStudySchema } = await import("@/lib/schema");
+    const devlens = caseStudies.find((c) => c.id === "devlens");
+    expect(devlens?.repository?.url).toBe("https://github.com/Annurag-24/devlens");
+    const graph = buildCaseStudySchema(devlens!)["@graph"] as { "@type": string }[];
+    expect(graph.map((n) => n["@type"])).toContain("SoftwareSourceCode");
   });
 });

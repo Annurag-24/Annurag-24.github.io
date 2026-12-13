@@ -5,7 +5,7 @@ export type ExternalLink = {
   href: `https://${string}`;
 };
 
-export type MockKind = "payments" | "kyc" | "vitals" | "shipment" | "feed";
+export type MockKind = "payments" | "kyc" | "vitals" | "shipment" | "feed" | "inspector";
 
 export type CaseStudy = {
   id: string;
@@ -20,6 +20,8 @@ export type CaseStudy = {
   stack: readonly string[];
   mock: MockKind;
   featured?: boolean;
+  /** Public source code, for open-source work. Rendered as a link and as SoftwareSourceCode. */
+  repository?: { url: string; license: string; languages: readonly string[] };
   /** Long-form case page content. Facts only: no client names, no metrics. */
   page: {
     overview: string;
