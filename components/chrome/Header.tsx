@@ -13,6 +13,7 @@ export const NAV = [
   { href: "#skills", label: "Skills" },
   { href: "#lead", label: "How I lead" },
   { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
 ] as const;
 
 export function Header() {

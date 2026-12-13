@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { useIntroDone } from "@/components/chrome/Intro";
 import { LiveCrab } from "@/components/mascot/LiveCrab";
 import { MagneticLink } from "@/components/ui/MagneticLink";
-import { Tag } from "@/components/ui/SectionHeader";
 import { profile } from "@/content/profile";
 
 const ORBIT_POSITIONS = [
@@ -30,6 +29,7 @@ const STARS = (() => {
 export function Hero() {
   const ready = useIntroDone();
   const reduce = useReducedMotion();
+  // Text is always painted (good LCP and crawlable); the intro only adds motion.
   const show = reduce || ready;
 
   return (
@@ -45,24 +45,30 @@ export function Hero() {
       </div>
 
       <div>
-        <motion.div initial={false} animate={{ opacity: show ? 1 : 0, y: show ? 0 : 20 }} transition={{ duration: 0.8, delay: 0.1 }}>
-          <Tag>{profile.role}</Tag>
-        </motion.div>
-        <h1 className="font-display mt-6 text-[clamp(3.1rem,7.2vw,6.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+        {/* The H1 carries the name and role; the slogan below is display text. */}
+        <motion.h1
+          className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-soft"
+          initial={false}
+          animate={{ y: show ? 0 : 16 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+        >
+          <span className="size-2 animate-ping-soft rounded-full bg-coral" aria-hidden />
+          {profile.name}, {profile.role}
+        </motion.h1>
+        <p className="font-display mt-6 text-[clamp(3.1rem,7.2vw,6.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
           {profile.headline.map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-[0.06em]">
-              <motion.span
-                className={i === profile.headline.length - 1 ? "inline-block text-coral" : "inline-block"}
-                initial={false}
-                animate={{ y: show ? "0%" : "110%" }}
-                transition={{ duration: 1.1, delay: 0.15 + i * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
-              >
-                {line}
-              </motion.span>
-            </span>
+            <motion.span
+              key={line}
+              className={i === profile.headline.length - 1 ? "block text-coral" : "block"}
+              initial={false}
+              animate={{ y: show ? 0 : "0.35em" }}
+              transition={{ duration: 1, delay: 0.15 + i * 0.1, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              {line}{" "}
+            </motion.span>
           ))}
-        </h1>
-        <motion.div initial={false} animate={{ opacity: show ? 1 : 0, y: show ? 0 : 24 }} transition={{ duration: 0.9, delay: 0.7 }}>
+        </p>
+        <motion.div initial={false} animate={{ y: show ? 0 : 24 }} transition={{ duration: 0.9, delay: 0.6 }}>
           <p className="mb-8 mt-7 max-w-[33em] text-[clamp(1.1rem,1.5vw,1.3rem)] text-soft">{profile.intro}</p>
           <div className="flex flex-wrap gap-3">
             <MagneticLink href="#work" variant="solid">See selected work</MagneticLink>
@@ -85,7 +91,7 @@ export function Hero() {
         <motion.div
           className="grid w-full place-items-center"
           initial={false}
-          animate={{ scale: show ? 1 : 0.6, opacity: show ? 1 : 0, y: show ? 0 : 40 }}
+          animate={{ scale: show ? 1 : 0.85, y: show ? 0 : 30 }}
           transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.2 }}
         >
           <LiveCrab phone dash title="Dart, a coral crab mascot, holding a phone" className="w-[78%] drop-shadow-[0_30px_40px_rgb(0_0_0/0.5)]" />

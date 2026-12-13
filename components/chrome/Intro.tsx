@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Crab } from "@/components/mascot/Crab";
+import { SESSION_KEY } from "@/lib/intro";
 
 const IntroContext = createContext(false);
 
@@ -11,14 +12,15 @@ export function useIntroDone() {
   return useContext(IntroContext);
 }
 
-const DURATION_MS = 1600;
+const DURATION_MS = 1100;
+
 
 export function IntroProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (document.documentElement.dataset.intro === "skip") {
       const id = requestAnimationFrame(() => setDone(true));
       return () => cancelAnimationFrame(id);
     }
@@ -29,7 +31,15 @@ export function IntroProvider({ children }: { children: ReactNode }) {
       const p = Math.min(100, Math.round(((now - start) / DURATION_MS) * 100));
       setProgress(p);
       if (p < 100) frame = requestAnimationFrame(tick);
-      else timer = window.setTimeout(() => setDone(true), 450);
+      else
+        timer = window.setTimeout(() => {
+          setDone(true);
+          try {
+            sessionStorage.setItem(SESSION_KEY, "1");
+          } catch {
+            /* storage unavailable: show the loader again next time */
+          }
+        }, 300);
     };
     frame = requestAnimationFrame(tick);
     return () => {
@@ -46,6 +56,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
         {!done && (
           <motion.div
             key="loader"
+            id="intro-loader"
             aria-hidden
             className="fixed inset-0 z-[100] grid place-content-center justify-items-center gap-1.5 bg-ink"
             exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}

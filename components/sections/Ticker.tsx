@@ -5,10 +5,10 @@ export function Ticker() {
   const stack = [...ticker.stack, ...ticker.stack];
   const loop = [...ticker.process, ...ticker.process, ...ticker.process, ...ticker.process];
   return (
-    <div
-      className="relative -my-2.5 h-[clamp(170px,18vw,230px)] overflow-hidden"
-      aria-label={`Technologies: ${ticker.stack.join(", ")}. Process: ${ticker.process.join(", ")}.`}
-    >
+    <div className="relative -my-2.5 h-[clamp(170px,18vw,230px)] overflow-hidden">
+      <p className="sr-only">
+        Technologies: {ticker.stack.join(", ")}. Process: {ticker.process.join(", ")}.
+      </p>
       <Band items={stack} className="top-[8%] z-10 -rotate-[2.5deg] bg-coral text-ink shadow-[0_20px_50px_-20px_rgb(255_106_77/0.6)]" />
       <Band
         items={loop}

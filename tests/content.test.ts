@@ -49,3 +49,38 @@ describe("content integrity", () => {
     for (const l of launches) expect(l.links.length > 0 || Boolean(l.status)).toBe(true);
   });
 });
+
+describe("SEO and GEO outputs", async () => {
+  const { buildSchemaGraph, serializeJsonLd } = await import("@/lib/schema");
+  const { buildLlmsTxt } = await import("@/lib/llms");
+  const { faqs } = await import("@/content/faq");
+
+  it("keeps the title and description inside search snippet limits", () => {
+    expect(site.title.length).toBeLessThanOrEqual(60);
+    expect(site.description.length).toBeGreaterThanOrEqual(120);
+    expect(site.description.length).toBeLessThanOrEqual(160);
+  });
+
+  it("describes a Person linked to their public profiles", () => {
+    const graph = buildSchemaGraph()["@graph"];
+    const person = graph.find((n) => n["@type"] === "Person") as { sameAs: string[]; name: string };
+    expect(person.name).toBe(profile.name);
+    expect(person.sameAs).toEqual(expect.arrayContaining(profile.links.map((l) => l.href)));
+    expect(graph.map((n) => n["@type"])).toEqual(expect.arrayContaining(["WebSite", "ProfilePage", "FAQPage"]));
+  });
+
+  it("escapes JSON-LD so it can't break out of its script tag", () => {
+    expect(serializeJsonLd({ x: "</script><script>" })).not.toContain("</script>");
+  });
+
+  it("keeps generated outputs free of NDA names and metrics", () => {
+    const out = serializeJsonLd(buildSchemaGraph()) + buildLlmsTxt() + JSON.stringify(faqs);
+    expect(out).not.toMatch(/gargi/i);
+    expect(out).not.toMatch(/\d+(\.\d+)?\s?%/);
+  });
+
+  it("covers every FAQ in llms.txt", () => {
+    const txt = buildLlmsTxt();
+    for (const f of faqs) expect(txt).toContain(f.question);
+  });
+});

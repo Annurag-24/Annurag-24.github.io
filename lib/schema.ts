@@ -1,0 +1,113 @@
+import { education } from "@/content/experience";
+import { faqs } from "@/content/faq";
+import { launches } from "@/content/launches";
+import { profile, site } from "@/content/profile";
+import { caseStudies } from "@/content/work";
+
+const PERSON_ID = `${site.url}/#person`;
+const WEBSITE_ID = `${site.url}/#website`;
+const PAGE_ID = `${site.url}/#profilepage`;
+
+/**
+ * One JSON-LD graph describing the person, the site and the page, built
+ * from the same typed content the page renders so the two never drift.
+ */
+export function buildSchemaGraph() {
+  const person = {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: profile.name,
+    alternateName: profile.alternateName,
+    url: site.url,
+    image: `${site.url}/opengraph-image`,
+    email: `mailto:${profile.email}`,
+    jobTitle: profile.jobTitle,
+    description: profile.about[0],
+    worksFor: { "@type": "Organization", name: profile.employer.name },
+    address: { "@type": "PostalAddress", addressLocality: profile.city, addressCountry: profile.countryCode },
+    alumniOf: { "@type": "CollegeOrUniversity", name: education.school.replace(/, Mumbai$/, ""), address: "Mumbai, India" },
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "degree",
+      name: education.degree,
+    },
+    knowsAbout: profile.knowsAbout,
+    sameAs: profile.links.map((l) => l.href),
+  };
+
+  const website = {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    inLanguage: "en",
+    publisher: { "@id": PERSON_ID },
+  };
+
+  const page = {
+    "@type": "ProfilePage",
+    "@id": PAGE_ID,
+    url: site.url,
+    name: site.title,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": PERSON_ID },
+    dateModified: site.lastUpdated,
+    inLanguage: "en",
+    hasPart: [
+      {
+        "@type": "ItemList",
+        name: "Selected work",
+        itemListElement: caseStudies.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: c.title,
+            description: c.summary,
+            genre: c.domain.split(",")[0],
+            keywords: c.stack.join(", "),
+            creator: { "@id": PERSON_ID },
+          },
+        })),
+      },
+      {
+        "@type": "ItemList",
+        name: "Published client apps",
+        itemListElement: launches
+          .filter((l) => l.links.some((x) => x.href.includes("play.google.com")))
+          .map((l, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "MobileApplication",
+              name: l.name,
+              description: l.summary,
+              operatingSystem: "Android",
+              applicationCategory: "BusinessApplication",
+              url: l.links.find((x) => x.href.includes("play.google.com"))?.href,
+              creator: { "@id": PERSON_ID },
+            },
+          })),
+      },
+    ],
+  };
+
+  const faq = {
+    "@type": "FAQPage",
+    "@id": `${site.url}/#faq`,
+    isPartOf: { "@id": PAGE_ID },
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
+  return { "@context": "https://schema.org", "@graph": [person, website, page, faq] };
+}
+
+/** Serialises JSON-LD safely for inline <script> tags (no `</script>` breakout). */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

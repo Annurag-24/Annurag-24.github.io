@@ -47,6 +47,14 @@ tests/                  content contract tests
 - **Dart is one component.** `<Crab>` takes props for palette, mouth, pupils, phone and walking or waving. Idle motion runs in CSS, so many crabs on the page stay cheap.
 - **Accessibility.** The page uses semantic landmarks and labelled sections, has visible focus rings, and gives decorative art `aria-hidden`. Visitors whose system is set to reduce motion get a still version of the page.
 
+## SEO and GEO
+
+- **Structured data:** one JSON-LD graph (`lib/schema.ts`) with `Person` (job, employer, location, college, skills, `sameAs` LinkedIn and GitHub), `WebSite`, `ProfilePage` (with `dateModified` and the work and published apps as lists) and `FAQPage`.
+- **Crawlable by default:** every word is server-rendered and visible in the HTML; scroll animations only hide content that starts below the fold, after hydration.
+- **For AI assistants:** a third-person About passage, an answer-first FAQ, `/llms.txt` generated from the same content, and `robots.txt` naming GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and other AI crawlers.
+- **Freshness:** bump `site.lastUpdated` in `content/profile.ts` when content changes. It feeds the visible date, the sitemap `lastmod` and the schema `dateModified`.
+- **Verification:** set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` in Vercel to verify Google Search Console and Bing Webmaster Tools.
+
 ## Scripts
 
 ```bash
