@@ -8,14 +8,23 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
-    name: Check site
+  quality:
+    name: Lint, typecheck, test and build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src
     steps:
       # This repository uses SHA-256 object IDs, which actions/checkout cannot
       # fetch yet, so check out with plain git instead.
       - name: Checkout
+        working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -24,9 +33,21 @@ jobs:
           git fetch --depth 1 origin "$GITHUB_REF"
           git checkout --detach FETCH_HEAD
           git log -1 --format='Checked out %H: %s'
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run pre-deploy checks
-        working-directory: src
-        run: node scripts/check.mjs
+
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('src/package-lock.json') }}
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

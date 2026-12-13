@@ -1,50 +1,75 @@
 # Anurag Singh: portfolio
 
-A one-page portfolio with Dart, the crab mascot. It is a static site: plain HTML, CSS and JavaScript, with no framework and no build step.
+Personal portfolio of Anurag Singh, Senior Software Engineer and Module Lead. Dart, the crab mascot, walks you through selected work, client launches, skills, how I lead and my experience.
 
-## How deployment works
+**Live:** https://anurag-portfolio-lovat.vercel.app
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router, static prerendering) |
+| Language | TypeScript, strict mode |
+| UI | React 19 |
+| Styling | Tailwind CSS v4 with design tokens in `@theme`, CSS Modules for complex illustrations |
+| Motion | Motion (`motion/react`): scroll-linked transforms, springs, presence, in-view reveals |
+| Fonts | Outfit and Figtree, self-hosted through `next/font/local` |
+| Testing | Vitest content-contract tests |
+| Quality | ESLint (Next core web vitals and TypeScript rules), `tsc` typecheck |
+| CI/CD | GitHub Actions, plus Vercel Git integration with preview deploys on PRs |
+
+## Architecture
 
 ```
-push to main ─▶ GitHub Actions "CI" runs scripts/check.mjs
-             └▶ Vercel builds and deploys to production
-open a pull request ─▶ CI checks + a Vercel preview URL on the PR
+app/                    routes and metadata
+  layout.tsx            fonts, site-wide metadata, viewport
+  page.tsx              composes the sections
+  opengraph-image.tsx   link-preview card generated at build time
+  not-found.tsx, robots.ts, sitemap.ts, icon.svg, apple-icon.png
+content/                every word on the page, as typed data
+  types.ts              CaseStudy, Launch, Role, SkillGroup, ...
+  profile.ts, work.ts, launches.ts, skills.ts, experience.ts
+components/
+  chrome/               Intro (loader + context), Header, CursorRing, Footer
+  sections/             Hero, Ticker, Work, Launches, Story, Skills, Process, Experience, Contact
+  work/                 CaseCard and the animated MockScreen illustrations
+  mascot/               Crab (pure SVG), LiveCrab, useEyeFollow hook
+  ui/                   Container, Reveal, SectionHeader, MagneticLink, Chip
+lib/                    cn() and the static crab SVG used by the OG image
+tests/                  content contract tests
 ```
 
-Vercel is linked to this repository, so every push to `main` goes live, and every pull request gets its own preview link. The CI workflow fails the commit if a page references a missing file, a script has a syntax error, or an NDA client name appears.
+**How it fits together**
 
-## Structure
+- **Content is separate from presentation.** Sections import typed arrays from `content/`, so updating a role or a launch never means touching JSX.
+- **Server components by default.** Only components that need the browser (pointer tracking, scroll-linked motion, the loader) opt in with `"use client"`.
+- **Static by default.** Every route is prerendered at build time. There are no runtime APIs and no external font or image requests.
+- **Dart is one component.** `<Crab>` takes props for palette, mouth, pupils, phone and walking or waving. Idle motion runs in CSS, so many crabs on the page stay cheap.
+- **Accessibility.** The page uses semantic landmarks and labelled sections, has visible focus rings, and gives decorative art `aria-hidden`. Visitors whose system is set to reduce motion get a still version of the page.
 
-```
-index.html            page markup
-404.html              not-found page
-css/s1.css … s4.css   styles (split into four files)
-js/crab.js            Dart's SVG builder, loaded in <head>
-js/main1.js           loader, hero, and content data (launches, skills, steps, jobs)
-js/main2.js           counters, scroll effects, cursor and other interactions
-assets/               favicon, Apple touch icon, og.png link preview
-scripts/check.mjs     pre-deploy checks run by CI
-.github/workflows/    CI workflow
-vercel.json           clean URLs, caching and security headers
-```
-
-## Local preview
+## Scripts
 
 ```bash
-npm run dev     # http://localhost:3000
-npm run check   # same checks CI runs
+npm run dev        # local dev server
+npm run lint       # ESLint
+npm run typecheck  # next typegen + tsc --noEmit
+npm test           # Vitest content contract
+npm run build      # production build
+npm run check      # lint + typecheck + test
 ```
 
-## Editing content
+## CI/CD
 
-| What | Where |
-|---|---|
-| Hero, case studies, "Why a crab", contact | `index.html` |
-| Client launches | `launches` array in `js/main1.js` |
-| Skills, "How I lead" steps | `sk` and `steps` arrays in `js/main1.js` |
-| Experience timeline, "Alongside" | `jobs` and `extra` arrays in `js/main1.js` |
-| Colours | `:root` variables at the top of `css/s1.css` |
+```
+pull request ─▶ GitHub Actions: lint ▸ typecheck ▸ test ▸ build
+             └▶ Vercel preview deployment, linked on the PR
+push to main ─▶ same checks ▸ Vercel production deployment
+```
 
-## Notes
+The repository uses SHA-256 object IDs, so the workflow checks out with plain `git` instead of `actions/checkout`.
 
-- The jewellery retail client is shown without its name or links because of an NDA. `scripts/check.mjs` blocks the name from coming back.
-- Visitors whose system is set to reduce motion get a still version of the page.
+## Content rules (enforced by `tests/content.test.ts`)
+
+- The jewellery retail client is under an active NDA. Its name and links must never appear.
+- Copy contains no performance figures (percentages or "N+" counts).
+- Every external link uses https, ids are unique, and each launch shows either links or a status.

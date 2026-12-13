@@ -1,0 +1,49 @@
+"use client";
+
+import type { PointerEvent } from "react";
+import { Chip } from "@/components/ui/Chip";
+import { Reveal } from "@/components/ui/Reveal";
+import type { CaseStudy } from "@/content/types";
+import { cn } from "@/lib/cn";
+import { MockScreen } from "./Mocks";
+
+/** A case study card with a pointer-following coral spotlight. */
+export function CaseCard({ study, delay = 0 }: { study: CaseStudy; delay?: number }) {
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  return (
+    <Reveal as="article" delay={delay} className={cn(study.featured && "md:col-span-2")}>
+      <div
+        onPointerMove={onMove}
+        className={cn(
+          "group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-line bg-card transition-[border-color,transform] duration-500 hover:-translate-y-1.5 hover:border-coral/45",
+          "before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,0%),rgb(255_106_77/0.14),transparent_60%)] before:opacity-0 before:transition-opacity before:duration-500 hover:before:opacity-100",
+          study.featured && "md:flex-row",
+        )}
+      >
+        <MockScreen
+          kind={study.mock}
+          className={cn("border-b border-line", study.featured && "md:min-h-[340px] md:flex-[1.1] md:border-b-0 md:border-r")}
+        />
+        <div className={cn("flex flex-1 flex-col gap-3 p-6 sm:p-8", study.featured && "md:justify-center md:p-10")}>
+          <span className="text-sm font-semibold text-coral">{study.domain}</span>
+          <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.2rem)] font-semibold leading-tight tracking-[-0.03em]">{study.title}</h3>
+          <p className="text-soft">{study.summary}</p>
+          <div className="flex flex-wrap gap-2">
+            {study.stack.map((t) => (
+              <Chip key={t}>{t}</Chip>
+            ))}
+          </div>
+          <p className="mt-auto border-t border-line pt-4 text-[15px] text-soft">
+            <strong className="font-semibold text-coral">My role: </strong>
+            {study.role}
+          </p>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
