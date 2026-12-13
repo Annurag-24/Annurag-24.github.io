@@ -27,7 +27,6 @@ export function Footer() {
           <Link href="/#skills" className="hover:text-cream">Skills</Link>
           <Link href="/#experience" className="hover:text-cream">Experience</Link>
           <Link href="/#about" className="hover:text-cream">About</Link>
-          <a href="/llms.txt" className="hover:text-cream">llms.txt</a>
           {profile.links.map((l) => (
             <a key={l.href} href={l.href} target="_blank" rel="me noreferrer" className="hover:text-cream">
               {l.label}
