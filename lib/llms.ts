@@ -45,7 +45,7 @@ export function buildLlmsTxt(): string {
     "",
     ...skillGroups.map((g) => `- **${g.title}**: ${g.items.join(", ")}`),
     "",
-    "## How he leads delivery",
+    "## How I lead delivery",
     "",
     ...processSteps.map((p, i) => `${i + 1}. **${p.title}**: ${p.detail}`),
     "",

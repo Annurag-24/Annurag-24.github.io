@@ -11,7 +11,7 @@ export function Work() {
           id="work-title"
           eyebrow="Selected work"
           title="Apps that move money, data and stock."
-          intro="Product work from Rite Technologies and Buildnetic. Client names stay private."
+          intro="Products I've architected, built and led. Client and employer names stay private."
         />
         <div className="grid gap-5 md:grid-cols-2">
           {caseStudies.map((study, i) => (
