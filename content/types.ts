@@ -9,13 +9,24 @@ export type MockKind = "payments" | "kyc" | "vitals" | "shipment" | "feed";
 
 export type CaseStudy = {
   id: string;
+  /** URL segment for /work/[slug]. Lowercase, hyphenated, keyword-first. */
+  slug: string;
   title: string;
+  /** 150-160 characters, for the case page's meta description. */
+  metaDescription: string;
   domain: string;
   summary: string;
   role: string;
   stack: readonly string[];
   mock: MockKind;
   featured?: boolean;
+  /** Long-form case page content. Facts only: no client names, no metrics. */
+  page: {
+    overview: string;
+    challenge: string;
+    approach: readonly string[];
+    decisions: readonly { title: string; body: string }[];
+  };
 };
 
 export type Launch = {

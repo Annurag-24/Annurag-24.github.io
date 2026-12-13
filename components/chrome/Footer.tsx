@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/content/profile";
 import { Crab } from "@/components/mascot/Crab";
 import { Container } from "@/components/ui/Container";
@@ -6,21 +7,21 @@ export function Footer() {
   return (
     <footer className="overflow-hidden border-t border-line pt-9 text-soft">
       <Container className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4">
-        <a href="#top" className="font-display flex items-center gap-2.5 text-xl font-bold text-cream">
+        <Link href="/" className="font-display flex items-center gap-2.5 text-xl font-bold text-cream">
           <Crab className="w-10" still />
           <span>
             {profile.name}
             <span className="text-coral">.</span>
           </span>
-        </a>
+        </Link>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
-          <a href="#work" className="hover:text-cream">Work</a>
-          <a href="#skills" className="hover:text-cream">Skills</a>
-          <a href="#experience" className="hover:text-cream">Experience</a>
-          <a href="#about" className="hover:text-cream">About</a>
+          <Link href="/#work" className="hover:text-cream">Work</Link>
+          <Link href="/#skills" className="hover:text-cream">Skills</Link>
+          <Link href="/#experience" className="hover:text-cream">Experience</Link>
+          <Link href="/#about" className="hover:text-cream">About</Link>
           <a href="/llms.txt" className="hover:text-cream">llms.txt</a>
           {profile.links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="hover:text-cream">
+            <a key={l.href} href={l.href} target="_blank" rel="me noreferrer" className="hover:text-cream">
               {l.label}
             </a>
           ))}

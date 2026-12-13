@@ -3,6 +3,7 @@ import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
 import { profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
+import { workUrl } from "@/lib/routes";
 
 const PERSON_ID = `${site.url}/#person`;
 const WEBSITE_ID = `${site.url}/#website`;
@@ -63,6 +64,8 @@ export function buildSchemaGraph() {
           position: i + 1,
           item: {
             "@type": "CreativeWork",
+            "@id": `${workUrl(c.slug)}#article`,
+            url: workUrl(c.slug),
             name: c.title,
             description: c.summary,
             genre: c.domain.split(",")[0],
@@ -110,4 +113,40 @@ export function buildSchemaGraph() {
 /** Serialises JSON-LD safely for inline <script> tags (no `</script>` breakout). */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+/** Article + BreadcrumbList for a case study page, authored by the site's Person. */
+export function buildCaseStudySchema(study: import("@/content/types").CaseStudy) {
+  const url = workUrl(study.slug);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: study.title,
+        description: study.metaDescription,
+        url,
+        mainEntityOfPage: url,
+        image: `${site.url}/opengraph-image.png`,
+        inLanguage: "en",
+        datePublished: site.lastUpdated,
+        dateModified: site.lastUpdated,
+        author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: site.url },
+        publisher: { "@type": "Person", "@id": PERSON_ID, name: profile.name },
+        isPartOf: { "@id": WEBSITE_ID },
+        about: study.stack.map((name) => ({ "@type": "Thing", name })),
+        keywords: [...study.stack, study.domain.split(",")[0]].join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
+          { "@type": "ListItem", position: 3, name: study.title, item: url },
+        ],
+      },
+    ],
+  };
 }

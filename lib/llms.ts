@@ -4,6 +4,7 @@ import { launches } from "@/content/launches";
 import { profile, site } from "@/content/profile";
 import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
+import { workUrl } from "@/lib/routes";
 
 /**
  * /llms.txt: a Markdown summary of the site for AI assistants, generated
@@ -25,7 +26,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Selected work",
     "",
-    ...caseStudies.map((c) => `- **${c.title}** (${c.domain}): ${c.summary} Role: ${c.role} Stack: ${c.stack.join(", ")}.`),
+    ...caseStudies.map((c) => `- [${c.title}](${workUrl(c.slug)}) (${c.domain}): ${c.summary} Role: ${c.role} Stack: ${c.stack.join(", ")}.`),
     "",
     "## Independent client launches",
     "",

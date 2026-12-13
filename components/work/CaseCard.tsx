@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import type { PointerEvent } from "react";
 import { Chip } from "@/components/ui/Chip";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudy } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { workPath } from "@/lib/routes";
 import { MockScreen } from "./Mocks";
 
 /** A case study card with a pointer-following coral spotlight. */
@@ -20,7 +22,7 @@ export function CaseCard({ study, delay = 0 }: { study: CaseStudy; delay?: numbe
       <div
         onPointerMove={onMove}
         className={cn(
-          "group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-line bg-card transition-[border-color,transform] duration-500 hover:-translate-y-1.5 hover:border-coral/45",
+          "group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-line bg-card focus-within:border-coral transition-[border-color,transform] duration-500 hover:-translate-y-1.5 hover:border-coral/45",
           "before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,0%),rgb(255_106_77/0.14),transparent_60%)] before:opacity-0 before:transition-opacity before:duration-500 hover:before:opacity-100",
           study.featured && "md:flex-row",
         )}
@@ -31,7 +33,11 @@ export function CaseCard({ study, delay = 0 }: { study: CaseStudy; delay?: numbe
         />
         <div className={cn("flex flex-1 flex-col gap-3 p-6 sm:p-8", study.featured && "md:justify-center md:p-10")}>
           <span className="text-sm font-semibold text-coral">{study.domain}</span>
-          <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.2rem)] font-semibold leading-tight tracking-[-0.03em]">{study.title}</h3>
+          <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.2rem)] font-semibold leading-tight tracking-[-0.03em]">
+            <Link href={workPath(study.slug)} className="after:absolute after:inset-0 after:z-20 focus-visible:outline-none">
+              {study.title}
+            </Link>
+          </h3>
           <p className="text-soft">{study.summary}</p>
           <div className="flex flex-wrap gap-2">
             {study.stack.map((t) => (
@@ -42,6 +48,9 @@ export function CaseCard({ study, delay = 0 }: { study: CaseStudy; delay?: numbe
             <strong className="font-semibold text-coral">My role: </strong>
             {study.role}
           </p>
+          <span className="text-[15px] font-semibold text-cream transition-colors group-hover:text-coral" aria-hidden>
+            Read the case study
+          </span>
         </div>
       </div>
     </Reveal>

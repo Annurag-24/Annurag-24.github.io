@@ -1,0 +1,151 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CursorRing } from "@/components/chrome/CursorRing";
+import { Footer } from "@/components/chrome/Footer";
+import { Header } from "@/components/chrome/Header";
+import { Container } from "@/components/ui/Container";
+import { Chip } from "@/components/ui/Chip";
+import { MagneticLink } from "@/components/ui/MagneticLink";
+import { Reveal } from "@/components/ui/Reveal";
+import { MockScreen } from "@/components/work/Mocks";
+import { profile, site } from "@/content/profile";
+import { caseStudies, getCaseStudy } from "@/content/work";
+import { formatDate } from "@/lib/format";
+import { workPath } from "@/lib/routes";
+import { buildCaseStudySchema, serializeJsonLd } from "@/lib/schema";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return caseStudies.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (!study) return {};
+  const path = workPath(study.slug);
+  return {
+    title: study.title,
+    description: study.metaDescription,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      url: path,
+      siteName: site.name,
+      locale: site.locale,
+      title: `${study.title} | ${profile.name}`,
+      description: study.metaDescription,
+      authors: [site.url],
+      modifiedTime: site.lastUpdated,
+      tags: [...study.stack],
+    },
+    twitter: { card: "summary_large_image", title: `${study.title} | ${profile.name}`, description: study.metaDescription },
+  };
+}
+
+export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (!study) notFound();
+
+  const index = caseStudies.findIndex((c) => c.slug === study.slug);
+  const next = caseStudies[(index + 1) % caseStudies.length];
+  const { page } = study;
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildCaseStudySchema(study)) }} />
+      <CursorRing />
+      <Header />
+      <main className="pt-28">
+        <Container as="article" className="max-w-[1080px]">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="hover:text-cream">Home</Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li>
+                <Link href="/#work" className="hover:text-cream">Work</Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="text-cream">{study.title}</li>
+            </ol>
+          </nav>
+
+          <header>
+            <p className="text-sm font-semibold text-coral">{study.domain}</p>
+            <h1 className="font-display mt-3 text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{study.title}</h1>
+            <p className="mt-6 max-w-[62ch] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-soft">{page.overview}</p>
+            <p className="mt-5 text-sm text-soft">
+              By <Link href="/#about" className="font-semibold text-cream hover:text-coral">{profile.name}</Link>, {profile.role}. Updated{" "}
+              <time dateTime={site.lastUpdated}>{formatDate(site.lastUpdated)}</time>.
+            </p>
+          </header>
+
+          <MockScreen kind={study.mock} className="mt-10 min-h-[340px] rounded-[30px] border border-line" />
+          <p className="mt-3 text-sm text-soft">Illustration, not a product screenshot.</p>
+
+          <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <div className="space-y-12">
+              <Reveal as="div">
+                <h2 className="font-display text-3xl font-semibold tracking-tight">The challenge</h2>
+                <p className="mt-4 leading-relaxed text-soft">{page.challenge}</p>
+              </Reveal>
+              <Reveal as="div">
+                <h2 className="font-display text-3xl font-semibold tracking-tight">What I built</h2>
+                <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-soft marker:text-coral">
+                  {page.approach.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </Reveal>
+              <Reveal as="div">
+                <h2 className="font-display text-3xl font-semibold tracking-tight">Key decisions</h2>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {page.decisions.map((d) => (
+                    <section key={d.title} className="rounded-[22px] border border-line bg-card p-6">
+                      <h3 className="font-display text-xl font-semibold">{d.title}</h3>
+                      <p className="mt-2 text-soft">{d.body}</p>
+                    </section>
+                  ))}
+                </div>
+              </Reveal>
+            </div>
+
+            <aside className="h-fit space-y-6 rounded-[24px] border border-line bg-ink-2 p-6 lg:sticky lg:top-28">
+              <div>
+                <h2 className="text-sm font-semibold text-coral">My role</h2>
+                <p className="mt-1.5 text-cream">{study.role}</p>
+              </div>
+              <div>
+                <h2 className="text-sm font-semibold text-coral">Stack</h2>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {study.stack.map((t) => (
+                    <Chip key={t}>{t}</Chip>
+                  ))}
+                </div>
+              </div>
+              <MagneticLink href="/#contact" variant="solid" className="w-full">
+                Talk to me about this
+              </MagneticLink>
+            </aside>
+          </div>
+
+          <nav aria-label="More work" className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-line py-10">
+            <Link href="/#work" className="font-semibold text-soft hover:text-cream">
+              All work
+            </Link>
+            <Link href={workPath(next.slug)} className="group text-right">
+              <span className="block text-sm text-soft">Next case study</span>
+              <span className="font-display text-2xl font-semibold group-hover:text-coral">{next.title}</span>
+            </Link>
+          </nav>
+        </Container>
+      </main>
+      <Footer />
+    </>
+  );
+}
