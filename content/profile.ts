@@ -50,6 +50,7 @@ export const profile = {
 export const photo = {
   src: "/anurag-singh.jpg",
   small: "/anurag-singh-480.webp",
+  avatar: "/anurag-singh-96.webp",
   width: 800,
   height: 800,
   alt: "Anurag Singh, Flutter and React Native engineering lead in Mumbai",

@@ -43,7 +43,7 @@ export function Launches() {
                       </a>
                     ))
                   ) : (
-                    <span className="py-2 text-[15px] font-medium text-soft transition-colors group-hover:text-ink">{item.status}</span>
+                    <span className="py-2 text-[15px] text-soft transition-colors group-hover:text-ink">{item.status}</span>
                   )}
                 </div>
               </div>

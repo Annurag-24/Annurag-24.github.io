@@ -10,19 +10,18 @@ const outfit = localFont({
   variable: "--font-outfit",
   display: "swap",
   src: [
-    { path: "../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2", weight: "500" },
     { path: "../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2", weight: "600" },
     { path: "../node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2", weight: "700" },
-    { path: "../node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2", weight: "800" },
   ],
 });
 
+// Body text: "optional" lets the size-matched fallback paint immediately on a
+// slow first visit instead of re-rendering the largest paragraph later (LCP).
 const figtree = localFont({
   variable: "--font-figtree",
-  display: "swap",
+  display: "optional",
   src: [
     { path: "../node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2", weight: "400" },
-    { path: "../node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2", weight: "500" },
     { path: "../node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2", weight: "600" },
     { path: "../node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2", weight: "700" },
   ],

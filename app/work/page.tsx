@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { CaseCard } from "@/components/work/CaseCard";
 import { profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
+import { ogImage } from "@/lib/og";
 import { WORK_INDEX_PATH } from "@/lib/routes";
 import { buildWorkIndexSchema, serializeJsonLd } from "@/lib/schema";
 
@@ -25,8 +26,9 @@ export const metadata: Metadata = {
     locale: site.locale,
     title: `${TITLE} | ${profile.name}`,
     description: DESCRIPTION,
+    images: [ogImage("work", "Case studies by Anurag Singh")],
   },
-  twitter: { card: "summary_large_image", title: `${TITLE} | ${profile.name}`, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: `${TITLE} | ${profile.name}`, description: DESCRIPTION, images: ["/og/work.jpg"] },
 };
 
 export default function WorkIndexPage() {

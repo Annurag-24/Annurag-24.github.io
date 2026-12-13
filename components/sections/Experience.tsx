@@ -79,7 +79,7 @@ export function Experience() {
             <span className="text-soft">
               {education.school}, {education.period}
             </span>
-            <span className="font-display mt-5 block text-7xl font-extrabold leading-none tracking-[-0.05em] text-sage">{education.cgpa}</span>
+            <span className="font-display mt-5 block text-7xl font-bold leading-none tracking-[-0.05em] text-sage">{education.cgpa}</span>
             <span className="text-soft">CGPA out of 10</span>
           </Reveal>
         </div>

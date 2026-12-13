@@ -141,6 +141,7 @@ describe("photo and open source", () => {
     expect(person.image.url).toBe(`${site.url}${photo.src}`);
     expect(existsSync(join(process.cwd(), "public", photo.src))).toBe(true);
     expect(existsSync(join(process.cwd(), "public", photo.small))).toBe(true);
+    expect(existsSync(join(process.cwd(), "public", photo.avatar))).toBe(true);
   });
 
   it("publishes DevLens with its source code", async () => {
@@ -295,5 +296,14 @@ describe("availability wording", () => {
     for (const text of [visible, buildLlmsTxt(), buildLlmsFullTxt(), ...Object.values(markdownPages())]) {
       expect(text).not.toMatch(/freelanc/i);
     }
+  });
+});
+
+describe("preview images", () => {
+  it("has a generated preview image for the hire page, every hub, the work index and every case study", async () => {
+    const { hire } = await import("@/content/hire");
+    const { topics } = await import("@/content/topics");
+    const names = [hire.slug, "work", ...topics.map((t) => t.slug), ...caseStudies.map((c) => `work-${c.slug}`)];
+    for (const n of names) expect(existsSync(join(process.cwd(), "public", "og", `${n}.jpg`)), n).toBe(true);
   });
 });

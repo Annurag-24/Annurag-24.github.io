@@ -13,6 +13,7 @@ import { photo, profile, site } from "@/content/profile";
 import { topics } from "@/content/topics";
 import { caseStudies, getCaseStudy, relatedCaseStudies, seoTitle } from "@/content/work";
 import { formatDate } from "@/lib/format";
+import { ogImage } from "@/lib/og";
 import { WORK_INDEX_PATH, topicPath, workPath } from "@/lib/routes";
 import { buildCaseStudySchema, serializeJsonLd } from "@/lib/schema";
 
@@ -42,8 +43,9 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       authors: [site.url],
       modifiedTime: site.lastUpdated,
       tags: [...study.stack],
+      images: [ogImage(`work-${study.slug}`, study.title)],
     },
-    twitter: { card: "summary_large_image", title: `${title} | ${profile.name}`, description: study.metaDescription },
+    twitter: { card: "summary_large_image", title: `${title} | ${profile.name}`, description: study.metaDescription, images: [`/og/work-${study.slug}.jpg`] },
   };
 }
 
@@ -85,7 +87,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <p className="mt-6 max-w-[62ch] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-soft">{page.overview}</p>
             <p className="mt-5 flex items-center gap-3 text-sm text-soft">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
-              <img src={photo.small} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+              <img src={photo.avatar} alt="" width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover" />
               <span>
               By <Link href="/#about" className="font-semibold text-cream hover:text-coral">{profile.name}</Link>, {profile.role}. Updated{" "}
               <time dateTime={site.lastUpdated}>{formatDate(site.lastUpdated)}</time>.
