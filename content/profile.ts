@@ -48,6 +48,8 @@ export const site = {
   locale: "en_IN",
   /** Bump when content changes: feeds the visible date, sitemap and schema. */
   lastUpdated: "2026-12-13",
+  /** IndexNow key: the file public/<key>.txt proves ownership to Bing and other engines. */
+  indexNowKey: "15af29d8a5333d06ece0834884ef0a3d",
 } as const;
 
 export const ticker = {

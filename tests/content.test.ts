@@ -84,3 +84,47 @@ describe("SEO and GEO outputs", async () => {
     for (const f of faqs) expect(txt).toContain(f.question);
   });
 });
+
+describe("case study pages", async () => {
+  const { buildCaseStudySchema } = await import("@/lib/schema");
+  const sitemap = (await import("@/app/sitemap")).default;
+
+  it("have unique, URL-safe slugs and snippet-sized descriptions", () => {
+    const slugs = caseStudies.map((c) => c.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const c of caseStudies) {
+      expect(c.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect(c.metaDescription.length).toBeGreaterThanOrEqual(120);
+      expect(c.metaDescription.length).toBeLessThanOrEqual(160);
+      expect(`${c.title} | ${profile.name}`.length).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it("are all in the sitemap", () => {
+    const urls = sitemap().map((e) => e.url);
+    for (const c of caseStudies) expect(urls).toContain(`${site.url}/work/${c.slug}/`);
+  });
+
+  it("carry an Article by the site's Person and a breadcrumb", () => {
+    for (const c of caseStudies) {
+      const graph = buildCaseStudySchema(c)["@graph"];
+      const article = graph.find((n) => n["@type"] === "Article") as { author: { name: string } };
+      expect(article.author.name).toBe(profile.name);
+      expect(graph.some((n) => n["@type"] === "BreadcrumbList")).toBe(true);
+    }
+  });
+
+  it("keep long-form copy free of NDA names and metrics", () => {
+    const text = JSON.stringify(caseStudies.map((c) => c.page));
+    expect(text).not.toMatch(/gargi/i);
+    expect(text).not.toMatch(/\d+(\.\d+)?\s?%/);
+  });
+});
+
+describe("IndexNow", () => {
+  it("serves a key file that matches the configured key", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const key = await readFile(`public/${site.indexNowKey}.txt`, "utf8");
+    expect(key.trim()).toBe(site.indexNowKey);
+  });
+});

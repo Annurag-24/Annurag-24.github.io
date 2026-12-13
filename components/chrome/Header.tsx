@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { Crab } from "@/components/mascot/Crab";
@@ -8,12 +9,12 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 import { cn } from "@/lib/cn";
 
 export const NAV = [
-  { href: "#work", label: "Work" },
-  { href: "#launches", label: "Launches" },
-  { href: "#skills", label: "Skills" },
-  { href: "#lead", label: "How I lead" },
-  { href: "#experience", label: "Experience" },
-  { href: "#about", label: "About" },
+  { href: "/#work", label: "Work" },
+  { href: "/#launches", label: "Launches" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#lead", label: "How I lead" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
 ] as const;
 
 export function Header() {
@@ -42,24 +43,24 @@ export function Header() {
         )}
       >
         <Container className="flex min-h-[72px] items-center gap-6">
-          <a href="#top" className="font-display flex items-center gap-2.5 whitespace-nowrap text-xl font-bold tracking-tight">
+          <Link href="/" className="font-display flex items-center gap-2.5 whitespace-nowrap text-xl font-bold tracking-tight">
             <Crab className="w-11" still />
             <span>
               Anurag Singh<span className="text-coral">.</span>
             </span>
-          </a>
+          </Link>
           <nav aria-label="Sections" className="ml-auto hidden gap-1 lg:flex">
             {NAV.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="rounded-full px-3.5 py-2.5 text-soft transition-colors hover:bg-cream/5 hover:text-cream"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
-          <MagneticLink href="#contact" variant="solid" className="ml-auto min-h-11 whitespace-nowrap px-5 lg:ml-0">
+          <MagneticLink href="/#contact" variant="solid" className="ml-auto min-h-11 whitespace-nowrap px-5 lg:ml-0">
             Let&apos;s talk
           </MagneticLink>
         </Container>

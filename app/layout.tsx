@@ -77,6 +77,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-readable summary" />
+        {/* rel="me" ties this site to the same person's public profiles. */}
+        {profile.links.map((l) => (
+          <link key={l.href} rel="me" href={l.href} />
+        ))}
       </head>
       <body>
         <JsonLd />

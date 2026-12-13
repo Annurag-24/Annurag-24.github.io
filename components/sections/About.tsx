@@ -3,10 +3,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { faqs } from "@/content/faq";
 import { profile, site } from "@/content/profile";
+import { formatDate } from "@/lib/format";
 
-const updated = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
-  new Date(`${site.lastUpdated}T00:00:00Z`),
-);
+const updated = formatDate(site.lastUpdated);
 
 /**
  * A plain-language profile and answer-first FAQ. These are the passages

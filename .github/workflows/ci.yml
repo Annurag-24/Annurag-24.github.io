@@ -77,3 +77,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tell Bing (and Yandex, Seznam, Naver) about every URL in the live sitemap.
+      # ChatGPT search and Copilot draw on Bing's index. Failures don't fail the deploy.
+      - name: Submit URLs with IndexNow
+        continue-on-error: true
+        env:
+          SITE: https://annurag-24.github.io
+          KEY: ${{ vars.INDEXNOW_KEY || '15af29d8a5333d06ece0834884ef0a3d' }}
+        run: |
+          sleep 20
+          urls=$(curl -fsSL "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -sc .)
+          echo "Submitting: $urls"
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"annurag-24.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"$SITE/$KEY.txt\",\"urlList\":$urls}" \
+            -w "IndexNow HTTP %{http_code}\n"

@@ -3,53 +3,182 @@ import type { CaseStudy } from "./types";
 export const caseStudies: readonly CaseStudy[] = [
   {
     id: "payments",
+    slug: "flutter-mobile-payments-wallet",
     title: "Mobile payments platform",
     domain: "FinTech, Rite Technologies",
+    metaDescription:
+      "How Anurag Singh architected a Flutter payments wallet with NFC and QR payments, end-to-end encryption and a PCI DSS-aligned design at Rite Technologies.",
     summary:
       "I architected a Flutter wallet with NFC and QR payments, end-to-end encryption and a PCI DSS-aligned design.",
     role: "Architecture and Flutter lead for the wallet, NFC and QR flows.",
     stack: ["Flutter", "NFC", "QR", "Encryption"],
     mock: "payments",
     featured: true,
+    page: {
+      overview:
+        "The mobile payments platform is a Flutter digital wallet that lets customers pay by tapping their phone over NFC or by scanning a QR code. Anurag Singh owned its architecture at Rite Technologies, from the first structure proposal reviewed with the manager and CTO through to the payment flows that went into production.",
+      challenge:
+        "Payments leave no room for ambiguity. Every transaction has to be fast at the counter, safe on a device the company doesn't control, and traceable when something fails. The wallet needed two payment methods that behave very differently on Android and iOS, plus a security model strict enough to align with PCI DSS, the card industry's data security standard.",
+      approach: [
+        "Structured the app with Clean Architecture, so payment rules live in a pure Dart domain layer that can be tested without a device, a network or a card reader.",
+        "Built NFC tap-to-pay and QR payments as separate flows behind one payment interface, so the checkout screen doesn't care which method the customer chose.",
+        "Encrypted payment data end to end and kept sensitive values out of logs, crash reports and local storage, following PCI DSS-aligned design rules.",
+        "Guided three Flutter developers on implementation and unit-testing approach, so the payment and authentication modules were covered by tests before release.",
+      ],
+      decisions: [
+        {
+          title: "Why Flutter",
+          body: "One codebase for Android and iOS kept the payment logic identical on both platforms, which matters more in payments than almost anywhere else. Native code was used only where the device APIs demanded it.",
+        },
+        {
+          title: "Why Clean Architecture",
+          body: "Separating the domain from the UI and the platform made the riskiest code, the rules that move money, the easiest code to test and review.",
+        },
+      ],
+    },
   },
   {
     id: "kyc",
+    slug: "flutter-kyc-bank-linking-plaid-onfido",
     title: "Bank linking and KYC",
     domain: "FinTech, Rite Technologies",
+    metaDescription:
+      "A production Flutter FinTech app with Plaid bank linking and Onfido KYC/AML checks on a GDPR-compliant Node.js API, built by Anurag Singh at Rite Technologies.",
     summary:
       "A production Flutter app with Plaid bank linking and Onfido KYC/AML checks, on a GDPR-compliant Node.js API.",
     role: "Flutter app, Plaid and Onfido integration, and the Node.js API layer.",
     stack: ["Flutter", "Plaid", "Onfido", "Node.js"],
     mock: "kyc",
+    page: {
+      overview:
+        "This FinTech app onboards customers by verifying who they are and linking their bank account inside a single Flutter flow. Anurag Singh built the mobile app and its integrations with Plaid for bank linking and Onfido for identity (KYC) and anti-money-laundering (AML) checks, backed by a Node.js and Express API designed to comply with GDPR.",
+      challenge:
+        "Onboarding is where FinTech apps lose people. Identity checks and bank linking each involve a third-party flow, document capture and waiting for a result, and every extra step costs sign-ups. At the same time the data involved, identity documents and bank details, is some of the most sensitive personal data there is, so storage and access had to follow GDPR.",
+      approach: [
+        "Integrated Plaid Link so customers connect their bank in-app, with the API exchanging tokens server-side so bank credentials never touch the mobile app.",
+        "Integrated Onfido document and identity verification, handling each result state (clear, needs review, rejected) with a clear next step for the customer.",
+        "Built the Node.js and Express API layer that brokers both providers, keeping secrets on the server and personal data to the minimum each step needs.",
+        "Designed the flow so a customer can leave and resume onboarding without repeating completed steps.",
+      ],
+      decisions: [
+        {
+          title: "Server-side token exchange",
+          body: "Keeping provider secrets and access tokens on the API, not in the app, reduces what an attacker can extract from a device and keeps the app simpler to audit.",
+        },
+        {
+          title: "Designing for GDPR from the start",
+          body: "Deciding up front what is stored, where and for how long is far cheaper than retrofitting deletion and access rules after launch.",
+        },
+      ],
+    },
   },
   {
     id: "monitoring",
+    slug: "healthtech-patient-monitoring-offline-sync",
     title: "Real-time patient monitoring",
     domain: "HealthTech, Rite Technologies",
+    metaDescription:
+      "A HealthTech patient-monitoring app with native Android background-sensor modules and offline-first sync, bridged into Flutter with Pigeon, by Anurag Singh.",
     summary:
       "Native Android background-sensor modules with offline-first sync, bridged into Flutter through Pigeon.",
     role: "Native Android sensor modules, offline sync and the Flutter bridge.",
     stack: ["Flutter", "Kotlin", "Pigeon", "Offline-first"],
     mock: "vitals",
+    page: {
+      overview:
+        "This HealthTech app collects patient readings from device sensors in the background and keeps them safe even when the phone loses its connection. Anurag Singh built the native Android sensor modules in Kotlin, the offline-first sync that queues readings until they can be delivered, and the type-safe bridge into the Flutter app using Pigeon.",
+      challenge:
+        "Health data can't simply be dropped when a network request fails. The app had to keep reading sensors while it wasn't on screen, which Android restricts heavily to save battery, and it had to store readings locally and sync them later without duplicates or gaps.",
+      approach: [
+        "Wrote the background sensor collection natively in Kotlin, where Android's background execution rules can be handled properly, instead of forcing it through a cross-platform plugin.",
+        "Stored every reading locally first, then synced queued readings to the server when a connection returned, so connectivity never decides whether data is kept.",
+        "Generated the Flutter-to-native interface with Pigeon, giving both sides type-checked method calls instead of hand-written, string-keyed platform channels.",
+        "Kept the Flutter UI responsible only for display and user actions, with all collection and sync logic in the native and data layers.",
+      ],
+      decisions: [
+        {
+          title: "Native where it matters",
+          body: "Flutter handles the interface well, but long-running background sensor work belongs in native code. Choosing per feature, not per app, kept both parts reliable.",
+        },
+        {
+          title: "Offline-first, not offline-tolerant",
+          body: "Writing locally first and syncing afterwards makes the network an optimisation rather than a dependency, which is the right default for medical data.",
+        },
+      ],
+    },
   },
   {
     id: "oms",
+    slug: "ibm-sterling-oms-order-management",
     title: "Order management on IBM Sterling OMS",
     domain: "Enterprise supply chain, Buildnetic",
+    metaDescription:
+      "Enterprise order management on IBM Sterling OMS: inventory search, shipment workflows and integrations, led by Anurag Singh as Module Lead at Buildnetic.",
     summary:
       "Inventory search, shipment lifecycle workflows and integrations, alongside the mobile and web apps around them.",
     role: "Module lead across the mobile, web, QA and design workstreams.",
     stack: ["IBM Sterling OMS", "React", "TypeScript"],
     mock: "shipment",
+    page: {
+      overview:
+        "At Buildnetic, Anurag Singh leads a module of enterprise supply-chain work built on IBM Sterling Order Management System (OMS), the platform large retailers use to track inventory and orders across warehouses, stores and carriers. His work covers inventory search, shipment lifecycle workflows and integration improvements, alongside the mobile and web applications that sit on top of them.",
+      challenge:
+        "Order management touches every part of a retail business. An order moves through inventory checks, allocation, picking, shipping and delivery, and each step can involve a different system. Changes have to be planned across mobile, web, QA and design together, because a gap in any one of them shows up as a stuck order.",
+      approach: [
+        "Turned client requirement workshops into module plans, estimates and sprint work for a 13-person team of mobile and web developers, QA engineers and designers.",
+        "Worked on inventory search and shipment lifecycle workflows, the states an order passes through from allocation to delivery.",
+        "Reviewed implementation approaches and code, and resolved integration dependencies between the mobile, web and OMS workstreams.",
+        "Coordinated defect analysis, QA validation and release readiness across mobile and web.",
+      ],
+      decisions: [
+        {
+          title: "Lead and still build",
+          body: "Staying hands-on in reviews and selected features keeps technical decisions grounded in the code the team actually ships.",
+        },
+        {
+          title: "Plan across workstreams",
+          body: "Planning mobile, web, QA and design as one module, not four queues, is what keeps integration problems from surfacing at release time.",
+        },
+      ],
+    },
   },
   {
     id: "social",
+    slug: "firebase-real-time-social-app",
     title: "Real-time social app",
     domain: "Consumer, Rite Technologies",
+    metaDescription:
+      "A real-time social app on Firebase, with Firestore, Realtime Database and Cloud Functions plus a React web client, designed by Anurag Singh at Rite.",
     summary:
       "Designed the Firebase backend with Firestore, Realtime Database and Cloud Functions, plus a React web client.",
     role: "Firebase backend design and the React web client.",
     stack: ["Firebase", "Cloud Functions", "React"],
     mock: "feed",
+    page: {
+      overview:
+        "This consumer social app updates in real time as people post, react and message. Anurag Singh designed its Firebase backend, combining Cloud Firestore, the Realtime Database and Cloud Functions, and built the React web client that runs alongside the mobile app.",
+      challenge:
+        "Social features feel broken if they lag. Feeds, reactions and presence need to update instantly for everyone, while costs and security rules have to stay under control as usage grows. Each Firebase database is good at different things, so the data model had to put each kind of data in the right place.",
+      approach: [
+        "Used Cloud Firestore for structured, queryable data such as profiles and posts, and the Realtime Database for fast-changing state such as presence.",
+        "Moved trusted logic, such as counters and notifications, into Cloud Functions so clients can't tamper with it.",
+        "Wrote security rules alongside the data model, so access control was designed in rather than added later.",
+        "Built a React web client on the same backend, so web and mobile users share one live feed.",
+      ],
+      decisions: [
+        {
+          title: "Two databases on purpose",
+          body: "Firestore and the Realtime Database have different strengths and pricing. Splitting data by how it is read and written kept the app fast and the bill predictable.",
+        },
+        {
+          title: "Logic on the server",
+          body: "Anything that affects other users runs in Cloud Functions, which keeps the client simple and the data trustworthy.",
+        },
+      ],
+    },
   },
 ];
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return caseStudies.find((c) => c.slug === slug);
+}
