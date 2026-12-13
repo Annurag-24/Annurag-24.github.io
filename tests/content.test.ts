@@ -195,3 +195,39 @@ describe("freelance case studies stay anonymous", () => {
     expect(new Set(caseStudies.map((c) => c.slug)).size).toBe(caseStudies.length);
   });
 });
+
+describe("expertise hubs and search titles", () => {
+  const SUFFIX = " | Anurag Singh".length;
+  const banned = /Glen\s?Raven|\bBNI\b|Delhi|Udyogo|Sugar\s?Gold|Salonline|Gargi|\bPNG\b|Buildnetic|\bRite\b/i;
+
+  it("keeps every hub's title, description and FAQ in shape", async () => {
+    const { topics } = await import("@/content/topics");
+    expect(topics.length).toBeGreaterThanOrEqual(3);
+    for (const t of topics) {
+      expect(t.title.length + SUFFIX).toBeLessThanOrEqual(60);
+      expect(t.description.length).toBeGreaterThanOrEqual(150);
+      expect(t.description.length).toBeLessThanOrEqual(160);
+      expect(t.intro[0]).toMatch(/^I'm Anurag Singh/);
+      expect(t.faqs.length).toBeGreaterThanOrEqual(3);
+      expect(caseStudies.filter(t.matches).length).toBeGreaterThanOrEqual(3);
+      const text = JSON.stringify({ ...t, matches: undefined });
+      expect(text).not.toMatch(banned);
+      expect(text).not.toMatch(/\d+(\.\d+)?\s?%|\d[\d,]*\+/);
+    }
+  });
+
+  it("gives every case study a keyword search title that fits in results", async () => {
+    const { seoTitle } = await import("@/content/work");
+    for (const c of caseStudies) expect(seoTitle(c).length + SUFFIX).toBeLessThanOrEqual(60);
+  });
+
+  it("puts every case study and hub in llms-full.txt, with no private names or metrics", async () => {
+    const { buildLlmsFullTxt } = await import("@/lib/llms");
+    const { topics } = await import("@/content/topics");
+    const out = buildLlmsFullTxt();
+    for (const c of caseStudies) expect(out).toContain(`/work/${c.slug}/`);
+    for (const t of topics) expect(out).toContain(`/${t.slug}/`);
+    expect(out).not.toMatch(/Gargi|\bPNG\b|Glen\s?Raven|Udyogo|Sugar\s?Gold/i);
+    expect(out).not.toMatch(/\d+(\.\d+)?\s?%/);
+  });
+});

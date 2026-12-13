@@ -4,7 +4,8 @@ import { launches } from "@/content/launches";
 import { profile, site } from "@/content/profile";
 import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
-import { workUrl } from "@/lib/routes";
+import { topics } from "@/content/topics";
+import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 /**
  * /llms.txt: a Markdown summary of the site for AI assistants, generated
@@ -24,7 +25,13 @@ export function buildLlmsTxt(): string {
     `- Also known as: ${profile.alternateName}`,
     `- Last updated: ${site.lastUpdated}`,
     "",
+    "## Expertise",
+    "",
+    ...topics.map((t) => `- [${t.h1}](${topicUrl(t.slug)}): ${t.intro[0]}`),
+    "",
     "## Selected work",
+    "",
+    `All case studies: ${workIndexUrl}`,
     "",
     ...caseStudies.map((c) => `- [${c.title}](${workUrl(c.slug)}) (${c.domain}): ${c.summary} Role: ${c.role} Stack: ${c.stack.join(", ")}.${c.repository ? ` Source: ${c.repository.url}` : ""}`),
     "",
@@ -53,5 +60,42 @@ export function buildLlmsTxt(): string {
     "",
     ...faqs.flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
   ];
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+}
+
+/**
+ * /llms-full.txt: the complete text of every expertise page and case study,
+ * for AI assistants that want the whole site in one request.
+ */
+export function buildLlmsFullTxt(): string {
+  const lines: string[] = [buildLlmsTxt().trim(), "", "---", "", "# Expertise, in full", ""];
+  for (const t of topics) {
+    lines.push(`## ${t.h1}`, "", `URL: ${topicUrl(t.slug)}`, "", ...t.intro.flatMap((p) => [p, ""]));
+    for (const s of t.sections) lines.push(`### ${s.heading}`, "", ...s.items.map((i) => `- ${i}`), "");
+    lines.push("### Questions people ask", "", ...t.faqs.flatMap((f) => [`**${f.question}**`, "", f.answer, ""]));
+  }
+  lines.push("---", "", "# Case studies, in full", "");
+  for (const c of caseStudies) {
+    lines.push(
+      `## ${c.title}`,
+      "",
+      `URL: ${workUrl(c.slug)}`,
+      `Industry: ${c.domain}. Stack: ${c.stack.join(", ")}. My role: ${c.role}`,
+      "",
+      c.page.overview,
+      "",
+      "### The challenge",
+      "",
+      c.page.challenge,
+      "",
+      "### What I built",
+      "",
+      ...c.page.approach.map((a) => `- ${a}`),
+      "",
+      "### Key decisions",
+      "",
+      ...c.page.decisions.flatMap((d) => [`**${d.title}.** ${d.body}`, ""]),
+    );
+  }
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }

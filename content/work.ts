@@ -249,6 +249,45 @@ export const caseStudies: readonly CaseStudy[] = ORDER.map((id) => {
 });
 
 /** One wide featured card plus an even number of cards, so no row is left half-empty. */
+/**
+ * Search titles (before the " | Anurag Singh" suffix), keyword-first and
+ * at most 45 characters. The on-page H1 stays the plain project name.
+ */
+const SEO_TITLES: Record<(typeof ORDER)[number], string> = {
+  payments: "Flutter Payments Wallet with NFC and QR",
+  gold: "Digital Gold Platform: Django and Flutter",
+  carpool: "Carpooling App: NestJS, PostGIS, Flutter",
+  "rn-monorepo": "React Native and React Monorepo for B2B",
+  attendance: "Face Recognition Attendance SaaS",
+  devlens: "DevLens: Open-Source Flutter Debugger",
+  kyc: "Flutter KYC App with Plaid and Onfido",
+  fleet: "Flutter Fleet App with Background GPS",
+  school: "Flutter School App with Role Permissions",
+  monitoring: "HealthTech Monitoring App, Offline Sync",
+  kiosk: "Flutter Self-Service Kiosk for Duty-Free",
+  "chapter-accounting": "Flutter and Laravel Accounting App",
+  salon: "Salon Booking and POS: Flutter and React",
+  "ai-crm": "AI Social Listening CRM: NestJS, FastAPI",
+  oms: "IBM Sterling OMS Order Management",
+  social: "Real-Time Social App on Firebase",
+};
+
+export function seoTitle(study: CaseStudy): string {
+  return SEO_TITLES[study.id as (typeof ORDER)[number]] ?? study.title;
+}
+
+/** Up to three other case studies that share the most stack items. */
+export function relatedCaseStudies(study: CaseStudy, count = 3): CaseStudy[] {
+  const mine = new Set(study.stack.map((s) => s.toLowerCase()));
+  return caseStudies
+    .filter((c) => c.id !== study.id)
+    .map((c) => ({ c, score: c.stack.filter((s) => mine.has(s.toLowerCase())).length }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map((x) => x.c);
+}
+
 export const HOME_COUNT = 7;
 export const homeCaseStudies = caseStudies.slice(0, HOME_COUNT);
 

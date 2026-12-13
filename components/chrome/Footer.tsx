@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { topics } from "@/content/topics";
+import { topicPath } from "@/lib/routes";
 import { profile } from "@/content/profile";
 import { Crab } from "@/components/mascot/Crab";
 import { Container } from "@/components/ui/Container";
@@ -16,6 +18,11 @@ export function Footer() {
         </Link>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
           <Link href="/work/" className="hover:text-cream">Work</Link>
+          {topics.map((t) => (
+            <Link key={t.slug} href={topicPath(t.slug)} className="hover:text-cream">
+              {t.slug === "flutter-developer" ? "Flutter" : t.slug === "react-native-developer" ? "React Native" : "Full-stack"}
+            </Link>
+          ))}
           <Link href="/#skills" className="hover:text-cream">Skills</Link>
           <Link href="/#experience" className="hover:text-cream">Experience</Link>
           <Link href="/#about" className="hover:text-cream">About</Link>

@@ -3,7 +3,9 @@ import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
 import { photo, profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
-import { workIndexUrl, workUrl } from "@/lib/routes";
+import type { Topic } from "@/content/topics";
+import type { CaseStudy } from "@/content/types";
+import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 const PERSON_ID = `${site.url}/#person`;
 const WEBSITE_ID = `${site.url}/#website`;
@@ -13,7 +15,7 @@ const PAGE_ID = `${site.url}/#profilepage`;
  * One JSON-LD graph describing the person, the site and the page, built
  * from the same typed content the page renders so the two never drift.
  */
-export function buildSchemaGraph() {
+export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "home" } = {}) {
   const person = {
     "@type": "Person",
     "@id": PERSON_ID,
@@ -41,6 +43,12 @@ export function buildSchemaGraph() {
       name: education.degree,
     },
     knowsAbout: profile.knowsAbout,
+    hasOccupation: {
+      "@type": "Occupation",
+      name: profile.jobTitle,
+      occupationLocation: { "@type": "City", name: `${profile.city}, India` },
+      skills: profile.knowsAbout.join(", "),
+    },
     sameAs: profile.links.map((l) => l.href),
   };
 
@@ -115,7 +123,10 @@ export function buildSchemaGraph() {
     })),
   };
 
-  return { "@context": "https://schema.org", "@graph": [person, website, page, faq] };
+  // ProfilePage and FAQPage describe the homepage only; other pages get the
+  // Person and WebSite entities so their own markup can reference them.
+  const graph = part === "site" ? [person, website] : part === "home" ? [page, faq] : [person, website, page, faq];
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 /** Serialises JSON-LD safely for inline <script> tags (no `</script>` breakout). */
@@ -204,6 +215,49 @@ export function buildWorkIndexSchema() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
           { "@type": "ListItem", position: 2, name: "Work", item: workIndexUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** WebPage + FAQPage + ItemList + BreadcrumbList for an expertise hub. */
+export function buildTopicSchema(topic: Topic, studies: readonly CaseStudy[]) {
+  const url = topicUrl(topic.slug);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#page`,
+        url,
+        name: topic.h1,
+        description: topic.description,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        author: { "@id": PERSON_ID },
+        dateModified: site.lastUpdated,
+        inLanguage: "en",
+        hasPart: {
+          "@type": "ItemList",
+          name: `${topic.h1}: case studies`,
+          itemListElement: studies.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: workUrl(c.slug), name: c.title })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: topic.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: topic.h1, item: url },
         ],
       },
     ],

@@ -10,7 +10,7 @@ import { caseStudies } from "@/content/work";
 import { WORK_INDEX_PATH } from "@/lib/routes";
 import { buildWorkIndexSchema, serializeJsonLd } from "@/lib/schema";
 
-const TITLE = "Case studies: Flutter, React Native and full-stack";
+const TITLE = "Case Studies: Flutter, React Native, Web";
 const DESCRIPTION =
   "Case studies of apps I've architected and built: FinTech, mobility, HR tech, EdTech, travel retail and SaaS, in Flutter, React Native, React and Node.js.";
 

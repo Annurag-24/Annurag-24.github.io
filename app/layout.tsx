@@ -83,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ))}
       </head>
       <body>
-        <JsonLd />
+        <JsonLd part="site" />
         {children}
       </body>
     </html>
