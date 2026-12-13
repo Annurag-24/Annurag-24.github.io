@@ -158,7 +158,7 @@ export function buildCaseStudySchema(study: import("@/content/types").CaseStudy)
         description: study.metaDescription,
         url,
         mainEntityOfPage: url,
-        image: `${site.url}/opengraph-image.png`,
+        image: `${site.url}/og/work-${study.slug}.jpg`,
         inLanguage: "en",
         datePublished: site.lastUpdated,
         dateModified: site.lastUpdated,

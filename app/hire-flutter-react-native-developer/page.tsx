@@ -13,6 +13,7 @@ import { topics } from "@/content/topics";
 import { homeCaseStudies } from "@/content/work";
 import { whatsappUrl } from "@/lib/contact";
 import { formatDate } from "@/lib/format";
+import { ogImage } from "@/lib/og";
 import { topicPath } from "@/lib/routes";
 import { buildHireSchema, serializeJsonLd } from "@/lib/schema";
 
@@ -29,8 +30,9 @@ export const metadata: Metadata = {
     locale: site.locale,
     title: `${hire.title} | ${profile.name}`,
     description: hire.description,
+    images: [ogImage(hire.slug, hire.h1)],
   },
-  twitter: { card: "summary_large_image", title: `${hire.title} | ${profile.name}`, description: hire.description },
+  twitter: { card: "summary_large_image", title: `${hire.title} | ${profile.name}`, description: hire.description, images: [`/og/${hire.slug}.jpg`] },
 };
 
 const H2 = "font-display text-[clamp(1.9rem,3.5vw,2.8rem)] font-semibold tracking-tight";
@@ -74,7 +76,7 @@ export default function HirePage() {
             </div>
             <picture className="hidden lg:block">
               <source srcSet={photo.small} type="image/webp" />
-              <img src={photo.src} alt={photo.alt} width={200} height={200} className="size-48 rounded-[32px] border border-line object-cover" />
+              <img src={photo.src} alt={photo.alt} width={200} height={200} loading="lazy" decoding="async" className="size-48 rounded-[32px] border border-line object-cover" />
             </picture>
           </header>
 

@@ -37,7 +37,7 @@ export function Footer() {
       </Container>
       <p
         aria-hidden
-        className="font-display select-none whitespace-nowrap pt-8 text-center text-[clamp(64px,16vw,240px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(244_239_230/0.14)]"
+        className="font-display select-none whitespace-nowrap pt-8 text-center text-[clamp(64px,16vw,240px)] font-bold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(244_239_230/0.14)]"
       >
         {profile.name}
       </p>

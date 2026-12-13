@@ -87,3 +87,7 @@ The old Vercel address (`anurag-portfolio-lovat.vercel.app`) permanently redirec
 - The jewellery retail client is under an active NDA. Its name and links must never appear.
 - Copy contains no performance figures (percentages or "N+" counts).
 - Every external link uses https, ids are unique, and each launch shows either links or a status.
+
+### Preview images
+
+Each hire, expertise and case page has its own 1200×630 preview image in `public/og/`. After changing a page title, run `npm run build && python3 scripts/generate-og.py && npm run build` and commit the images. A test fails if any page is missing its image.

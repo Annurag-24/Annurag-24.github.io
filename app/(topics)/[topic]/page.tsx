@@ -11,6 +11,7 @@ import { photo, profile, site } from "@/content/profile";
 import { getTopic, topics } from "@/content/topics";
 import { caseStudies } from "@/content/work";
 import { formatDate } from "@/lib/format";
+import { ogImage } from "@/lib/og";
 import { topicPath } from "@/lib/routes";
 import { buildTopicSchema, serializeJsonLd } from "@/lib/schema";
 
@@ -36,8 +37,9 @@ export async function generateMetadata({ params }: PageProps<"/[topic]">): Promi
       locale: site.locale,
       title: `${topic.title} | ${profile.name}`,
       description: topic.description,
+      images: [ogImage(topic.slug, topic.h1)],
     },
-    twitter: { card: "summary_large_image", title: `${topic.title} | ${profile.name}`, description: topic.description },
+    twitter: { card: "summary_large_image", title: `${topic.title} | ${profile.name}`, description: topic.description, images: [`/og/${topic.slug}.jpg`] },
   };
 }
 
@@ -79,7 +81,7 @@ export default async function TopicPage({ params }: PageProps<"/[topic]">) {
             </div>
             <picture className="hidden lg:block">
               <source srcSet={photo.small} type="image/webp" />
-              <img src={photo.src} alt={photo.alt} width={200} height={200} className="size-48 rounded-[32px] border border-line object-cover" />
+              <img src={photo.src} alt={photo.alt} width={200} height={200} loading="lazy" decoding="async" className="size-48 rounded-[32px] border border-line object-cover" />
             </picture>
           </header>
 
