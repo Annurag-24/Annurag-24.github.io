@@ -1,14 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "headers": [
+  "redirects": [
     {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-      ]
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "anurag-portfolio-lovat.vercel.app" }],
+      "destination": "https://annurag-24.github.io/:path*",
+      "permanent": true
     }
   ]
 }

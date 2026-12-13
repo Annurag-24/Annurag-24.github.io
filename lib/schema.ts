@@ -19,7 +19,7 @@ export function buildSchemaGraph() {
     name: profile.name,
     alternateName: profile.alternateName,
     url: site.url,
-    image: `${site.url}/opengraph-image`,
+    image: `${site.url}/opengraph-image.png`,
     email: `mailto:${profile.email}`,
     jobTitle: profile.jobTitle,
     description: profile.about[0],

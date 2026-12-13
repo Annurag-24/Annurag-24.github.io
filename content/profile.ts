@@ -38,7 +38,7 @@ export const profile = {
 } as const;
 
 export const site = {
-  url: "https://anurag-portfolio-lovat.vercel.app",
+  url: "https://annurag-24.github.io",
   name: "Anurag Singh",
   /** 50-60 characters, name and core keywords first. */
   title: "Anurag Singh | Flutter, React Native & Web Engineering Lead",

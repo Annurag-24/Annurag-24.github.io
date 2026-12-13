@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/profile";
 
+// Prerendered into the static export.
+export const dynamic = "force-static";
+
 /** Search and AI crawlers that should be able to read and cite the site. */
 const AI_CRAWLERS = [
   "GPTBot",
