@@ -53,7 +53,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.1 }}
         >
           <span className="size-2 animate-ping-soft rounded-full bg-coral" aria-hidden />
-          {profile.name}, {profile.role}
+          {profile.name}, {profile.headlineRole}
         </motion.h1>
         <p className="font-display mt-6 text-[clamp(3.1rem,7.2vw,6.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
           {profile.headline.map((line, i) => (
@@ -71,11 +71,11 @@ export function Hero() {
         <motion.div initial={false} animate={{ y: show ? 0 : 24 }} transition={{ duration: 0.9, delay: 0.6 }}>
           <p className="mb-8 mt-7 max-w-[33em] text-[clamp(1.1rem,1.5vw,1.3rem)] text-soft">{profile.intro}</p>
           <div className="flex flex-wrap gap-3">
-            <MagneticLink href="#work" variant="solid">See selected work</MagneticLink>
-            <MagneticLink href="#contact">Get in touch</MagneticLink>
+            <MagneticLink href="/hire-freelance-developer/" variant="solid">Hire me for a project</MagneticLink>
+            <MagneticLink href="#work">See selected work</MagneticLink>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-soft">
-            {[profile.location, profile.workMode, profile.education].map((m) => (
+            {[profile.freelance.status, profile.location, profile.workMode].map((m) => (
               <li key={m} className="flex items-center gap-2 before:size-1.5 before:rounded-full before:bg-sage before:content-['']">
                 {m}
               </li>

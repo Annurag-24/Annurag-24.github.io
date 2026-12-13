@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[topic]">): Promi
   return {
     title: topic.title,
     description: topic.description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: { "text/markdown": `/md/${topic.slug}.md` } },
     openGraph: {
       type: "profile",
       url: path,
@@ -135,7 +135,7 @@ export default async function TopicPage({ params }: PageProps<"/[topic]">) {
               ))}
               <Link href="/work/" className="font-semibold hover:text-cream">All case studies</Link>
             </div>
-            <MagneticLink href="/#contact" variant="solid">Talk to me about your project</MagneticLink>
+            <MagneticLink href="/hire-freelance-developer/" variant="solid">Hire me for your project</MagneticLink>
           </nav>
         </Container>
       </main>

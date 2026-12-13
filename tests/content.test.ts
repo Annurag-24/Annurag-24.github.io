@@ -231,3 +231,44 @@ describe("expertise hubs and search titles", () => {
     expect(out).not.toMatch(/\d+(\.\d+)?\s?%/);
   });
 });
+
+describe("freelance hire page", () => {
+  it("fits search results and never shows prices or rates", async () => {
+    const { hire } = await import("@/content/hire");
+    const { topics } = await import("@/content/topics");
+    expect(hire.title.length + " | Anurag Singh".length).toBeLessThanOrEqual(60);
+    expect(hire.description.length).toBeGreaterThanOrEqual(150);
+    expect(hire.description.length).toBeLessThanOrEqual(160);
+    const text = JSON.stringify({ hire, topics: topics.map((t) => ({ ...t, matches: undefined })), profile, faqs });
+    // Owner decision: no prices, rates or currency amounts anywhere.
+    expect(text).not.toMatch(/[₹$€£]\s?\d|\d\s?(USD|INR|\/hr|per hour|per month|lakh)|\brs\.?\s?\d/i);
+    expect(text).not.toMatch(/Gargi|\bPNG\b|Glen\s?Raven|Udyogo|Sugar\s?Gold/i);
+  });
+
+  it("is in the sitemap and llms.txt with working contact details", async () => {
+    const { default: sitemap } = await import("@/app/sitemap");
+    const { buildLlmsTxt } = await import("@/lib/llms");
+    const { whatsappUrl } = await import("@/lib/contact");
+    expect(sitemap().map((e) => e.url)).toContain(`${site.url}/hire-freelance-developer/`);
+    const llms = buildLlmsTxt();
+    expect(llms).toContain("/hire-freelance-developer/");
+    expect(llms).toContain(profile.freelance.status);
+    expect(whatsappUrl()).toMatch(/^https:\/\/wa\.me\/91\d{10}\?text=/);
+  });
+});
+
+describe("markdown twins", () => {
+  it("has one twin per public page and every /md/ link in sitemap.md resolves", async () => {
+    const { markdownPages, buildSitemapMd } = await import("@/lib/markdown");
+    const { topics } = await import("@/content/topics");
+    const pages = markdownPages();
+    expect(Object.keys(pages)).toHaveLength(3 + topics.length + caseStudies.length);
+    const links = [...buildSitemapMd().matchAll(/\/md\/([a-z0-9-]+)\.md/g)].map((m) => m[1]);
+    expect(links.length).toBeGreaterThan(caseStudies.length);
+    for (const name of links) expect(pages[name], name).toBeTruthy();
+    for (const body of Object.values(pages)) {
+      for (const m of body.matchAll(/\/md\/([a-z0-9-]+)\.md/g)) expect(pages[m[1]], m[1]).toBeTruthy();
+      expect(body).not.toMatch(/Gargi|\bPNG\b/);
+    }
+  });
+});

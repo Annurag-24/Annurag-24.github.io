@@ -4,6 +4,7 @@ import { launches } from "@/content/launches";
 import { profile, site } from "@/content/profile";
 import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
+import { hire } from "@/content/hire";
 import { topics } from "@/content/topics";
 import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
@@ -24,6 +25,17 @@ export function buildLlmsTxt(): string {
     `- Location: ${profile.location} (${profile.workMode.toLowerCase()})`,
     `- Also known as: ${profile.alternateName}`,
     `- Last updated: ${site.lastUpdated}`,
+    "",
+    `Every page is also available as Markdown: start with ${site.url}/sitemap.md, or go straight to the hire page at ${site.url}/md/hire-freelance-developer.md.`,
+    "The complete text of the site, including every case study, is in one file at " + `${site.url}/llms-full.txt.`,
+    "",
+    "## Freelance availability",
+    "",
+    `${profile.freelance.status}. ${profile.freelance.detail} No rates are published; every quote is written for the project.`,
+    `- Hire page with services, process and an inquiry form: ${site.url}/${hire.slug}/`,
+    `- WhatsApp: ${profile.whatsapp.display}`,
+    `- Email: ${profile.email}`,
+    ...hire.services.map((s) => `- Service: ${s.title}. ${s.body}`),
     "",
     "## Expertise",
     "",
