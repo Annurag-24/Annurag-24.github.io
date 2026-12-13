@@ -36,7 +36,7 @@ export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "ho
     telephone: `+${profile.whatsapp.number}`,
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "freelance project inquiries",
+      contactType: "project inquiries",
       email: profile.email,
       telephone: `+${profile.whatsapp.number}`,
       url: `${site.url}/${hire.slug}/`,
@@ -275,7 +275,7 @@ export function buildTopicSchema(topic: Topic, studies: readonly CaseStudy[]) {
   };
 }
 
-/** Services, FAQ and breadcrumb for the freelance hire page. No prices by owner decision. */
+/** Services, FAQ and breadcrumb for the hire page. No prices by owner decision. */
 export function buildHireSchema() {
   const url = `${site.url}/${hire.slug}/`;
   return {
@@ -296,7 +296,7 @@ export function buildHireSchema() {
       {
         "@type": "OfferCatalog",
         "@id": `${url}#services`,
-        name: "Freelance development services",
+        name: "Development services",
         itemListElement: hire.services.map((s) => ({
           "@type": "Offer",
           itemOffered: {

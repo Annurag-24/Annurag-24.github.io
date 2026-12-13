@@ -4,7 +4,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { launches } from "@/content/launches";
 
 /**
- * Freelance launches as a fixed three-column grid (name, summary, links),
+ * Independent launches as a fixed three-column grid (name, summary, links),
  * so every row lines up on the same columns whatever its content.
  */
 export function Launches() {
@@ -15,7 +15,7 @@ export function Launches() {
           id="launches-title"
           eyebrow="Independent client launches"
           title="Shipped alongside the day job."
-          intro="Freelance builds for real businesses, from storefront to Play Store listing."
+          intro="Independent builds for real businesses, from storefront to Play Store listing."
         />
         <ul className="border-t border-line">
           {launches.map((item, i) => (

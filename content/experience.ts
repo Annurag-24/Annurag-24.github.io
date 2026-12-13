@@ -63,8 +63,8 @@ export const roles: readonly Role[] = [
 ];
 
 export const sideRoles: readonly SideRole[] = [
-  { title: "Mobile Application Developer", org: "VDigitalize, freelance", detail: "Cross-platform apps, Next.js sites and Laravel APIs.", period: "Jan 2025 to Jan 2026" },
-  { title: "Android Developer", org: "Webpie-Tech, freelance", detail: "Two Android apps with payment integration.", period: "Oct 2024 to Mar 2025" },
+  { title: "Mobile Application Developer", org: "VDigitalize, contract", detail: "Cross-platform apps, Next.js sites and Laravel APIs.", period: "Jan 2025 to Jan 2026" },
+  { title: "Android Developer", org: "Webpie-Tech, contract", detail: "Two Android apps with payment integration.", period: "Oct 2024 to Mar 2025" },
   { title: "Cyber Security Intern", org: "MAHEN Technologies", detail: "Vulnerability assessment and security monitoring.", period: "Aug 2023 to Jul 2024" },
 ];
 

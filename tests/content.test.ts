@@ -249,9 +249,9 @@ describe("freelance hire page", () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const { buildLlmsTxt } = await import("@/lib/llms");
     const { whatsappUrl } = await import("@/lib/contact");
-    expect(sitemap().map((e) => e.url)).toContain(`${site.url}/hire-freelance-developer/`);
+    expect(sitemap().map((e) => e.url)).toContain(`${site.url}/hire-flutter-react-native-developer/`);
     const llms = buildLlmsTxt();
-    expect(llms).toContain("/hire-freelance-developer/");
+    expect(llms).toContain("/hire-flutter-react-native-developer/");
     expect(llms).toContain(profile.freelance.status);
     expect(whatsappUrl()).toMatch(/^https:\/\/wa\.me\/91\d{10}\?text=/);
   });
@@ -269,6 +269,31 @@ describe("markdown twins", () => {
     for (const body of Object.values(pages)) {
       for (const m of body.matchAll(/\/md\/([a-z0-9-]+)\.md/g)) expect(pages[m[1]], m[1]).toBeTruthy();
       expect(body).not.toMatch(/Gargi|\bPNG\b/);
+    }
+  });
+});
+
+describe("availability wording", () => {
+  it("never uses the word freelance in public copy, llms.txt or Markdown", async () => {
+    const { hire } = await import("@/content/hire");
+    const { topics } = await import("@/content/topics");
+    const { launches } = await import("@/content/launches");
+    const { roles, sideRoles } = await import("@/content/experience");
+    const { buildLlmsTxt, buildLlmsFullTxt } = await import("@/lib/llms");
+    const { markdownPages } = await import("@/lib/markdown");
+    const visible = JSON.stringify({
+      hire,
+      topics: topics.map((t) => ({ ...t, matches: undefined })),
+      profile: { ...profile, freelance: undefined },
+      status: profile.freelance,
+      faqs,
+      launches,
+      roles,
+      sideRoles,
+      caseStudies,
+    });
+    for (const text of [visible, buildLlmsTxt(), buildLlmsFullTxt(), ...Object.values(markdownPages())]) {
+      expect(text).not.toMatch(/freelanc/i);
     }
   });
 });

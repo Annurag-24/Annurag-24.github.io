@@ -164,7 +164,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   <p className="mt-1 text-sm text-soft">{study.repository.license} licence</p>
                 </div>
               ) : null}
-              <MagneticLink href="/hire-freelance-developer/#brief" variant="solid" className="w-full">
+              <MagneticLink href="/hire-flutter-react-native-developer/#brief" variant="solid" className="w-full">
                 Hire me for something similar
               </MagneticLink>
             </aside>

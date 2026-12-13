@@ -141,7 +141,7 @@ export function buildSitemapMd(): string {
     [
       `# ${profile.name}: site map (Markdown)`,
       "",
-      `Every page on ${site.url} is also available as Markdown. Start with the hire page if you are looking for a freelance developer.`,
+      `Every page on ${site.url} is also available as Markdown. Start with the hire page if you want to hire a developer.`,
       "",
       "## Start here",
       "",

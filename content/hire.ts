@@ -1,20 +1,20 @@
 import type { Faq } from "./types";
 
 /**
- * Freelance "hire me" page. Owner decisions: available for freelance, no
- * rates or prices anywhere, contact by email, WhatsApp or the inquiry form.
+ * The "hire me" page. Owner decisions: available for new projects (never the word
+ * "freelance"), no rates or prices anywhere, contact by email, WhatsApp or the inquiry form.
  * First person, no client names, no metrics.
  */
 export const hire = {
-  slug: "hire-freelance-developer",
+  slug: "hire-flutter-react-native-developer",
   /** ≤ 45 characters before the " | Anurag Singh" suffix. */
-  title: "Hire a Freelance Flutter & React Developer",
-  h1: "Hire a freelance Flutter and React Native developer",
+  title: "Hire a Flutter & React Native Developer",
+  h1: "Hire a Flutter and React Native developer",
   /** 150-160 characters. */
   description:
-    "Hire Anurag Singh, a freelance Flutter, React Native and full-stack developer in Mumbai, for project-based or hourly work. Remote worldwide. Send a brief.",
+    "Hire Anurag Singh, a Flutter, React Native and full-stack developer in Mumbai, for fixed-scope or hourly projects. Remote worldwide. Send your project brief.",
   intro:
-    "I'm Anurag Singh, a freelance Flutter, React Native and full-stack developer based in Mumbai, India. Startups, small and mid-size companies and agencies hire me to build new apps, take over existing ones, and add the backend and admin panel behind them, on a project or hourly basis, remotely or on-site in Mumbai.",
+    "I'm Anurag Singh, a Flutter, React Native and full-stack developer based in Mumbai, India. Startups, small and mid-size companies and agencies hire me to build new apps, take over existing ones, and add the backend and admin panel behind them, on a project or hourly basis, remotely or on-site in Mumbai.",
   services: [
     {
       title: "Build a new app",
