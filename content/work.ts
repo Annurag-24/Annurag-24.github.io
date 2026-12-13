@@ -5,9 +5,9 @@ export const caseStudies: readonly CaseStudy[] = [
     id: "payments",
     slug: "flutter-mobile-payments-wallet",
     title: "Mobile payments platform",
-    domain: "FinTech, Rite Technologies",
+    domain: "FinTech",
     metaDescription:
-      "How Anurag Singh architected a Flutter payments wallet with NFC and QR payments, end-to-end encryption and a PCI DSS-aligned design at Rite Technologies.",
+      "How I architected a Flutter payments wallet with NFC tap-to-pay, QR payments, end-to-end encryption and a PCI DSS-aligned design. Case study by Anurag Singh.",
     summary:
       "I architected a Flutter wallet with NFC and QR payments, end-to-end encryption and a PCI DSS-aligned design.",
     role: "Architecture and Flutter lead for the wallet, NFC and QR flows.",
@@ -16,7 +16,7 @@ export const caseStudies: readonly CaseStudy[] = [
     featured: true,
     page: {
       overview:
-        "The mobile payments platform is a Flutter digital wallet that lets customers pay by tapping their phone over NFC or by scanning a QR code. Anurag Singh owned its architecture at Rite Technologies, from the first structure proposal reviewed with the manager and CTO through to the payment flows that went into production.",
+        "The mobile payments platform is a Flutter digital wallet that lets customers pay by tapping their phone over NFC or by scanning a QR code. I owned its architecture, from the first structure proposal I reviewed with the engineering leadership through to the payment flows that went into production.",
       challenge:
         "Payments leave no room for ambiguity. Every transaction has to be fast at the counter, safe on a device the company doesn't control, and traceable when something fails. The wallet needed two payment methods that behave very differently on Android and iOS, plus a security model strict enough to align with PCI DSS, the card industry's data security standard.",
       approach: [
@@ -41,9 +41,9 @@ export const caseStudies: readonly CaseStudy[] = [
     id: "kyc",
     slug: "flutter-kyc-bank-linking-plaid-onfido",
     title: "Bank linking and KYC",
-    domain: "FinTech, Rite Technologies",
+    domain: "FinTech",
     metaDescription:
-      "A production Flutter FinTech app with Plaid bank linking and Onfido KYC/AML checks on a GDPR-compliant Node.js API, built by Anurag Singh at Rite Technologies.",
+      "How I built a Flutter FinTech onboarding flow with Plaid bank linking and Onfido KYC/AML checks on a GDPR-compliant Node.js API. Case study by Anurag Singh.",
     summary:
       "A production Flutter app with Plaid bank linking and Onfido KYC/AML checks, on a GDPR-compliant Node.js API.",
     role: "Flutter app, Plaid and Onfido integration, and the Node.js API layer.",
@@ -51,7 +51,7 @@ export const caseStudies: readonly CaseStudy[] = [
     mock: "kyc",
     page: {
       overview:
-        "This FinTech app onboards customers by verifying who they are and linking their bank account inside a single Flutter flow. Anurag Singh built the mobile app and its integrations with Plaid for bank linking and Onfido for identity (KYC) and anti-money-laundering (AML) checks, backed by a Node.js and Express API designed to comply with GDPR.",
+        "This FinTech app onboards customers by verifying who they are and linking their bank account inside a single Flutter flow. I built the mobile app and its integrations with Plaid for bank linking and Onfido for identity (KYC) and anti-money-laundering (AML) checks, backed by a Node.js and Express API designed to comply with GDPR.",
       challenge:
         "Onboarding is where FinTech apps lose people. Identity checks and bank linking each involve a third-party flow, document capture and waiting for a result, and every extra step costs sign-ups. At the same time the data involved, identity documents and bank details, is some of the most sensitive personal data there is, so storage and access had to follow GDPR.",
       approach: [
@@ -76,9 +76,9 @@ export const caseStudies: readonly CaseStudy[] = [
     id: "monitoring",
     slug: "healthtech-patient-monitoring-offline-sync",
     title: "Real-time patient monitoring",
-    domain: "HealthTech, Rite Technologies",
+    domain: "HealthTech",
     metaDescription:
-      "A HealthTech patient-monitoring app with native Android background-sensor modules and offline-first sync, bridged into Flutter with Pigeon, by Anurag Singh.",
+      "How I built native Android sensor modules and offline-first sync for a HealthTech patient-monitoring app, bridged into Flutter. Case study by Anurag Singh.",
     summary:
       "Native Android background-sensor modules with offline-first sync, bridged into Flutter through Pigeon.",
     role: "Native Android sensor modules, offline sync and the Flutter bridge.",
@@ -86,7 +86,7 @@ export const caseStudies: readonly CaseStudy[] = [
     mock: "vitals",
     page: {
       overview:
-        "This HealthTech app collects patient readings from device sensors in the background and keeps them safe even when the phone loses its connection. Anurag Singh built the native Android sensor modules in Kotlin, the offline-first sync that queues readings until they can be delivered, and the type-safe bridge into the Flutter app using Pigeon.",
+        "This HealthTech app collects patient readings from device sensors in the background and keeps them safe even when the phone loses its connection. I built the native Android sensor modules in Kotlin, the offline-first sync that queues readings until they can be delivered, and the type-safe bridge into the Flutter app using Pigeon.",
       challenge:
         "Health data can't simply be dropped when a network request fails. The app had to keep reading sensors while it wasn't on screen, which Android restricts heavily to save battery, and it had to store readings locally and sync them later without duplicates or gaps.",
       approach: [
@@ -111,9 +111,9 @@ export const caseStudies: readonly CaseStudy[] = [
     id: "oms",
     slug: "ibm-sterling-oms-order-management",
     title: "Order management on IBM Sterling OMS",
-    domain: "Enterprise supply chain, Buildnetic",
+    domain: "Enterprise supply chain",
     metaDescription:
-      "Enterprise order management on IBM Sterling OMS: inventory search, shipment workflows and integrations, led by Anurag Singh as Module Lead at Buildnetic.",
+      "How I lead enterprise order management on IBM Sterling OMS: inventory search, shipment workflows and the apps around them. Case study by Anurag Singh.",
     summary:
       "Inventory search, shipment lifecycle workflows and integrations, alongside the mobile and web apps around them.",
     role: "Module lead across the mobile, web, QA and design workstreams.",
@@ -121,7 +121,7 @@ export const caseStudies: readonly CaseStudy[] = [
     mock: "shipment",
     page: {
       overview:
-        "At Buildnetic, Anurag Singh leads a module of enterprise supply-chain work built on IBM Sterling Order Management System (OMS), the platform large retailers use to track inventory and orders across warehouses, stores and carriers. His work covers inventory search, shipment lifecycle workflows and integration improvements, alongside the mobile and web applications that sit on top of them.",
+        "I lead a module of enterprise supply-chain work built on IBM Sterling Order Management System (OMS), the platform large retailers use to track inventory and orders across warehouses, stores and carriers. My work covers inventory search, shipment lifecycle workflows and integration improvements, alongside the mobile and web applications that sit on top of them.",
       challenge:
         "Order management touches every part of a retail business. An order moves through inventory checks, allocation, picking, shipping and delivery, and each step can involve a different system. Changes have to be planned across mobile, web, QA and design together, because a gap in any one of them shows up as a stuck order.",
       approach: [
@@ -146,9 +146,9 @@ export const caseStudies: readonly CaseStudy[] = [
     id: "social",
     slug: "firebase-real-time-social-app",
     title: "Real-time social app",
-    domain: "Consumer, Rite Technologies",
+    domain: "Consumer",
     metaDescription:
-      "A real-time social app on Firebase, with Firestore, Realtime Database and Cloud Functions plus a React web client, designed by Anurag Singh at Rite.",
+      "How I designed a real-time social app on Firebase, with Firestore, Realtime Database, Cloud Functions and a React web client. Case study by Anurag Singh.",
     summary:
       "Designed the Firebase backend with Firestore, Realtime Database and Cloud Functions, plus a React web client.",
     role: "Firebase backend design and the React web client.",
@@ -156,7 +156,7 @@ export const caseStudies: readonly CaseStudy[] = [
     mock: "feed",
     page: {
       overview:
-        "This consumer social app updates in real time as people post, react and message. Anurag Singh designed its Firebase backend, combining Cloud Firestore, the Realtime Database and Cloud Functions, and built the React web client that runs alongside the mobile app.",
+        "This consumer social app updates in real time as people post, react and message. I designed its Firebase backend, combining Cloud Firestore, the Realtime Database and Cloud Functions, and built the React web client that runs alongside the mobile app.",
       challenge:
         "Social features feel broken if they lag. Feeds, reactions and presence need to update instantly for everyone, while costs and security rules have to stay under control as usage grows. Each Firebase database is good at different things, so the data model had to put each kind of data in the right place.",
       approach: [
@@ -181,9 +181,9 @@ export const caseStudies: readonly CaseStudy[] = [
     id: "devlens",
     slug: "devlens-open-source-mobile-debugging-flutter-ios-android",
     title: "DevLens, open-source mobile debugger",
-    domain: "Open source, personal project",
+    domain: "Open source",
     metaDescription:
-      "DevLens is an open-source, local-first debugger for Flutter, iOS and Android apps, built by Anurag Singh: network, log, database and performance inspectors.",
+      "DevLens is my open-source, local-first debugger for Flutter, iOS and Android apps, with network, log, database and performance inspectors. By Anurag Singh.",
     summary:
       "An open-source, local-first desktop debugger for Flutter, iOS and Android apps, with SDKs for all three platforms.",
     role: "Creator and maintainer: desktop app, protocol and all three SDKs.",
@@ -196,7 +196,7 @@ export const caseStudies: readonly CaseStudy[] = [
     },
     page: {
       overview:
-        "DevLens is an open-source, local-first platform for debugging and inspecting mobile apps built with Flutter, native iOS or native Android. Anurag Singh created it and maintains it. A desktop app shows network traffic, logs, database queries, performance and device state from a running app in real time, with no cloud backend required.",
+        "DevLens is an open-source, local-first platform for debugging and inspecting mobile apps built with Flutter, native iOS or native Android. I created it and maintain it. A desktop app shows network traffic, logs, database queries, performance and device state from a running app in real time, with no cloud backend required.",
       challenge:
         "Mobile teams rarely debug one platform at a time. A Flutter app talks to native modules, and a company often ships native iOS and Android apps next to it, yet each platform has its own tools and none of them shows the whole picture in one place. Cloud-based inspectors close that gap, but sending request bodies and tokens to a third-party server is a non-starter for FinTech and HealthTech work, where much of the data is regulated.",
       approach: [

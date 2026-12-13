@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { faqs } from "@/content/faq";
 import { education, roles, sideRoles } from "@/content/experience";
 import { launches } from "@/content/launches";
 import { photo, profile, site } from "@/content/profile";
@@ -148,5 +149,28 @@ describe("photo and open source", () => {
     expect(devlens?.repository?.url).toBe("https://github.com/Annurag-24/devlens");
     const graph = buildCaseStudySchema(devlens!)["@graph"] as { "@type": string }[];
     expect(graph.map((n) => n["@type"])).toContain("SoftwareSourceCode");
+  });
+});
+
+describe("voice and employer privacy in the work section", () => {
+  const employers = /\b(Buildnetic|Rite)\b/i;
+
+  it("names no employer in any case study", () => {
+    for (const c of caseStudies) {
+      expect(JSON.stringify(c)).not.toMatch(employers);
+    }
+  });
+
+  it("writes case studies, about and FAQ answers in first person", () => {
+    const thirdPerson = /\b(he|his|him)\b|Anurag Singh (is|built|designed|owned|leads|created|architected)/i;
+    for (const c of caseStudies) {
+      expect(c.page.overview).not.toMatch(thirdPerson);
+      expect(c.summary).not.toMatch(thirdPerson);
+    }
+    for (const p of profile.about) expect(p).not.toMatch(thirdPerson);
+    for (const f of faqs) {
+      expect(f.question).not.toMatch(/\b(he|his|him)\b/i);
+      expect(f.answer).not.toMatch(thirdPerson);
+    }
   });
 });

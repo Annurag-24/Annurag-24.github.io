@@ -13,9 +13,9 @@ export const profile = {
     "I'm Anurag, a Mumbai-based engineer with about four years across Flutter, React Native, native Android and iOS, React and Node.js. I build FinTech, HealthTech and supply-chain products, and lead the people who ship them.",
   /** Third-person definition: the passage search engines and AI assistants quote. */
   about: [
-    "Anurag Singh is a Senior Software Engineer and Module Lead based in Mumbai, India. He builds mobile and web applications with Flutter, React Native, native Android (Kotlin) and iOS (Swift), React, Next.js and Node.js, and leads the teams that ship them.",
-    "At Buildnetic he leads mobile and web engineering for a 13-person team of developers, QA and designers, working on enterprise supply-chain software built on IBM Sterling OMS. Before that, at Rite Technologies, he grew from intern to Senior Software Developer, architecting a Flutter payments wallet with NFC and QR, a KYC onboarding app with Plaid and Onfido, and a HealthTech patient-monitoring app with offline-first sync.",
-    "Alongside his full-time roles he has shipped commerce, jobs and booking apps for independent clients on Google Play, and created DevLens, an open-source, local-first debugger for Flutter, iOS and Android apps. He holds a Bachelor of Engineering in Information Technology from Xavier Institute of Engineering, Mumbai.",
+    "I'm Anurag Singh, a Senior Software Engineer and Module Lead based in Mumbai, India. I build mobile and web applications with Flutter, React Native, native Android (Kotlin) and iOS (Swift), React, Next.js and Node.js, and I lead the teams that ship them.",
+    "Today I lead mobile and web engineering for a 13-person team of developers, QA engineers and designers, working on enterprise supply-chain software built on IBM Sterling OMS. Before that I grew from intern to Senior Software Developer, architecting a Flutter payments wallet with NFC and QR, a KYC onboarding app with Plaid and Onfido, and a HealthTech patient-monitoring app with offline-first sync.",
+    "Alongside my full-time roles I've shipped commerce, jobs and booking apps for independent clients on Google Play, and I created DevLens, an open-source, local-first debugger for Flutter, iOS and Android apps. I hold a Bachelor of Engineering in Information Technology from Xavier Institute of Engineering, Mumbai.",
   ],
   employer: { name: "Buildnetic" },
   jobTitle: "Senior Software Engineer and Module Lead",
@@ -53,7 +53,7 @@ export const site = {
   title: "Anurag Singh | Flutter, React Native & Web Engineering Lead",
   /** About 155 characters, with a call to action. */
   description:
-    "Anurag Singh, Senior Software Engineer and Module Lead in Mumbai. Flutter, React Native, native mobile and React apps for FinTech and HealthTech. Get in touch.",
+    "I'm Anurag Singh, a Senior Software Engineer and Module Lead in Mumbai. I build Flutter, React Native, native mobile and React apps. Let's talk.",
   locale: "en_IN",
   /** Bump when content changes: feeds the visible date, sitemap and schema. */
   lastUpdated: "2026-12-13",

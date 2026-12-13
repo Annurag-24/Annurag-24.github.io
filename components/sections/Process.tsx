@@ -25,7 +25,7 @@ export function Process() {
           id="lead-title"
           eyebrow="How I lead"
           title="From the client workshop to the store release."
-          intro="What a sprint looks like when I own a module at Buildnetic."
+          intro="What a sprint looks like when I own a module."
         />
         <div ref={track} className="relative">
           <div aria-hidden className="absolute inset-x-0 top-[46px] hidden h-[3px] rounded bg-line lg:block">
