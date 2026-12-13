@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { profile, site } from "@/content/profile";
 
+// Prerendered into the static export.
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${profile.name}: ${profile.role}`,
