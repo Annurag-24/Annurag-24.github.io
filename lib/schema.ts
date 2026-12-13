@@ -1,7 +1,7 @@
 import { education } from "@/content/experience";
 import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
-import { profile, site } from "@/content/profile";
+import { photo, profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
 import { workUrl } from "@/lib/routes";
 
@@ -20,7 +20,15 @@ export function buildSchemaGraph() {
     name: profile.name,
     alternateName: profile.alternateName,
     url: site.url,
-    image: `${site.url}/opengraph-image.png`,
+    image: {
+      "@type": "ImageObject",
+      "@id": `${site.url}/#photo`,
+      url: `${site.url}${photo.src}`,
+      contentUrl: `${site.url}${photo.src}`,
+      width: photo.width,
+      height: photo.height,
+      caption: photo.alt,
+    },
     email: `mailto:${profile.email}`,
     jobTitle: profile.jobTitle,
     description: profile.about[0],
@@ -132,12 +140,27 @@ export function buildCaseStudySchema(study: import("@/content/types").CaseStudy)
         inLanguage: "en",
         datePublished: site.lastUpdated,
         dateModified: site.lastUpdated,
-        author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: site.url },
+        author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: site.url, image: `${site.url}${photo.src}` },
         publisher: { "@type": "Person", "@id": PERSON_ID, name: profile.name },
         isPartOf: { "@id": WEBSITE_ID },
         about: study.stack.map((name) => ({ "@type": "Thing", name })),
         keywords: [...study.stack, study.domain.split(",")[0]].join(", "),
       },
+      ...(study.repository
+        ? [
+            {
+              "@type": "SoftwareSourceCode",
+              "@id": `${url}#code`,
+              name: study.title.split(",")[0],
+              description: study.summary,
+              codeRepository: study.repository.url,
+              license: `https://spdx.org/licenses/${study.repository.license}.html`,
+              programmingLanguage: study.repository.languages,
+              author: { "@id": PERSON_ID },
+              subjectOf: { "@id": `${url}#article` },
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,

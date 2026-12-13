@@ -15,7 +15,7 @@ export const profile = {
   about: [
     "Anurag Singh is a Senior Software Engineer and Module Lead based in Mumbai, India. He builds mobile and web applications with Flutter, React Native, native Android (Kotlin) and iOS (Swift), React, Next.js and Node.js, and leads the teams that ship them.",
     "At Buildnetic he leads mobile and web engineering for a 13-person team of developers, QA and designers, working on enterprise supply-chain software built on IBM Sterling OMS. Before that, at Rite Technologies, he grew from intern to Senior Software Developer, architecting a Flutter payments wallet with NFC and QR, a KYC onboarding app with Plaid and Onfido, and a HealthTech patient-monitoring app with offline-first sync.",
-    "Alongside his full-time roles he has shipped commerce, jobs and booking apps for independent clients on Google Play. He holds a Bachelor of Engineering in Information Technology from Xavier Institute of Engineering, Mumbai.",
+    "Alongside his full-time roles he has shipped commerce, jobs and booking apps for independent clients on Google Play, and created DevLens, an open-source, local-first debugger for Flutter, iOS and Android apps. He holds a Bachelor of Engineering in Information Technology from Xavier Institute of Engineering, Mumbai.",
   ],
   employer: { name: "Buildnetic" },
   jobTitle: "Senior Software Engineer and Module Lead",
@@ -35,6 +35,15 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/annuragsingh/" },
     { label: "GitHub", href: "https://github.com/Annurag-24" },
   ] satisfies ExternalLink[],
+} as const;
+
+/** Headshot used on the page and as the Person image in structured data. */
+export const photo = {
+  src: "/anurag-singh.jpg",
+  small: "/anurag-singh-480.webp",
+  width: 800,
+  height: 800,
+  alt: "Anurag Singh, Flutter and React Native engineering lead in Mumbai",
 } as const;
 
 export const site = {

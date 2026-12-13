@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { faqs } from "@/content/faq";
-import { profile, site } from "@/content/profile";
+import { photo, profile, site } from "@/content/profile";
 import { formatDate } from "@/lib/format";
 
 const updated = formatDate(site.lastUpdated);
@@ -17,6 +17,25 @@ export function About() {
       <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
           <SectionHeader id="about-title" eyebrow="About" title={`About ${profile.name}`} />
+          <figure className="mb-8 flex items-center gap-5">
+            <picture>
+              <source srcSet={photo.small} type="image/webp" />
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={160}
+                height={160}
+                loading="lazy"
+                decoding="async"
+                className="size-28 rounded-[28px] border border-line object-cover sm:size-36"
+              />
+            </picture>
+            <figcaption className="text-sm leading-relaxed text-soft">
+              <span className="block font-display text-lg font-semibold text-cream">{profile.name}</span>
+              {profile.role}, {profile.employer.name}
+              <span className="block">{profile.location}</span>
+            </figcaption>
+          </figure>
           <Reveal className="space-y-5 text-[clamp(1.05rem,1.3vw,1.2rem)] leading-relaxed text-soft">
             {profile.about.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>

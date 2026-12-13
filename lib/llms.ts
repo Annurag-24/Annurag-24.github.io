@@ -26,7 +26,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Selected work",
     "",
-    ...caseStudies.map((c) => `- [${c.title}](${workUrl(c.slug)}) (${c.domain}): ${c.summary} Role: ${c.role} Stack: ${c.stack.join(", ")}.`),
+    ...caseStudies.map((c) => `- [${c.title}](${workUrl(c.slug)}) (${c.domain}): ${c.summary} Role: ${c.role} Stack: ${c.stack.join(", ")}.${c.repository ? ` Source: ${c.repository.url}` : ""}`),
     "",
     "## Independent client launches",
     "",

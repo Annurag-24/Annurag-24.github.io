@@ -177,6 +177,46 @@ export const caseStudies: readonly CaseStudy[] = [
       ],
     },
   },
+  {
+    id: "devlens",
+    slug: "devlens-open-source-mobile-debugging-flutter-ios-android",
+    title: "DevLens, open-source mobile debugger",
+    domain: "Open source, personal project",
+    metaDescription:
+      "DevLens is an open-source, local-first debugger for Flutter, iOS and Android apps, built by Anurag Singh: network, log, database and performance inspectors.",
+    summary:
+      "An open-source, local-first desktop debugger for Flutter, iOS and Android apps, with SDKs for all three platforms.",
+    role: "Creator and maintainer: desktop app, protocol and all three SDKs.",
+    stack: ["Flutter", "Dart", "Kotlin", "Swift", "WebSockets"],
+    mock: "inspector",
+    repository: {
+      url: "https://github.com/Annurag-24/devlens",
+      license: "Apache-2.0",
+      languages: ["Dart", "Kotlin", "Swift"],
+    },
+    page: {
+      overview:
+        "DevLens is an open-source, local-first platform for debugging and inspecting mobile apps built with Flutter, native iOS or native Android. Anurag Singh created it and maintains it. A desktop app shows network traffic, logs, database queries, performance and device state from a running app in real time, with no cloud backend required.",
+      challenge:
+        "Mobile teams rarely debug one platform at a time. A Flutter app talks to native modules, and a company often ships native iOS and Android apps next to it, yet each platform has its own tools and none of them shows the whole picture in one place. Cloud-based inspectors close that gap, but sending request bodies and tokens to a third-party server is a non-starter for FinTech and HealthTech work, where much of the data is regulated.",
+      approach: [
+        "Built the desktop app in Flutter for macOS, with Windows builds, so one interface serves every platform a team ships.",
+        "Wrote SDKs for Flutter, Android in Kotlin and iOS in Swift that stream events from the app to the desktop over the local network.",
+        "Designed a shared, versioned event protocol over WebSockets, so all three SDKs and the desktop app speak the same language and can evolve safely.",
+        "Added inspectors for network, logs, SQLite databases, performance and device state, plus a session timeline that puts every event in one chronological view and exports to JSON.",
+      ],
+      decisions: [
+        {
+          title: "Local-first by design",
+          body: "Traffic never leaves the local network: there is no cloud relay and no remote access. Pairing tokens block unknown devices, and auth headers, cookies and tokens are redacted on the device before anything is sent.",
+        },
+        {
+          title: "Safe to leave in the codebase",
+          body: "The SDKs switch themselves off in release builds and never collect device identifiers such as IMEI, advertising ID or serial number, so teams can keep DevLens wired in without a privacy review for production.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

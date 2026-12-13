@@ -107,12 +107,41 @@ function Feed() {
   );
 }
 
+const REQUESTS = [
+  { method: "GET", path: "52%", status: "200" },
+  { method: "POST", path: "68%", status: "201" },
+  { method: "GET", path: "40%", status: "200" },
+  { method: "PUT", path: "60%", status: "409" },
+  { method: "GET", path: "46%", status: "200" },
+];
+
+function Inspector() {
+  return (
+    <div className={s.window}>
+      <div className={s.titlebar}>
+        <i />
+        <i />
+        <i />
+        <span>Network</span>
+      </div>
+      {REQUESTS.map((r, i) => (
+        <div key={i} className={s.request} style={{ animationDelay: `${i * 0.6}s` }}>
+          <b>{r.method}</b>
+          <span style={{ width: r.path }} />
+          <em data-error={r.status.startsWith("4")}>{r.status}</em>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const SCREENS: Record<MockKind, () => React.JSX.Element> = {
   payments: Payments,
   kyc: Kyc,
   vitals: Vitals,
   shipment: Shipment,
   feed: Feed,
+  inspector: Inspector,
 };
 
 /** The animated illustration for a case study. Decorative only. */

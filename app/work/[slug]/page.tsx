@@ -9,7 +9,7 @@ import { Chip } from "@/components/ui/Chip";
 import { MagneticLink } from "@/components/ui/MagneticLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { MockScreen } from "@/components/work/Mocks";
-import { profile, site } from "@/content/profile";
+import { photo, profile, site } from "@/content/profile";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { formatDate } from "@/lib/format";
 import { workPath } from "@/lib/routes";
@@ -79,9 +79,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <p className="text-sm font-semibold text-coral">{study.domain}</p>
             <h1 className="font-display mt-3 text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">{study.title}</h1>
             <p className="mt-6 max-w-[62ch] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-soft">{page.overview}</p>
-            <p className="mt-5 text-sm text-soft">
+            <p className="mt-5 flex items-center gap-3 text-sm text-soft">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
+              <img src={photo.small} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+              <span>
               By <Link href="/#about" className="font-semibold text-cream hover:text-coral">{profile.name}</Link>, {profile.role}. Updated{" "}
               <time dateTime={site.lastUpdated}>{formatDate(site.lastUpdated)}</time>.
+              </span>
             </p>
           </header>
 
@@ -128,6 +132,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   ))}
                 </div>
               </div>
+              {study.repository ? (
+                <div>
+                  <h2 className="text-sm font-semibold text-coral">Source code</h2>
+                  <a href={study.repository.url} rel="noreferrer" className="mt-1.5 inline-block font-semibold text-cream underline decoration-coral underline-offset-4 hover:text-coral">
+                    {study.repository.url.replace("https://github.com/", "")} on GitHub
+                  </a>
+                  <p className="mt-1 text-sm text-soft">{study.repository.license} licence</p>
+                </div>
+              ) : null}
               <MagneticLink href="/#contact" variant="solid" className="w-full">
                 Talk to me about this
               </MagneticLink>
