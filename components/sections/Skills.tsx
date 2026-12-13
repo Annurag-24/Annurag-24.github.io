@@ -1,6 +1,9 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { topics } from "@/content/topics";
+import { topicPath } from "@/lib/routes";
 import { skillGroups } from "@/content/skills";
 import styles from "./skills.module.css";
 
@@ -34,6 +37,18 @@ export function Skills() {
             </Reveal>
           ))}
         </div>
+        <nav aria-label="Expertise" className="mt-8 flex flex-wrap items-center gap-3">
+          <span className="text-soft">Go deeper:</span>
+          {topics.map((t) => (
+            <Link
+              key={t.slug}
+              href={topicPath(t.slug)}
+              className="inline-flex min-h-11 items-center rounded-full border border-line px-5 font-semibold text-cream transition-colors hover:border-coral hover:text-coral"
+            >
+              {t.h1}
+            </Link>
+          ))}
+        </nav>
       </Container>
     </section>
   );

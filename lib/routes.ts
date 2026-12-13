@@ -10,3 +10,6 @@ export const workUrl = (slug: string) => `${site.url}${workPath(slug)}`;
 /** The index of every case study. */
 export const WORK_INDEX_PATH = "/work/";
 export const workIndexUrl = `${site.url}${WORK_INDEX_PATH}`;
+
+export const topicPath = (slug: string) => `/${slug}/`;
+export const topicUrl = (slug: string) => `${site.url}${topicPath(slug)}`;

@@ -10,9 +10,10 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { MockScreen } from "@/components/work/Mocks";
 import { photo, profile, site } from "@/content/profile";
-import { caseStudies, getCaseStudy } from "@/content/work";
+import { topics } from "@/content/topics";
+import { caseStudies, getCaseStudy, relatedCaseStudies, seoTitle } from "@/content/work";
 import { formatDate } from "@/lib/format";
-import { WORK_INDEX_PATH, workPath } from "@/lib/routes";
+import { WORK_INDEX_PATH, topicPath, workPath } from "@/lib/routes";
 import { buildCaseStudySchema, serializeJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -26,8 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const study = getCaseStudy(slug);
   if (!study) return {};
   const path = workPath(study.slug);
+  const title = seoTitle(study);
   return {
-    title: study.title,
+    title,
     description: study.metaDescription,
     alternates: { canonical: path },
     openGraph: {
@@ -35,13 +37,13 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
       url: path,
       siteName: site.name,
       locale: site.locale,
-      title: `${study.title} | ${profile.name}`,
+      title: `${title} | ${profile.name}`,
       description: study.metaDescription,
       authors: [site.url],
       modifiedTime: site.lastUpdated,
       tags: [...study.stack],
     },
-    twitter: { card: "summary_large_image", title: `${study.title} | ${profile.name}`, description: study.metaDescription },
+    twitter: { card: "summary_large_image", title: `${title} | ${profile.name}`, description: study.metaDescription },
   };
 }
 
@@ -53,6 +55,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const index = caseStudies.findIndex((c) => c.slug === study.slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
   const { page } = study;
+  const related = relatedCaseStudies(study);
+  const hubs = topics.filter((t) => t.matches(study));
 
   return (
     <>
@@ -88,6 +92,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </span>
             </p>
           </header>
+
+          <section aria-labelledby="key-facts" className="mt-10 rounded-[24px] border border-line bg-ink-2 p-6 sm:p-8">
+            <h2 id="key-facts" className="text-sm font-semibold text-coral">Key facts</h2>
+            <p className="mt-2 text-lg leading-relaxed text-cream">{study.summary}</p>
+            <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-soft">Industry</dt>
+                <dd className="mt-1 font-semibold text-cream">{study.domain}</dd>
+              </div>
+              <div>
+                <dt className="text-soft">Stack</dt>
+                <dd className="mt-1 font-semibold text-cream">{study.stack.join(", ")}</dd>
+              </div>
+              <div>
+                <dt className="text-soft">My role</dt>
+                <dd className="mt-1 font-semibold text-cream">{study.role}</dd>
+              </div>
+            </dl>
+          </section>
 
           <MockScreen kind={study.mock} className="mt-10 min-h-[340px] rounded-[30px] border border-line" />
           <p className="mt-3 text-sm text-soft">Illustration, not a product screenshot.</p>
@@ -146,6 +169,36 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </MagneticLink>
             </aside>
           </div>
+
+          {related.length ? (
+            <section aria-labelledby="related" className="mt-20">
+              <h2 id="related" className="font-display text-3xl font-semibold tracking-tight">Related case studies</h2>
+              <ul className="mt-6 grid gap-4 md:grid-cols-3">
+                {related.map((r) => (
+                  <li key={r.id}>
+                    <Link href={workPath(r.slug)} className="group block h-full rounded-[22px] border border-line bg-card p-6 transition-colors hover:border-coral/60">
+                      <span className="text-sm font-semibold text-coral">{r.domain}</span>
+                      <span className="mt-2 block font-display text-xl font-semibold group-hover:text-coral">{r.title}</span>
+                      <span className="mt-2 block text-sm text-soft">{r.stack.join(", ")}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {hubs.length ? (
+                <p className="mt-6 text-soft">
+                  More:{" "}
+                  {hubs.map((t, i) => (
+                    <span key={t.slug}>
+                      {i ? ", " : ""}
+                      <Link href={topicPath(t.slug)} className="font-semibold text-cream underline decoration-coral underline-offset-4 hover:text-coral">
+                        {t.h1}
+                      </Link>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
+            </section>
+          ) : null}
 
           <nav aria-label="More work" className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-line py-10">
             <Link href={WORK_INDEX_PATH} className="font-semibold text-soft hover:text-cream">

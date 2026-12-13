@@ -12,10 +12,12 @@ import { Skills } from "@/components/sections/Skills";
 import { Story } from "@/components/sections/Story";
 import { Ticker } from "@/components/sections/Ticker";
 import { Work } from "@/components/sections/Work";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export default function Home() {
   return (
     <IntroProvider>
+      <JsonLd part="home" />
       <CursorRing />
       <Header />
       <main>

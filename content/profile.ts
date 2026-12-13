@@ -53,7 +53,7 @@ export const site = {
   title: "Anurag Singh | Flutter, React Native & Web Engineering Lead",
   /** About 155 characters, with a call to action. */
   description:
-    "I'm Anurag Singh, a Senior Software Engineer and Module Lead in Mumbai. I build Flutter, React Native, native mobile and React apps. Let's talk.",
+    "I'm Anurag Singh, a Senior Software Engineer and Module Lead in Mumbai. I build Flutter, React Native and React apps, and the APIs behind them. See my work.",
   locale: "en_IN",
   /** Bump when content changes: feeds the visible date, sitemap and schema. */
   lastUpdated: "2026-12-13",
