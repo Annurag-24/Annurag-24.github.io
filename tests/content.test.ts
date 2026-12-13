@@ -174,3 +174,24 @@ describe("voice and employer privacy in the work section", () => {
     }
   });
 });
+
+describe("freelance case studies stay anonymous", () => {
+  const clients =
+    /Glen\s?Raven|\bBNI\b|Business Network International|Delhi|DDFS|Udyogo|Sugar\s?Gold|Augmont|Salonline|ManamVeda|MahaFace|Veyora|LumenWash|Gramin|LMV|Pinelab|Pine Labs/i;
+
+  it("names no client, brand or product in any case study", () => {
+    for (const c of caseStudies) expect(JSON.stringify(c)).not.toMatch(clients);
+  });
+
+  it("lists every case study on /work/ and in the sitemap, and a balanced set on the homepage", async () => {
+    const { homeCaseStudies, HOME_COUNT } = await import("@/content/work");
+    const { default: sitemap } = await import("@/app/sitemap");
+    const urls = sitemap().map((e) => e.url);
+    expect(homeCaseStudies).toHaveLength(HOME_COUNT);
+    // One wide featured card, then pairs.
+    expect((HOME_COUNT - 1) % 2).toBe(0);
+    expect(urls).toContain(`${site.url}/work/`);
+    for (const c of caseStudies) expect(urls).toContain(`${site.url}/work/${c.slug}/`);
+    expect(new Set(caseStudies.map((c) => c.slug)).size).toBe(caseStudies.length);
+  });
+});

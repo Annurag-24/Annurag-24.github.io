@@ -12,7 +12,7 @@ import { MockScreen } from "@/components/work/Mocks";
 import { photo, profile, site } from "@/content/profile";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { formatDate } from "@/lib/format";
-import { workPath } from "@/lib/routes";
+import { WORK_INDEX_PATH, workPath } from "@/lib/routes";
 import { buildCaseStudySchema, serializeJsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -68,7 +68,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </li>
               <li aria-hidden>/</li>
               <li>
-                <Link href="/#work" className="hover:text-cream">Work</Link>
+                <Link href={WORK_INDEX_PATH} className="hover:text-cream">Work</Link>
               </li>
               <li aria-hidden>/</li>
               <li aria-current="page" className="text-cream">{study.title}</li>
@@ -148,7 +148,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
 
           <nav aria-label="More work" className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-line py-10">
-            <Link href="/#work" className="font-semibold text-soft hover:text-cream">
+            <Link href={WORK_INDEX_PATH} className="font-semibold text-soft hover:text-cream">
               All work
             </Link>
             <Link href={workPath(next.slug)} className="group text-right">

@@ -135,6 +135,48 @@ function Inspector() {
   );
 }
 
+function Route() {
+  return (
+    <div className={s.map}>
+      <svg viewBox="0 0 300 200" aria-hidden>
+        <path className={s.road} d="M20,170 C70,150 60,90 120,90 S190,40 280,30" />
+        <path className={s.trip} d="M20,170 C70,150 60,90 120,90 S190,40 280,30" />
+      </svg>
+      <span className={s.pinStart} />
+      <span className={s.pinEnd} />
+      <span className={s.eta}>Driver on the way</span>
+    </div>
+  );
+}
+
+const BARS = [38, 52, 46, 64, 58, 72, 68, 84];
+
+function Chart() {
+  return (
+    <div className={s.chartCard}>
+      <span className={s.chartLabel}>This month</span>
+      <div className={s.bars}>
+        {BARS.map((h, i) => (
+          <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 0.15}s` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const SWATCHES = ["#FF6A4D", "#B8C9B4", "#F4EFE6", "#6E7F8D", "#C9A27E", "#2E3A46", "#E8C6B8", "#8FA39A", "#D9D2C5"];
+
+function Swatches() {
+  return (
+    <div className={s.swatches}>
+      {SWATCHES.map((c, i) => (
+        <i key={c} style={{ backgroundColor: c, animationDelay: `${i * 0.25}s` }} />
+      ))}
+      <span className={s.added}>Added to order</span>
+    </div>
+  );
+}
+
 const SCREENS: Record<MockKind, () => React.JSX.Element> = {
   payments: Payments,
   kyc: Kyc,
@@ -142,6 +184,9 @@ const SCREENS: Record<MockKind, () => React.JSX.Element> = {
   shipment: Shipment,
   feed: Feed,
   inspector: Inspector,
+  route: Route,
+  chart: Chart,
+  swatches: Swatches,
 };
 
 /** The animated illustration for a case study. Decorative only. */

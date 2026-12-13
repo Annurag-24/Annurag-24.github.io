@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
-import { workUrl } from "@/lib/routes";
+import { workIndexUrl, workUrl } from "@/lib/routes";
 
 // Prerendered into the static export.
 export const dynamic = "force-static";
@@ -9,6 +9,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, lastModified: site.lastUpdated, changeFrequency: "monthly", priority: 1 },
+    { url: workIndexUrl, lastModified: site.lastUpdated, changeFrequency: "monthly", priority: 0.9 },
     ...caseStudies.map((c) => ({
       url: workUrl(c.slug),
       lastModified: site.lastUpdated,

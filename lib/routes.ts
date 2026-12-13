@@ -6,3 +6,7 @@ import { site } from "@/content/profile";
  */
 export const workPath = (slug: string) => `/work/${slug}/`;
 export const workUrl = (slug: string) => `${site.url}${workPath(slug)}`;
+
+/** The index of every case study. */
+export const WORK_INDEX_PATH = "/work/";
+export const workIndexUrl = `${site.url}${WORK_INDEX_PATH}`;
