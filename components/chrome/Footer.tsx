@@ -15,7 +15,7 @@ export function Footer() {
           </span>
         </Link>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
-          <Link href="/#work" className="hover:text-cream">Work</Link>
+          <Link href="/work/" className="hover:text-cream">Work</Link>
           <Link href="/#skills" className="hover:text-cream">Skills</Link>
           <Link href="/#experience" className="hover:text-cream">Experience</Link>
           <Link href="/#about" className="hover:text-cream">About</Link>

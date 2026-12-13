@@ -5,7 +5,7 @@ export type ExternalLink = {
   href: `https://${string}`;
 };
 
-export type MockKind = "payments" | "kyc" | "vitals" | "shipment" | "feed" | "inspector";
+export type MockKind = "payments" | "kyc" | "vitals" | "shipment" | "feed" | "inspector" | "route" | "chart" | "swatches";
 
 export type CaseStudy = {
   id: string;

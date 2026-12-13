@@ -3,7 +3,7 @@ import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
 import { photo, profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
-import { workUrl } from "@/lib/routes";
+import { workIndexUrl, workUrl } from "@/lib/routes";
 
 const PERSON_ID = `${site.url}/#person`;
 const WEBSITE_ID = `${site.url}/#website`;
@@ -166,8 +166,44 @@ export function buildCaseStudySchema(study: import("@/content/types").CaseStudy)
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-          { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
+          { "@type": "ListItem", position: 2, name: "Work", item: workIndexUrl },
           { "@type": "ListItem", position: 3, name: study.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** CollectionPage + ItemList + BreadcrumbList for /work/. */
+export function buildWorkIndexSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${workIndexUrl}#page`,
+        url: workIndexUrl,
+        name: `Case studies by ${profile.name}`,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        author: { "@id": PERSON_ID },
+        dateModified: site.lastUpdated,
+        inLanguage: "en",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: caseStudies.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: workUrl(c.slug),
+            name: c.title,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Work", item: workIndexUrl },
         ],
       },
     ],

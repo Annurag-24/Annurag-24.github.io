@@ -1,6 +1,7 @@
 import type { CaseStudy } from "./types";
+import { freelanceCaseStudies } from "./work-freelance";
 
-export const caseStudies: readonly CaseStudy[] = [
+const coreCaseStudies: readonly CaseStudy[] = [
   {
     id: "payments",
     slug: "flutter-mobile-payments-wallet",
@@ -218,6 +219,38 @@ export const caseStudies: readonly CaseStudy[] = [
     },
   },
 ];
+
+/** Display order for /work/. The first HOME_COUNT also appear on the homepage. */
+const ORDER = [
+  "payments",
+  "gold",
+  "carpool",
+  "rn-monorepo",
+  "attendance",
+  "devlens",
+  "kyc",
+  "fleet",
+  "school",
+  "monitoring",
+  "kiosk",
+  "chapter-accounting",
+  "salon",
+  "ai-crm",
+  "oms",
+  "social",
+] as const;
+
+const all = [...coreCaseStudies, ...freelanceCaseStudies];
+
+export const caseStudies: readonly CaseStudy[] = ORDER.map((id) => {
+  const study = all.find((c) => c.id === id);
+  if (!study) throw new Error(`Unknown case study id: ${id}`);
+  return study;
+});
+
+/** One wide featured card plus an even number of cards, so no row is left half-empty. */
+export const HOME_COUNT = 7;
+export const homeCaseStudies = caseStudies.slice(0, HOME_COUNT);
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug);
