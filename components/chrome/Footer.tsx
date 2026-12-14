@@ -21,7 +21,7 @@ export function Footer() {
           <Link href="/work/" className="hover:text-cream">Work</Link>
           {topics.map((t) => (
             <Link key={t.slug} href={topicPath(t.slug)} className="hover:text-cream">
-              {t.slug === "flutter-developer" ? "Flutter" : t.slug === "react-native-developer" ? "React Native" : "Full-stack"}
+              {t.label}
             </Link>
           ))}
           <Link href="/#skills" className="hover:text-cream">Skills</Link>

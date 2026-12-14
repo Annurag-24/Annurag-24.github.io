@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { profile, site } from "@/content/profile";
+import { hiringProfiles, profile, site } from "@/content/profile";
 import "./globals.css";
 
 // Self-hosted from @fontsource so builds never depend on a font CDN.
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-readable summary" />
         {/* rel="me" ties this site to the same person's public profiles. */}
-        {profile.links.map((l) => (
+        {[...profile.links, ...hiringProfiles].map((l) => (
           <link key={l.href} rel="me" href={l.href} />
         ))}
       </head>

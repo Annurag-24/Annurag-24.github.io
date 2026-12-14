@@ -91,12 +91,24 @@ export default function HirePage() {
               ))}
             </div>
             <p className="mt-6 text-soft">
-              Platforms in depth:{" "}
-              {topics.map((t, i) => (
+              In depth:{" "}
+              {topics.filter((t) => t.kind === "service").map((t, i) => (
                 <span key={t.slug}>
                   {i ? ", " : ""}
                   <Link href={topicPath(t.slug)} className="font-semibold text-cream underline decoration-coral underline-offset-4 hover:text-coral">
                     {t.h1}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+            <p className="mt-3 text-soft">
+              Still deciding?{" "}
+              {topics.filter((t) => t.kind === "guide").map((t, i) => (
+                <span key={t.slug}>
+                  {i ? ", " : ""}
+                  <Link href={topicPath(t.slug)} className="font-semibold text-cream underline decoration-coral underline-offset-4 hover:text-coral">
+                    {t.h1.replace(/\?$/, "")}
                   </Link>
                 </span>
               ))}

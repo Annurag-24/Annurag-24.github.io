@@ -39,7 +39,7 @@ export function Skills() {
         </div>
         <nav aria-label="Expertise" className="mt-8 flex flex-wrap items-center gap-3">
           <span className="text-soft">Go deeper:</span>
-          {topics.map((t) => (
+          {topics.filter((t) => t.kind === "service").map((t) => (
             <Link
               key={t.slug}
               href={topicPath(t.slug)}
