@@ -58,7 +58,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const next = caseStudies[(index + 1) % caseStudies.length];
   const { page } = study;
   const related = relatedCaseStudies(study);
-  const hubs = topics.filter((t) => t.matches(study));
+  const hubs = topics.filter((t) => t.kind === "service" && t.matches(study));
 
   return (
     <>

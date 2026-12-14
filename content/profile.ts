@@ -46,6 +46,19 @@ export const profile = {
   ] satisfies ExternalLink[],
 } as const;
 
+/**
+ * Public profiles on hiring platforms. Not shown as buttons on the page; they go
+ * into Person.sameAs and rel="me" so search engines and AI assistants can tell
+ * these profiles belong to the same Anurag Singh. `inText: false` keeps a URL out
+ * of llms.txt and Markdown (Truelancer's path contains a word the owner keeps off
+ * the site's copy).
+ */
+export const hiringProfiles = [
+  { label: "Twine", href: "https://www.twine.net/annuragsingh", inText: true },
+  { label: "Contra", href: "https://contra.com/anurag_singh_01z2cl22", inText: true },
+  { label: "Truelancer", href: "https://www.truelancer.com/freelancer/anuragsingh191518", inText: false },
+] as const;
+
 /** Headshot used on the page and as the Person image in structured data. */
 export const photo = {
   src: "/anurag-singh.jpg",
@@ -66,7 +79,7 @@ export const site = {
     "I'm Anurag Singh, a Flutter and React Native developer in Mumbai, available for new projects. I build mobile apps, web apps and APIs, fixed-scope or hourly.",
   locale: "en_IN",
   /** Bump when content changes: feeds the visible date, sitemap and schema. */
-  lastUpdated: "2026-12-13",
+  lastUpdated: "2026-12-14",
   /** IndexNow key: the file public/<key>.txt proves ownership to Bing and other engines. */
   indexNowKey: "15af29d8a5333d06ece0834884ef0a3d",
 } as const;

@@ -1,7 +1,7 @@
 import { education } from "@/content/experience";
 import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
-import { photo, profile, site } from "@/content/profile";
+import { hiringProfiles, photo, profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
 import { hire } from "@/content/hire";
 import type { Topic } from "@/content/topics";
@@ -60,7 +60,7 @@ export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "ho
       occupationLocation: { "@type": "City", name: `${profile.city}, India` },
       skills: profile.knowsAbout.join(", "),
     },
-    sameAs: profile.links.map((l) => l.href),
+    sameAs: [...profile.links.map((l) => l.href), ...hiringProfiles.map((p) => p.href)],
   };
 
   const website = {

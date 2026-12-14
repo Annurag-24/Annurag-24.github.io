@@ -1,7 +1,7 @@
 import { education, roles, sideRoles } from "@/content/experience";
 import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
-import { profile, site } from "@/content/profile";
+import { hiringProfiles, profile, site } from "@/content/profile";
 import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
 import { hire } from "@/content/hire";
@@ -21,6 +21,7 @@ export function buildLlmsTxt(): string {
     ...profile.about.slice(1).flatMap((p) => [p, ""]),
     `- Website: ${site.url}`,
     ...profile.links.map((l) => `- ${l.label}: ${l.href}`),
+    ...hiringProfiles.filter((p) => p.inText).map((p) => `- ${p.label} profile: ${p.href}`),
     `- Email: ${profile.email}`,
     `- Location: ${profile.location} (${profile.workMode.toLowerCase()})`,
     `- Also known as: ${profile.alternateName}`,

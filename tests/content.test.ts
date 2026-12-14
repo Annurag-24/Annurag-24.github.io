@@ -274,6 +274,25 @@ describe("markdown twins", () => {
   });
 });
 
+describe("identity links", () => {
+  it("ties every hiring-platform profile to the Person entity", async () => {
+    const { hiringProfiles } = await import("@/content/profile");
+    const { buildSchemaGraph } = await import("@/lib/schema");
+    const { buildLlmsTxt } = await import("@/lib/llms");
+    const graph = JSON.stringify(buildSchemaGraph({ part: "site" }));
+    for (const p of hiringProfiles) expect(graph).toContain(p.href);
+    const llms = buildLlmsTxt();
+    for (const p of hiringProfiles.filter((h) => h.inText)) expect(llms).toContain(p.href);
+  });
+
+  it("keeps service pages and buyer guides distinct", async () => {
+    const { topics } = await import("@/content/topics");
+    expect(new Set(topics.map((t) => t.slug)).size).toBe(topics.length);
+    expect(new Set(topics.map((t) => t.title)).size).toBe(topics.length);
+    expect(topics.filter((t) => t.kind === "guide").length).toBeGreaterThanOrEqual(1);
+  });
+});
+
 describe("availability wording", () => {
   it("never uses the word freelance in public copy, llms.txt or Markdown", async () => {
     const { hire } = await import("@/content/hire");
