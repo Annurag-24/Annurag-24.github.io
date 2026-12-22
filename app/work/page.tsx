@@ -11,9 +11,9 @@ import { ogImage } from "@/lib/og";
 import { WORK_INDEX_PATH } from "@/lib/routes";
 import { buildWorkIndexSchema, serializeJsonLd } from "@/lib/schema";
 
-const TITLE = "Case Studies: Flutter, React Native, Web";
+const TITLE = "Case Studies: Mobile Apps, Flutter, React Native";
 const DESCRIPTION =
-  "Case studies of apps I've architected and built: FinTech, mobility, HR tech, EdTech, travel retail and SaaS, in Flutter, React Native, React and Node.js.";
+  "Case studies of apps I've architected and built: FinTech, mobility, HR tech, EdTech, travel retail and SaaS, in native Android and iOS, Flutter, React Native, React and Node.js.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -19,6 +19,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.8,
     })),
-    { url: `${site.url}/llms.txt`, lastModified: site.lastUpdated, changeFrequency: "monthly", priority: 0.3 },
   ];
 }

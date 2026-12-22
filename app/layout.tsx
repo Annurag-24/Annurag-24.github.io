@@ -29,7 +29,7 @@ const figtree = localFont({
 
 const shareTitle = "Anurag Singh: apps for every screen, teams that ship them";
 const shareDescription =
-  "Senior Software Engineer and Module Lead in Mumbai. Flutter, React Native, native mobile and React, across FinTech, HealthTech and supply chain.";
+  "Senior Software Engineer and Module Lead in Mumbai. native Android and iOS, Flutter, React Native and React, across FinTech, HealthTech and supply chain.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

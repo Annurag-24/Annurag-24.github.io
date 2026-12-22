@@ -8,21 +8,21 @@ import type { Faq } from "./types";
 export const hire = {
   slug: "hire-flutter-react-native-developer",
   /** ≤ 45 characters before the " | Anurag Singh" suffix. */
-  title: "Hire a Flutter & React Native Developer",
-  h1: "Hire a Flutter and React Native developer",
+  title: "Hire a Mobile App Developer, Mumbai",
+  h1: "Hire a mobile app developer: Android, iOS, Flutter and React Native",
   /** 150-160 characters. */
   description:
-    "Hire Anurag Singh, a Flutter, React Native and full-stack developer in Mumbai, for fixed-scope or hourly projects. Remote worldwide. Send your project brief.",
+    "Hire Anurag Singh, a mobile app developer in Mumbai for native Android, iOS, Flutter and React Native, fixed-scope or hourly. Remote worldwide. Send your brief.",
   intro:
-    "I'm Anurag Singh, a Flutter, React Native and full-stack developer based in Mumbai, India. Startups, small and mid-size companies and agencies hire me to build new apps, take over existing ones, and add the backend and admin panel behind them, on a project or hourly basis, remotely or on-site in Mumbai.",
+    "I'm Anurag Singh, a mobile app developer based in Mumbai, India. I build native Android in Kotlin, native iOS in Swift, and cross-platform apps in Flutter and React Native, plus the backend behind them. Startups, small and mid-size companies and agencies hire me to build new apps, take over existing ones, and add the backend and admin panel behind them, on a project or hourly basis, remotely or on-site in Mumbai.",
   services: [
     {
       title: "Build a new app",
-      body: "An MVP or a full product in Flutter or React Native, with the API and admin panel it needs, published to the Play Store and the App Store under your developer account.",
+      body: "An MVP or a full product as a native Android or iOS app, or in Flutter or React Native, with the API and admin panel it needs, published to the Play Store and the App Store under your developer account.",
     },
     {
       title: "Take over or rescue an existing app",
-      body: "A Flutter or React Native codebase another developer left behind: I stabilise it, fix crashes, update packages and SDKs, and keep shipping features.",
+      body: "A native Android, native iOS, Flutter or React Native codebase another developer left behind: I stabilise it, fix crashes, update packages and SDKs, and keep shipping features.",
     },
     {
       title: "Add a feature to your app",

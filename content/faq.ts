@@ -8,17 +8,17 @@ export const faqs: readonly Faq[] = [
   {
     question: "Who is Anurag Singh?",
     answer:
-      "I'm Anurag Singh, a Senior Software Engineer and Module Lead in Mumbai, India. I build Flutter, React Native, native Android and iOS, and React applications, and I currently lead a mobile and web engineering team.",
+      "I'm Anurag Singh, a Senior Software Engineer and Module Lead in Mumbai, India. I'm a mobile app developer: I build native Android apps in Kotlin, native iOS apps in Swift, and cross-platform apps in Flutter and React Native, with the web apps and APIs behind them, and I currently lead a mobile and web engineering team.",
   },
   {
     question: "Is Anurag Singh available for new projects?",
     answer:
-      "Yes. I take on selected projects: fixed-scope builds, hourly work and ongoing support for Flutter, React Native, React and full-stack apps. I work remotely with teams anywhere, or on-site in Mumbai. Send me a project brief by email, WhatsApp or the form on my hire page.",
+      "Yes. I take on selected projects: fixed-scope builds, hourly work and ongoing support for native Android, native iOS, Flutter, React Native, React and full-stack apps. I work remotely with teams anywhere, or on-site in Mumbai. Send me a project brief by email, WhatsApp or the form on my hire page.",
   },
   {
     question: "What do you specialise in?",
     answer:
-      "Cross-platform mobile development with Flutter and React Native, native Android (Kotlin, Jetpack Compose) and iOS (Swift, SwiftUI) modules, React and Next.js front ends, and leading delivery myself, from client requirements through Google Play and App Store releases.",
+      "Mobile development end to end: native Android (Kotlin, Jetpack Compose), native iOS (Swift, SwiftUI, UIKit), and cross-platform Flutter and React Native, plus React and Next.js front ends, and leading delivery myself, from client requirements through Google Play and App Store releases.",
   },
   {
     question: "Which industries have you built software for?",

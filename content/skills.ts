@@ -4,8 +4,8 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     id: "mobile",
     title: "Mobile",
-    summary: "Cross-platform first, native when the feature needs it.",
-    items: ["Flutter", "Dart", "React Native (Expo)", "Kotlin", "Jetpack Compose", "Swift", "SwiftUI", "Platform channels", "Firebase"],
+    summary: "Native Android and iOS, plus cross-platform Flutter and React Native: the right tool for each app.",
+    items: ["Kotlin", "Jetpack Compose", "Android XML", "Swift", "SwiftUI", "UIKit", "Flutter", "Dart", "React Native (Expo)", "Platform channels", "MVVM", "Firebase", "FCM", "Crashlytics"],
   },
   {
     id: "web",

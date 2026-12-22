@@ -44,7 +44,7 @@ h1{font-family:O;font-weight:600;font-size:%(size)spx;line-height:1.04;letter-sp
 .foot span{font-size:24px;color:#B9B2A6}
 </style></head><body><div class="glow"></div><div class="wrap">
 <div class="eyebrow"><i></i>%(eyebrow)s</div><h1>%(title)s</h1>
-<div class="foot"><img src="data:image/webp;base64,%(photo)s"><div><b>Anurag Singh</b><span>Flutter, React Native &amp; full-stack developer · Mumbai</span></div></div>
+<div class="foot"><img src="data:image/webp;base64,%(photo)s"><div><b>Anurag Singh</b><span>Mobile app developer: Android, iOS, Flutter, React Native · Mumbai</span></div></div>
 </div></body></html>"""
 
 DEST.mkdir(parents=True, exist_ok=True)
