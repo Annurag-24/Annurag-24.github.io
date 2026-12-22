@@ -19,6 +19,7 @@ export function Footer() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
           <Link href="/hire-flutter-react-native-developer/" className="hover:text-cream">Hire me</Link>
           <Link href="/work/" className="hover:text-cream">Work</Link>
+          <Link href="/blog/" className="hover:text-cream">Blog</Link>
           {topics.map((t) => (
             <Link key={t.slug} href={topicPath(t.slug)} className="hover:text-cream">
               {t.label}

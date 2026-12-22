@@ -1,10 +1,11 @@
+import { blogPosts } from "@/content/blog";
 import { hire } from "@/content/hire";
 import { profile, site } from "@/content/profile";
 import { topics, type Topic } from "@/content/topics";
-import type { CaseStudy } from "@/content/types";
+import type { BlogPost, CaseStudy } from "@/content/types";
 import { caseStudies } from "@/content/work";
 import { buildLlmsTxt } from "@/lib/llms";
-import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
+import { blogIndexUrl, blogUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 /**
  * Markdown twins of every public page, generated from the same typed content
@@ -121,15 +122,45 @@ function workIndexMd(): string {
   );
 }
 
+function blogPostMd(post: BlogPost): string {
+  return clean(
+    [
+      `# ${post.h1}`,
+      "",
+      `> ${post.summary}`,
+      "",
+      `Tags: ${post.tags.join(", ")}`,
+      "",
+      ...post.body.flatMap((b) => (b.type === "h2" ? [`## ${b.text}`, ""] : b.type === "list" ? [...b.items.map((i) => `- ${i}`), ""] : [b.text, ""])),
+      footer(blogUrl(post.slug)),
+    ].join("\n"),
+  );
+}
+
+function blogIndexMd(): string {
+  return clean(
+    [
+      "# Blog",
+      "",
+      "Posts on mobile development, written from projects I've actually built.",
+      "",
+      ...blogPosts.map((p) => `- [${p.h1}](${MD(`blog-${p.slug}`)}) (${p.tags.join(", ")}): ${p.summary}`),
+      footer(blogIndexUrl),
+    ].join("\n"),
+  );
+}
+
 /** Every Markdown page: name (file stem) → content. */
 export function markdownPages(): Record<string, string> {
   const pages: Record<string, string> = {
     index: clean(buildLlmsTxt() + footer(`${site.url}/`)),
     [hire.slug]: hireMd(),
     work: workIndexMd(),
+    blog: blogIndexMd(),
   };
   for (const t of topics) pages[t.slug] = topicMd(t);
   for (const c of caseStudies) pages[`work-${c.slug}`] = caseMd(c);
+  for (const p of blogPosts) pages[`blog-${p.slug}`] = blogPostMd(p);
   return pages;
 }
 
@@ -156,6 +187,11 @@ export function buildSitemapMd(): string {
       "",
       `- [All case studies](${MD("work")})`,
       ...caseStudies.map((c) => `- [${c.title}](${MD(`work-${c.slug}`)})`),
+      "",
+      "## Blog",
+      "",
+      `- [All blog posts](${MD("blog")})`,
+      ...blogPosts.map((p) => `- [${p.h1}](${MD(`blog-${p.slug}`)})`),
       "",
       `XML sitemap: ${site.url}/sitemap.xml. Full text in one file: ${site.url}/llms-full.txt`,
     ].join("\n"),

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/content/blog";
 import { site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
 import { topics } from "@/content/topics";
-import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
+import { blogIndexUrl, blogUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 // Prerendered into the static export.
 export const dynamic = "force-static";
@@ -18,6 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: site.lastUpdated,
       changeFrequency: "yearly" as const,
       priority: 0.8,
+    })),
+    { url: blogIndexUrl, lastModified: site.lastUpdated, changeFrequency: "weekly", priority: 0.8 },
+    ...blogPosts.map((p) => ({
+      url: blogUrl(p.slug),
+      lastModified: p.publishedAt,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
     })),
   ];
 }

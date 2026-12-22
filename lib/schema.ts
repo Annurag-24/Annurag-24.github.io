@@ -1,3 +1,4 @@
+import { blogPosts } from "@/content/blog";
 import { education } from "@/content/experience";
 import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
@@ -5,8 +6,8 @@ import { hiringProfiles, photo, profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
 import { hire } from "@/content/hire";
 import type { Topic } from "@/content/topics";
-import type { CaseStudy } from "@/content/types";
-import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
+import type { BlogPost, CaseStudy } from "@/content/types";
+import { blogIndexUrl, blogUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 const PERSON_ID = `${site.url}/#person`;
 const WEBSITE_ID = `${site.url}/#website`;
@@ -226,6 +227,77 @@ export function buildWorkIndexSchema() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
           { "@type": "ListItem", position: 2, name: "Work", item: workIndexUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** BlogPosting + BreadcrumbList for one blog post, authored by the site's Person. */
+export function buildBlogPostSchema(post: BlogPost) {
+  const url = blogUrl(post.slug);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.h1,
+        description: post.metaDescription,
+        url,
+        mainEntityOfPage: url,
+        image: `${site.url}/og/blog-${post.slug}.jpg`,
+        inLanguage: "en",
+        datePublished: post.publishedAt,
+        dateModified: post.publishedAt,
+        author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: site.url, image: `${site.url}${photo.src}` },
+        publisher: { "@type": "Person", "@id": PERSON_ID, name: profile.name },
+        isPartOf: { "@id": WEBSITE_ID },
+        keywords: post.tags.join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: blogIndexUrl },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** CollectionPage + ItemList + BreadcrumbList for /blog/. */
+export function buildBlogIndexSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${blogIndexUrl}#page`,
+        url: blogIndexUrl,
+        name: `Blog by ${profile.name}`,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        author: { "@id": PERSON_ID },
+        dateModified: site.lastUpdated,
+        inLanguage: "en",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: blogPosts.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: blogUrl(p.slug),
+            name: p.title,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: blogIndexUrl },
         ],
       },
     ],

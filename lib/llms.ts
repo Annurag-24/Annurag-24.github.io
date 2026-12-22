@@ -1,3 +1,4 @@
+import { blogPosts } from "@/content/blog";
 import { education, roles, sideRoles } from "@/content/experience";
 import { faqs } from "@/content/faq";
 import { launches } from "@/content/launches";
@@ -6,7 +7,7 @@ import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
 import { hire } from "@/content/hire";
 import { topics } from "@/content/topics";
-import { topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
+import { blogUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 /**
  * /llms.txt: a Markdown summary of the site for AI assistants, generated
@@ -47,6 +48,10 @@ export function buildLlmsTxt(): string {
     `All case studies: ${workIndexUrl}`,
     "",
     ...caseStudies.map((c) => `- [${c.title}](${workUrl(c.slug)}) (${c.domain}): ${c.summary} Role: ${c.role} Stack: ${c.stack.join(", ")}.${c.repository ? ` Source: ${c.repository.url}` : ""}`),
+    "",
+    "## Blog",
+    "",
+    ...blogPosts.map((p) => `- [${p.h1}](${blogUrl(p.slug)}): ${p.summary}`),
     "",
     "## Independent client launches",
     "",
@@ -109,6 +114,15 @@ export function buildLlmsFullTxt(): string {
       "",
       ...c.page.decisions.flatMap((d) => [`**${d.title}.** ${d.body}`, ""]),
     );
+  }
+  lines.push("---", "", "# Blog, in full", "");
+  for (const p of blogPosts) {
+    lines.push(`## ${p.h1}`, "", `URL: ${blogUrl(p.slug)}`, `Tags: ${p.tags.join(", ")}`, "");
+    for (const b of p.body) {
+      if (b.type === "h2") lines.push(`### ${b.text}`, "");
+      else if (b.type === "list") lines.push(...b.items.map((i) => `- ${i}`), "");
+      else lines.push(b.text, "");
+    }
   }
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }

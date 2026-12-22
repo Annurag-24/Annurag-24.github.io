@@ -13,3 +13,10 @@ export const workIndexUrl = `${site.url}${WORK_INDEX_PATH}`;
 
 export const topicPath = (slug: string) => `/${slug}/`;
 export const topicUrl = (slug: string) => `${site.url}${topicPath(slug)}`;
+
+export const blogPath = (slug: string) => `/blog/${slug}/`;
+export const blogUrl = (slug: string) => `${site.url}${blogPath(slug)}`;
+
+/** The index of every blog post. */
+export const BLOG_INDEX_PATH = "/blog/";
+export const blogIndexUrl = `${site.url}${BLOG_INDEX_PATH}`;

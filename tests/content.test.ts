@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { blogPosts } from "@/content/blog";
 import { faqs } from "@/content/faq";
 import { education, roles, sideRoles } from "@/content/experience";
 import { launches } from "@/content/launches";
@@ -121,6 +122,52 @@ describe("case study pages", async () => {
     const text = JSON.stringify(caseStudies.map((c) => c.page));
     expect(text).not.toMatch(/gargi/i);
     expect(text).not.toMatch(/\d+(\.\d+)?\s?%/);
+  });
+});
+
+describe("blog posts", async () => {
+  const { buildBlogPostSchema } = await import("@/lib/schema");
+  const sitemap = (await import("@/app/sitemap")).default;
+  const SUFFIX = " | Anurag Singh".length;
+  const banned = /Glen\s?Raven|\bBNI\b|Delhi|Udyogo|Sugar\s?Gold|Salonline|Gargi|\bPNG\b|Buildnetic|\bRite\b/i;
+
+  it("have unique, URL-safe slugs and snippet-sized titles and descriptions", () => {
+    const slugs = blogPosts.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(new Set(blogPosts.map((p) => p.id)).size).toBe(blogPosts.length);
+    for (const p of blogPosts) {
+      expect(p.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect(p.title.length + SUFFIX).toBeLessThanOrEqual(60);
+      expect(p.metaDescription.length).toBeGreaterThanOrEqual(150);
+      expect(p.metaDescription.length).toBeLessThanOrEqual(160);
+      expect(p.body.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("are all in the sitemap", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls).toContain(`${site.url}/blog/`);
+    for (const p of blogPosts) expect(urls).toContain(`${site.url}/blog/${p.slug}/`);
+  });
+
+  it("carry a BlogPosting by the site's Person and a breadcrumb", () => {
+    for (const p of blogPosts) {
+      const graph = buildBlogPostSchema(p)["@graph"];
+      const article = graph.find((n) => n["@type"] === "BlogPosting") as { author: { name: string } };
+      expect(article.author.name).toBe(profile.name);
+      expect(graph.some((n) => n["@type"] === "BreadcrumbList")).toBe(true);
+    }
+  });
+
+  it("keep long-form copy in first person, free of NDA names, metrics, rates and the word 'freelance'", () => {
+    const text = JSON.stringify(blogPosts);
+    const thirdPerson = /\b(he|his|him)\b|Anurag Singh (is|built|designed|owned|leads|created|architected)/i;
+    expect(text).not.toMatch(thirdPerson);
+    expect(text).not.toMatch(banned);
+    expect(text).not.toMatch(/\d+(\.\d+)?\s?%/);
+    expect(text).not.toMatch(/\d[\d,]*\+/);
+    expect(text).not.toMatch(/freelanc/i);
+    expect(text).not.toMatch(/[₹$€£]\s?\d|\d\s?(USD|INR|\/hr|per hour|per month|lakh)|\brs\.?\s?\d/i);
   });
 });
 
@@ -263,7 +310,7 @@ describe("markdown twins", () => {
     const { markdownPages, buildSitemapMd } = await import("@/lib/markdown");
     const { topics } = await import("@/content/topics");
     const pages = markdownPages();
-    expect(Object.keys(pages)).toHaveLength(3 + topics.length + caseStudies.length);
+    expect(Object.keys(pages)).toHaveLength(4 + topics.length + caseStudies.length + blogPosts.length);
     const links = [...buildSitemapMd().matchAll(/\/md\/([a-z0-9-]+)\.md/g)].map((m) => m[1]);
     expect(links.length).toBeGreaterThan(caseStudies.length);
     for (const name of links) expect(pages[name], name).toBeTruthy();
@@ -311,6 +358,7 @@ describe("availability wording", () => {
       roles,
       sideRoles,
       caseStudies,
+      blogPosts,
     });
     for (const text of [visible, buildLlmsTxt(), buildLlmsFullTxt(), ...Object.values(markdownPages())]) {
       expect(text).not.toMatch(/freelanc/i);
@@ -323,6 +371,11 @@ describe("preview images", () => {
     const { hire } = await import("@/content/hire");
     const { topics } = await import("@/content/topics");
     const names = [hire.slug, "work", ...topics.map((t) => t.slug), ...caseStudies.map((c) => `work-${c.slug}`)];
+    for (const n of names) expect(existsSync(join(process.cwd(), "public", "og", `${n}.jpg`)), n).toBe(true);
+  });
+
+  it("has a generated preview image for the blog index and every post", () => {
+    const names = ["blog", ...blogPosts.map((p) => `blog-${p.slug}`)];
     for (const n of names) expect(existsSync(join(process.cwd(), "public", "og", `${n}.jpg`)), n).toBe(true);
   });
 });

@@ -73,3 +73,27 @@ export type Faq = {
   question: string;
   answer: string;
 };
+
+export type BlogBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "list"; items: readonly string[] };
+
+export type BlogPost = {
+  id: string;
+  /** URL segment for /blog/[slug]. Lowercase, hyphenated, keyword-first. */
+  slug: string;
+  /** ≤ 45 characters before the " | Anurag Singh" suffix. */
+  title: string;
+  /** On-page headline: can be longer and more descriptive than `title`. */
+  h1: string;
+  /** 150-160 characters, for the post's meta description. */
+  metaDescription: string;
+  /** One or two sentences, shown on the blog index card. */
+  summary: string;
+  tags: readonly string[];
+  /** ISO date, e.g. "2026-12-22". */
+  publishedAt: string;
+  /** Long-form body. Facts only: no client or employer names, no metrics. */
+  body: readonly BlogBlock[];
+};

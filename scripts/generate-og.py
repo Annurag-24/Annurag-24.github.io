@@ -24,8 +24,14 @@ def pages():
             continue
         t = open(f).read()
         h1 = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S).group(1))).strip()
-        eyebrow = "Case study" if route.startswith("work/") else ("All work" if route == "work" else "Available for new projects")
-        name = route.replace("work/", "work-").replace("/", "-")
+        eyebrow = (
+            "Case study" if route.startswith("work/")
+            else "All work" if route == "work"
+            else "Blog" if route.startswith("blog/")
+            else "Blog" if route == "blog"
+            else "Available for new projects"
+        )
+        name = route.replace("work/", "work-").replace("blog/", "blog-").replace("/", "-")
         yield name, h1, eyebrow
 
 TEMPLATE = """<html><head><style>
