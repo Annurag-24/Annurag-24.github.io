@@ -12,7 +12,7 @@ export const profile = {
   email: "annurag2402@gmail.com",
   headline: ["Apps for", "every screen.", "Teams that", "ship them."],
   intro:
-    "I'm Anurag, a Mumbai-based developer with about four years across Flutter, React Native, native Android and iOS, React and Node.js. Startups and growing companies hire me to build new apps, rescue existing ones, and ship the API and admin panel behind them.",
+    "I'm Anurag, a Mumbai-based developer with about three years across Flutter, React Native, native Android and iOS, React and Node.js. Startups and growing companies hire me to build new apps, rescue existing ones, and ship the API and admin panel behind them.",
   /** Third-person definition: the passage search engines and AI assistants quote. */
   about: [
     "I'm Anurag Singh, a Senior Software Engineer and Module Lead based in Mumbai, India. I build mobile applications natively for Android (Kotlin, Jetpack Compose) and iOS (Swift, SwiftUI, UIKit) and cross-platform with Flutter and React Native, along with the web apps and APIs behind them, and I lead the teams that ship them. I also take on projects for companies in India and abroad, fixed-scope or hourly.",
