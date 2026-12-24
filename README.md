@@ -1,6 +1,6 @@
 # Anurag Singh: portfolio
 
-Personal portfolio of Anurag Singh, Senior Software Engineer and Module Lead. Dart, the crab mascot, walks you through selected work, client launches, skills, how I lead and my experience.
+Personal portfolio of Anurag Singh, Senior Software Engineer and Module Lead. The home page walks through selected work, experience, skills, how I lead, independent client launches and contact.
 
 **Live:** https://annurag-24.github.io
 
@@ -33,22 +33,27 @@ content/                every word on the page, as typed data
   types.ts              CaseStudy, Launch, Role, SkillGroup, ...
   profile.ts, work.ts, launches.ts, skills.ts, experience.ts
 components/
-  chrome/               Intro (loader + context), Header, CursorRing, Footer
-  sections/             Hero, Ticker, Work, Launches, Story, Skills, Process, Experience, Contact
+  chrome/               Header, MobileNav, shared nav data, Footer
+  sections/             Hero, Work, Experience, Skills, Process, Launches, About, Contact
   work/                 CaseCard and the animated MockScreen illustrations
-  mascot/               Crab (pure SVG), LiveCrab, useEyeFollow hook
-  ui/                   Container, Reveal, SectionHeader, MagneticLink, Chip
-lib/                    cn(), JSON-LD graph (schema.ts), llms.txt builder, intro flag
-tests/                  content contract tests
+  mascot/               Crab (pure SVG logo mark, also used on the 404 page)
+  ui/                   Container, Reveal, SectionHeader, ButtonLink, Chip
+lib/                    cn(), JSON-LD graph (schema.ts), llms.txt builder
+tests/                  content and structure tests (Vitest)
+scripts/                generate-og.py (preview images), e2e_smoke.py (browser smoke test)
 ```
 
 **How it fits together**
 
 - **Content is separate from presentation.** Sections import typed arrays from `content/`, so updating a role or a launch never means touching JSX.
-- **Server components by default.** Only components that need the browser (pointer tracking, scroll-linked motion, the loader) opt in with `"use client"`.
+- **Server components by default.** Only components that need the browser (scroll-linked motion, the mobile menu, the contact copy button) opt in with `"use client"`.
 - **Fully static.** `output: "export"` turns every route into a plain file in `out/`. There is no server at all, and no external font or image requests.
-- **Dart is one component.** `<Crab>` takes props for palette, mouth, pupils, phone and walking or waving. Idle motion runs in CSS, so many crabs on the page stay cheap.
+- **Light-first design tokens.** `app/globals.css` names colours by role (ground, text, accent), so a retheme is a token change. The case-study illustration screens keep their own fixed dark palette in `components/work/mocks.module.css`.
 - **Accessibility.** The page uses semantic landmarks and labelled sections, has visible focus rings, and gives decorative art `aria-hidden`. Visitors whose system is set to reduce motion get a still version of the page.
+
+## Resume
+
+The download is `public/Anurag_Singh_Resume.pdf`, served at `/Anurag_Singh_Resume.pdf`. It is built from `scripts/resume/resume.html` with `python3 scripts/resume/build.py` (Playwright must be installed); it is the owner's resume with the headline, relocation line and phone number changed for public use. The original is not in the repository. To update it, edit the HTML and rebuild, or replace the PDF under the same name. `ResumeLink` renders nothing if the file is missing, so the site never links to a dead file. Filename and label live in `content/resume.ts`.
 
 ## SEO and GEO
 
@@ -84,7 +89,7 @@ The old Vercel address (`anurag-portfolio-lovat.vercel.app`) permanently redirec
 
 ## Content rules (enforced by `tests/content.test.ts`)
 
-- The jewellery retail client is under an active NDA. Its name and links must never appear.
+- Client confidentiality: no client, brand, customer or product names, store links or client-size claims anywhere in public content (case studies, launches, schema, llms.txt, Markdown, resume). Describe the industry and the work only. See `audit/CONFIDENTIALITY_POLICY.md`; `tests/site.test.ts` enforces it.
 - Copy contains no performance figures (percentages or "N+" counts).
 - Every external link uses https, ids are unique, and each launch shows either links or a status.
 
