@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 type RevealProps = {
@@ -30,7 +30,7 @@ export function Reveal({ children, delay = 0, className, as = "div" }: RevealPro
     if (below) setArmed(true);
   }, [reduce]);
 
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       ref={ref as never}

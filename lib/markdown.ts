@@ -4,8 +4,10 @@ import { profile, site } from "@/content/profile";
 import { topics, type Topic } from "@/content/topics";
 import type { BlogPost, CaseStudy } from "@/content/types";
 import { caseStudies } from "@/content/work";
+import { education, roles } from "@/content/experience";
 import { buildLlmsTxt } from "@/lib/llms";
-import { blogIndexUrl, blogUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
+import { relatedLinks } from "@/lib/related";
+import { EXPERIENCE_PATH, blogIndexUrl, blogPath, blogUrl, experienceUrl, topicPath, topicUrl, workIndexUrl, workPath, workUrl } from "@/lib/routes";
 
 /**
  * Markdown twins of every public page, generated from the same typed content
@@ -42,6 +44,7 @@ function caseMd(c: CaseStudy): string {
       "## Key decisions",
       "",
       ...c.page.decisions.flatMap((d) => [`### ${d.title}`, "", d.body, ""]),
+      ...relatedSection(workPath(c.slug)),
       `Hire me for something similar: ${site.url}/${hire.slug}/`,
       footer(workUrl(c.slug)),
     ].join("\n"),
@@ -63,6 +66,7 @@ function topicMd(t: Topic): string {
       "## Questions people ask",
       "",
       ...t.faqs.flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
+      ...relatedSection(topicPath(t.slug)),
       `Hire me: ${site.url}/${hire.slug}/`,
       footer(topicUrl(t.slug)),
     ].join("\n"),
@@ -109,12 +113,43 @@ function hireMd(): string {
   );
 }
 
+function experienceMd(): string {
+  return clean(
+    [
+      "# Experience",
+      "",
+      `${profile.name} is a ${profile.role} in ${profile.location}. ${profile.openTo}. ${profile.relocation} ${profile.relocationPreference}`,
+      "",
+      ...roles.flatMap((r) => [
+        `## ${r.title}, ${r.company} (${r.period})`,
+        "",
+        ...r.highlights.map((h) => `- ${h}`),
+        "",
+        `Skills: ${r.skills.join(", ")}`,
+        "",
+      ]),
+      "## Education",
+      "",
+      `${education.degree}, ${education.school}, ${education.period}. CGPA ${education.cgpa} out of 10.`,
+      "",
+      ...relatedSection(EXPERIENCE_PATH),
+      footer(experienceUrl),
+    ].join("\n"),
+  );
+}
+
+function relatedSection(path: string): string[] {
+  const links = relatedLinks(path);
+  if (!links.length) return [];
+  return ["## Related reading", "", ...links.map((l) => `- [${l.label}](${site.url}${l.href}): ${l.why}`), ""];
+}
+
 function workIndexMd(): string {
   return clean(
     [
       "# Case studies",
       "",
-      "Apps I've architected, built and led. Client and employer names stay private.",
+      "Apps I've built, reviewed and led. Client and employer names stay private.",
       "",
       ...caseStudies.map((c) => `- [${c.title}](${MD(`work-${c.slug}`)}) (${c.domain}; ${c.stack.join(", ")}): ${c.summary}`),
       footer(workIndexUrl),
@@ -132,6 +167,7 @@ function blogPostMd(post: BlogPost): string {
       `Tags: ${post.tags.join(", ")}`,
       "",
       ...post.body.flatMap((b) => (b.type === "h2" ? [`## ${b.text}`, ""] : b.type === "list" ? [...b.items.map((i) => `- ${i}`), ""] : [b.text, ""])),
+      ...relatedSection(blogPath(post.slug)),
       footer(blogUrl(post.slug)),
     ].join("\n"),
   );
@@ -155,6 +191,7 @@ export function markdownPages(): Record<string, string> {
   const pages: Record<string, string> = {
     index: clean(buildLlmsTxt() + footer(`${site.url}/`)),
     [hire.slug]: hireMd(),
+    experience: experienceMd(),
     work: workIndexMd(),
     blog: blogIndexMd(),
   };
@@ -178,6 +215,7 @@ export function buildSitemapMd(): string {
       "",
       `- [${title(hire.slug)}](${MD(hire.slug)})`,
       `- [About ${profile.name}](${MD("index")})`,
+      `- [Experience](${MD("experience")})`,
       "",
       "## Expertise",
       "",

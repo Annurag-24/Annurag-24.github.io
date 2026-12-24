@@ -1,14 +1,15 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "motion/react";
-import { useRef } from "react";
+import { m, useScroll, useSpring } from "motion/react";
+import Link from "next/link";
+import { useRef, type ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader, Tag } from "@/components/ui/SectionHeader";
 import { education, roles, sideRoles } from "@/content/experience";
 import { cn } from "@/lib/cn";
 
-export function Experience() {
+export function Experience({ resume }: { resume: ReactNode }) {
   const timeline = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: timeline, offset: ["start 70%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -20,12 +21,19 @@ export function Experience() {
           id="experience-title"
           eyebrow="Experience"
           title="From intern to module lead in three years."
-          intro="Two companies, five roles, and a steady move from writing features to owning delivery."
+          intro="Two companies, four roles, and a steady move from writing features to owning delivery."
         />
+        <div className="mb-10 flex flex-wrap items-center gap-4">
+          {resume}
+          <span className="text-[15px] text-soft">The full resume as a PDF, with every role and date below.</span>
+          <Link href="/experience/" className="font-semibold text-cream underline decoration-coral underline-offset-4 hover:text-coral">
+            Experience in full
+          </Link>
+        </div>
         <div className="relative pl-9 sm:pl-12">
           <div aria-hidden className="absolute bottom-2 left-2.5 top-2 w-[3px] rounded bg-line">
-            <motion.div
-              className="h-full origin-top rounded bg-gradient-to-b from-coral to-sage shadow-[0_0_12px_rgb(255_106_77/0.6)]"
+            <m.div
+              className="h-full origin-top rounded bg-gradient-to-b from-coral to-sage "
               style={{ scaleY: fill }}
             />
           </div>
@@ -37,7 +45,7 @@ export function Experience() {
                     aria-hidden
                     className={cn(
                       "absolute -left-[33px] top-[34px] size-[17px] rounded-full border-[3px] sm:-left-[45px]",
-                      role.current ? "border-coral bg-coral shadow-[0_0_0_6px_rgb(255_106_77/0.18)]" : "border-line bg-ink",
+                      role.current ? "border-coral bg-coral shadow-[0_0_0_6px_rgb(194_56_26/0.18)]" : "border-line bg-ink",
                     )}
                   />
                   <time className={cn("font-semibold tabular-nums", role.current ? "text-coral" : "text-soft")}>{role.period}</time>

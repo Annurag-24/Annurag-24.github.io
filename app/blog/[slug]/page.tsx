@@ -3,12 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPost, relatedBlogPosts } from "@/content/blog";
 import { photo, profile, site } from "@/content/profile";
-import { CursorRing } from "@/components/chrome/CursorRing";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
-import { MagneticLink } from "@/components/ui/MagneticLink";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { RelatedReading } from "@/components/ui/RelatedReading";
 import { Reveal } from "@/components/ui/Reveal";
 import { formatDate } from "@/lib/format";
 import { ogImage } from "@/lib/og";
@@ -59,9 +59,8 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBlogPostSchema(post)) }} />
-      <CursorRing />
       <Header />
-      <main className="pt-28">
+      <main id="main" className="pt-28">
         <Container as="article" className="max-w-[880px]">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
             <ol className="flex flex-wrap items-center gap-2">
@@ -125,10 +124,12 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           <div className="mt-16 rounded-[24px] border border-line bg-ink-2 p-6 sm:p-8">
             <h2 className="font-display text-xl font-semibold">Need something like this built?</h2>
             <p className="mt-2 text-soft">I take on mobile and full-stack projects, fixed-scope or hourly, remote worldwide or on-site in Mumbai.</p>
-            <MagneticLink href="/hire-flutter-react-native-developer/#brief" variant="solid" className="mt-5">
+            <ButtonLink href="/work-with-me/#brief" variant="solid" className="mt-5">
               Hire me for your project
-            </MagneticLink>
+            </ButtonLink>
           </div>
+
+          <RelatedReading path={blogPath(post.slug)} className="mt-16 max-w-[820px]" />
 
           {related.length ? (
             <section aria-labelledby="related-posts" className="mt-16">

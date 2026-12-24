@@ -1,30 +1,29 @@
 @import "tailwindcss";
 
-/* Design tokens: Tide Ink ground, Sand Cream text, Shell Coral accent, Kelp Sage support. */
+/*
+ * Design tokens, light first. Names are roles, not hues:
+ * ink = page ground, ink-2 = quiet band, card = raised surface, cream = primary text,
+ * soft = secondary text, coral = accent (5:1 on ground and white), sage = positive/support.
+ */
 @theme {
-  --color-ink: #0f1014;
-  --color-ink-2: #15161c;
-  --color-card: #18191f;
-  --color-cream: #f4efe6;
-  --color-soft: #a9a59d;
-  --color-coral: #ff6a4d;
-  --color-sage: #b8c9b4;
-  --color-line: rgb(244 239 230 / 0.1);
+  --color-ink: #faf8f4;
+  --color-ink-2: #f2eee7;
+  --color-card: #ffffff;
+  --color-cream: #17181d;
+  --color-soft: #5a5852;
+  --color-coral: #c2381a;
+  --color-sage: #4a6647;
+  --color-line: rgb(23 24 29 / 0.12);
 
   --font-display: var(--font-outfit), "Avenir Next", "Century Gothic", Arial, sans-serif;
   --font-sans: var(--font-figtree), "Helvetica Neue", "Segoe UI", Arial, sans-serif;
 
-  --animate-bob: bob 3.2s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-breathe: breathe 6s ease-in-out infinite;
-  --animate-spin-slow: spin 60s linear infinite;
-  --animate-marquee: marquee 38s linear infinite;
   --animate-ping-soft: ping-soft 2.4s infinite;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-padding-top: 88px;
     background: var(--color-ink);
   }
@@ -43,12 +42,9 @@
 }
 
 @keyframes bob { 50% { transform: translateY(-7px); } }
-@keyframes float { 50% { transform: translateY(-14px); } }
-@keyframes breathe { 50% { transform: scale(1.12); opacity: 0.8; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes ping-soft {
-  0% { box-shadow: 0 0 0 0 rgb(255 106 77 / 0.55); }
-  70%, 100% { box-shadow: 0 0 0 10px rgb(255 106 77 / 0); }
+  0% { box-shadow: 0 0 0 0 rgb(194 56 26 / 0.45); }
+  70%, 100% { box-shadow: 0 0 0 10px rgb(194 56 26 / 0); }
 }
 @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
 @keyframes snap {
@@ -57,10 +53,7 @@
   80% { transform: rotate(7deg); }
   86% { transform: rotate(-11deg); }
 }
-@keyframes wave { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(22deg); } }
 @keyframes scuttle { to { transform: skewX(9deg); } }
-@keyframes dash { 0%, 100% { opacity: 0.25; transform: translateX(6px); } 50% { opacity: 1; transform: none; } }
-@keyframes twinkle { 50% { opacity: 0.8; transform: scale(1.6); } }
 
 /* Mascot parts are animated with CSS so every instance stays cheap. */
 .crab .crab-bob { animation: bob 3.2s ease-in-out infinite; }
@@ -69,11 +62,6 @@
 .crab .crab-claw-l { transform-box: view-box; transform-origin: 40px 76px; animation: snap 5.6s ease-in-out 1.3s infinite reverse; }
 .crab .crab-legs { transform-box: fill-box; transform-origin: 50% 0; }
 .crab[data-walking="true"] .crab-legs { animation: scuttle 0.22s steps(2) infinite; }
-.crab[data-waving="true"] .crab-claw-r { animation: wave 1.3s ease-in-out infinite; }
-.crab .crab-dash path { animation: dash 1.4s ease-in-out infinite; }
-.crab .crab-dash path:nth-child(2) { animation-delay: 0.15s; }
-.crab .crab-dash path:nth-child(3) { animation-delay: 0.3s; }
-.crab .crab-pupils { transition: transform 0.25s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -82,5 +70,4 @@
   }
 }
 .crab-still * { animation: none !important; }
-/* Repeat visits in a session skip the loader before first paint. */
-[data-intro="skip"] #intro-loader { display: none; }
+

@@ -7,7 +7,7 @@ import { profile } from "@/content/profile";
 import { whatsappUrl } from "@/lib/contact";
 
 const FIELD =
-  "mt-2 block w-full rounded-2xl border border-line bg-ink px-4 py-3 text-cream placeholder:text-soft/70 hover:border-cream/40 focus:border-coral focus:outline-none";
+  "mt-2 block w-full rounded-2xl border border-line bg-ink px-4 py-3 text-cream placeholder:text-soft hover:border-cream/40 focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/30";
 const TIMEOUT_MS = 15000;
 
 type Status = "idle" | "sending" | "sent" | "failed";
@@ -176,7 +176,7 @@ export function InquiryForm() {
             "Send project brief"
           )}
         </button>
-        <span className="text-sm text-soft">Goes straight to my inbox. I&apos;m happy to sign an NDA first.</span>
+        <span className="text-sm text-soft">Goes straight to my inbox through FormSubmit and is used only to reply. I&apos;m happy to sign an NDA first.</span>
       </div>
     </form>
   );

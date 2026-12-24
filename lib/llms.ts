@@ -7,7 +7,7 @@ import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
 import { hire } from "@/content/hire";
 import { topics } from "@/content/topics";
-import { blogUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
+import { blogUrl, experienceUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 /**
  * /llms.txt: a Markdown summary of the site for AI assistants, generated
@@ -28,7 +28,7 @@ export function buildLlmsTxt(): string {
     `- Also known as: ${profile.alternateName}`,
     `- Last updated: ${site.lastUpdated}`,
     "",
-    `Every page is also available as Markdown: start with ${site.url}/sitemap.md, or go straight to the hire page at ${site.url}/md/hire-flutter-react-native-developer.md.`,
+    `Every page is also available as Markdown: start with ${site.url}/sitemap.md, or go straight to the hire page at ${site.url}/md/work-with-me.md.`,
     "The complete text of the site, including every case study, is in one file at " + `${site.url}/llms-full.txt.`,
     "",
     "## Availability for new projects",
@@ -38,6 +38,8 @@ export function buildLlmsTxt(): string {
     `- WhatsApp: ${profile.whatsapp.display}`,
     `- Email: ${profile.email}`,
     ...hire.services.map((s) => `- Service: ${s.title}. ${s.body}`),
+    "",
+    `Experience in full, with roles, dates and skills: ${experienceUrl}`,
     "",
     "## Expertise",
     "",

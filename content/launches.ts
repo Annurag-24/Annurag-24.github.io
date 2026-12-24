@@ -1,51 +1,56 @@
 import type { Launch } from "./types";
 
 /**
- * Independent client work. The jewellery client is under an active NDA:
- * never add its name or links here. tests/content.test.ts enforces this.
+ * Independent client work, anonymised by policy: no client, brand or product
+ * names, no store links, no client-size claims. Describe the industry and the
+ * work only. tests/site.test.ts enforces this.
  */
 export const launches: readonly Launch[] = [
   {
-    id: "jewellery",
-    name: "Jewellery retailer",
-    summary: "Storefront and Android app for an established jewellery business.",
+    id: "jewellery-retail",
+    name: "Jewellery retail apps",
+    summary: "Native Android and iOS features for the customer apps of two jewellery retail brands.",
     links: [],
     status: "Under NDA",
   },
   {
-    id: "agrioxen",
-    name: "Agrioxen",
-    summary: "Agri commerce: Flutter customer, delivery and admin apps, plus a PHP web app.",
-    links: [
-      { label: "agrioxen.in", href: "https://agrioxen.in" },
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.agrioxen.ecommerce" },
-    ],
+    id: "jewellery",
+    name: "Jewellery retail storefront",
+    summary: "Storefront and Android shopping app for a jewellery retailer.",
+    links: [],
+    status: "Under NDA",
   },
   {
-    id: "workpluss",
-    name: "WorkPluss",
+    id: "commerce-platform",
+    name: "Commerce platform",
+    summary: "Flutter customer, delivery and admin app suite for Android and iOS, plus a PHP web app.",
+    links: [],
+    status: "Client name withheld",
+  },
+  {
+    id: "employment-platform",
+    name: "Employment platform",
     summary: "Jobs platform with a public website and a published Android app.",
-    links: [
-      { label: "workpluss.com", href: "https://workpluss.com" },
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.jobs.workpluss" },
-    ],
+    links: [],
+    status: "Client name withheld",
   },
   {
-    id: "kyne",
-    name: "Kyne",
-    summary: "Booking app for beauty professionals, published on Android.",
-    links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.kyne.professional" }],
+    id: "beauty-booking",
+    name: "Beauty services booking platform",
+    summary: "Professional-side booking app for beauty-services providers, published on Android.",
+    links: [],
+    status: "Client name withheld",
   },
   {
-    id: "quantarch",
-    name: "Quantarch",
+    id: "business-app-laravel",
+    name: "Business web application",
     summary: "Full-stack business app: React and Vite on a Laravel 12 API with Sanctum auth.",
     links: [],
     status: "Private repository",
   },
   {
-    id: "shrutratna",
-    name: "Shrutratna",
+    id: "business-app-php",
+    name: "Business web application, multilingual",
     summary: "Business web app in React 19 with Redux Toolkit, routing and i18n, on a PHP back end.",
     links: [],
     status: "Private repository",

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CursorRing } from "@/components/chrome/CursorRing";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Container } from "@/components/ui/Container";
-import { MagneticLink } from "@/components/ui/MagneticLink";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { RelatedReading } from "@/components/ui/RelatedReading";
 import { CaseCard } from "@/components/work/CaseCard";
 import { photo, profile, site } from "@/content/profile";
 import { getTopic, topics } from "@/content/topics";
@@ -53,9 +53,8 @@ export default async function TopicPage({ params }: PageProps<"/[topic]">) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildTopicSchema(topic, studies)) }} />
-      <CursorRing />
       <Header />
-      <main className="pt-28 pb-10">
+      <main id="main" className="pt-28 pb-10">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
             <ol className="flex flex-wrap items-center gap-2">
@@ -128,6 +127,8 @@ export default async function TopicPage({ params }: PageProps<"/[topic]">) {
             </div>
           </section>
 
+          <RelatedReading path={topicPath(topic.slug)} className="mt-16 max-w-[820px]" />
+
           <nav aria-label="More expertise" className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-line py-10">
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-soft">
               {others.map((t) => (
@@ -137,7 +138,7 @@ export default async function TopicPage({ params }: PageProps<"/[topic]">) {
               ))}
               <Link href="/work/" className="font-semibold hover:text-cream">All case studies</Link>
             </div>
-            <MagneticLink href="/hire-flutter-react-native-developer/" variant="solid">Hire me for your project</MagneticLink>
+            <ButtonLink href="/work-with-me/" variant="solid">Hire me for your project</ButtonLink>
           </nav>
         </Container>
       </main>

@@ -8,13 +8,15 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { processSteps, skillGroups } from "@/content/skills";
 import { caseStudies } from "@/content/work";
+import { loadForbidden } from "./helpers/forbidden";
+
+const FORBIDDEN = loadForbidden();
 
 const allContent = JSON.stringify({ profile, site, caseStudies, launches, skillGroups, processSteps, roles, sideRoles, education });
 
 describe("NDA guard", () => {
   it("never names or links the jewellery client", () => {
-    expect(allContent).not.toMatch(/gargi/i);
-    expect(allContent).not.toMatch(/gargibypng/i);
+    expect(allContent).not.toMatch(FORBIDDEN.any);
   });
 
   it("keeps the NDA launch unlinked", () => {
@@ -79,7 +81,7 @@ describe("SEO and GEO outputs", async () => {
 
   it("keeps generated outputs free of NDA names and metrics", () => {
     const out = serializeJsonLd(buildSchemaGraph()) + buildLlmsTxt() + JSON.stringify(faqs);
-    expect(out).not.toMatch(/gargi/i);
+    expect(out).not.toMatch(FORBIDDEN.clients);
     expect(out).not.toMatch(/\d+(\.\d+)?\s?%/);
   });
 
@@ -120,7 +122,7 @@ describe("case study pages", async () => {
 
   it("keep long-form copy free of NDA names and metrics", () => {
     const text = JSON.stringify(caseStudies.map((c) => c.page));
-    expect(text).not.toMatch(/gargi/i);
+    expect(text).not.toMatch(FORBIDDEN.clients);
     expect(text).not.toMatch(/\d+(\.\d+)?\s?%/);
   });
 });
@@ -129,7 +131,7 @@ describe("blog posts", async () => {
   const { buildBlogPostSchema } = await import("@/lib/schema");
   const sitemap = (await import("@/app/sitemap")).default;
   const SUFFIX = " | Anurag Singh".length;
-  const banned = /Glen\s?Raven|\bBNI\b|Delhi|Udyogo|Sugar\s?Gold|Salonline|Gargi|\bPNG\b|Buildnetic|\bRite\b/i;
+  const banned = new RegExp(`${FORBIDDEN.clients.source}|Buildnetic|\\bRite\\b`, "i");
 
   it("have unique, URL-safe slugs and snippet-sized titles and descriptions", () => {
     const slugs = blogPosts.map((p) => p.slug);
@@ -224,8 +226,7 @@ describe("voice and employer privacy in the work section", () => {
 });
 
 describe("freelance case studies stay anonymous", () => {
-  const clients =
-    /Glen\s?Raven|\bBNI\b|Business Network International|Delhi|DDFS|Udyogo|Sugar\s?Gold|Augmont|Salonline|ManamVeda|MahaFace|Veyora|LumenWash|Gramin|LMV|Pinelab|Pine Labs/i;
+  const clients = FORBIDDEN.clients;
 
   it("names no client, brand or product in any case study", () => {
     for (const c of caseStudies) expect(JSON.stringify(c)).not.toMatch(clients);
@@ -246,7 +247,7 @@ describe("freelance case studies stay anonymous", () => {
 
 describe("expertise hubs and search titles", () => {
   const SUFFIX = " | Anurag Singh".length;
-  const banned = /Glen\s?Raven|\bBNI\b|Delhi|Udyogo|Sugar\s?Gold|Salonline|Gargi|\bPNG\b|Buildnetic|\bRite\b/i;
+  const banned = new RegExp(`${FORBIDDEN.clients.source}|Buildnetic|\\bRite\\b`, "i");
 
   it("keeps every hub's title, description and FAQ in shape", async () => {
     const { topics } = await import("@/content/topics");
@@ -275,7 +276,7 @@ describe("expertise hubs and search titles", () => {
     const out = buildLlmsFullTxt();
     for (const c of caseStudies) expect(out).toContain(`/work/${c.slug}/`);
     for (const t of topics) expect(out).toContain(`/${t.slug}/`);
-    expect(out).not.toMatch(/Gargi|\bPNG\b|Glen\s?Raven|Udyogo|Sugar\s?Gold/i);
+    expect(out).not.toMatch(FORBIDDEN.clients);
     expect(out).not.toMatch(/\d+(\.\d+)?\s?%/);
   });
 });
@@ -290,16 +291,16 @@ describe("freelance hire page", () => {
     const text = JSON.stringify({ hire, topics: topics.map((t) => ({ ...t, matches: undefined })), profile, faqs });
     // Owner decision: no prices, rates or currency amounts anywhere.
     expect(text).not.toMatch(/[₹$€£]\s?\d|\d\s?(USD|INR|\/hr|per hour|per month|lakh)|\brs\.?\s?\d/i);
-    expect(text).not.toMatch(/Gargi|\bPNG\b|Glen\s?Raven|Udyogo|Sugar\s?Gold/i);
+    expect(text).not.toMatch(FORBIDDEN.clients);
   });
 
   it("is in the sitemap and llms.txt with working contact details", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const { buildLlmsTxt } = await import("@/lib/llms");
     const { whatsappUrl } = await import("@/lib/contact");
-    expect(sitemap().map((e) => e.url)).toContain(`${site.url}/hire-flutter-react-native-developer/`);
+    expect(sitemap().map((e) => e.url)).toContain(`${site.url}/work-with-me/`);
     const llms = buildLlmsTxt();
-    expect(llms).toContain("/hire-flutter-react-native-developer/");
+    expect(llms).toContain("/work-with-me/");
     expect(llms).toContain(profile.freelance.status);
     expect(whatsappUrl()).toMatch(/^https:\/\/wa\.me\/91\d{10}\?text=/);
   });
@@ -310,13 +311,13 @@ describe("markdown twins", () => {
     const { markdownPages, buildSitemapMd } = await import("@/lib/markdown");
     const { topics } = await import("@/content/topics");
     const pages = markdownPages();
-    expect(Object.keys(pages)).toHaveLength(4 + topics.length + caseStudies.length + blogPosts.length);
+    expect(Object.keys(pages)).toHaveLength(5 + topics.length + caseStudies.length + blogPosts.length);
     const links = [...buildSitemapMd().matchAll(/\/md\/([a-z0-9-]+)\.md/g)].map((m) => m[1]);
     expect(links.length).toBeGreaterThan(caseStudies.length);
     for (const name of links) expect(pages[name], name).toBeTruthy();
     for (const body of Object.values(pages)) {
       for (const m of body.matchAll(/\/md\/([a-z0-9-]+)\.md/g)) expect(pages[m[1]], m[1]).toBeTruthy();
-      expect(body).not.toMatch(/Gargi|\bPNG\b/);
+      expect(body).not.toMatch(FORBIDDEN.clients);
     }
   });
 });

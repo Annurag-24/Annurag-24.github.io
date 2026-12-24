@@ -30,12 +30,12 @@ export const topics: readonly Topic[] = [
     slug: "flutter-developer",
     kind: "service",
     label: "Flutter",
-    title: "Hire a Flutter Developer in Mumbai",
-    h1: "Hire a Flutter developer in Mumbai",
+    title: "Senior Flutter Developer, Mumbai",
+    h1: "Senior Flutter developer in Mumbai",
     description:
-      "I'm Anurag Singh, a Flutter developer in Mumbai, available for new projects. Companies hire me to build, rescue and extend their production Flutter apps.",
+      "Anurag Singh is a Senior Software Engineer in Mumbai. Flutter is his strongest stack: production apps in payments, HealthTech and more on Android and iOS.",
     intro: [
-      "I'm Anurag Singh, a Flutter developer and Module Lead based in Mumbai, India, available for new projects. I've built and shipped production Flutter apps for payments, KYC onboarding, digital gold investing, patient monitoring, fleet logistics, education, salons and airport retail, on Android, iOS, Windows and the web.",
+      "I'm Anurag Singh, a Senior Software Engineer (Module Lead) based in Mumbai, India, and Flutter is my strongest cross-platform stack. I've built and shipped production Flutter apps for payments, KYC onboarding, digital gold investing, patient monitoring, fleet logistics, education, salons and travel retail, on Android, iOS, Windows and the web.",
       "Flutter is my default for cross-platform mobile work: one Dart codebase, native performance, and Kotlin or Swift only where a feature needs the device directly.",
     ],
     sections: [
@@ -95,77 +95,16 @@ export const topics: readonly Topic[] = [
     ],
   },
   {
-    slug: "react-native-developer",
-    kind: "service",
-    label: "React Native",
-    title: "Hire a React Native Developer, Mumbai",
-    h1: "Hire a React Native and React developer",
-    description:
-      "I'm Anurag Singh, a React Native and React developer in Mumbai, available for new projects. I build Expo apps, React web apps and shared-code monorepos.",
-    intro: [
-      "I'm Anurag Singh, a React Native and React developer based in Mumbai, India, available for new projects. I build Expo apps for iOS and Android, React web apps, and monorepos where both share the same business logic, types and validation.",
-      "I choose React Native when a team or codebase is already React-based, and Flutter for most other cross-platform builds. Either way, the goal is one set of business rules, not two.",
-    ],
-    sections: [
-      {
-        heading: "What I build with React Native and React",
-        items: [
-          "Expo apps with Expo Router, secure storage, biometric login, push notifications and native modules where needed.",
-          "React web apps with React 19, Vite, Tailwind CSS and shadcn/ui, including dense admin consoles with AG Grid and TanStack Table.",
-          "Operations dashboards for payments, KYC review, reconciliation, fraud alerts, bookings and reporting.",
-          "Next.js sites with static export, structured data and fast loading, like this portfolio.",
-        ],
-      },
-      {
-        heading: "How I share code between web and mobile",
-        items: [
-          "pnpm and Turborepo monorepos with shared packages for business logic, types, utilities and cross-platform UI primitives.",
-          "TanStack Query for server state, React Hook Form with Zod for validation, and Zustand for app state, identical on web and mobile.",
-          "Typed API clients generated from an OpenAPI spec, so both apps are checked against the real API at compile time.",
-          "Screens written per platform: dense grids on the web, quick taps on mobile, on top of the same shared logic.",
-        ],
-      },
-    ],
-    matches: (c) => has(c, "React Native", "React", "Expo"),
-    faqs: [
-      {
-        question: "Can I hire you for a React Native project?",
-        answer:
-          "Yes. I take on React Native and React work fixed-scope or by the hour, from a new Expo app to features and fixes on an existing one. Send a short brief through my hire page, WhatsApp or email.",
-      },
-      {
-        question: "Do you work with clients outside Mumbai and India?",
-        answer:
-          "Yes. Most of my work is remote, with written updates, weekly demos and calls that overlap your working hours. For companies in Mumbai I can also meet on-site for workshops and planning.",
-      },
-      {
-        question: "Flutter or React Native: which do you recommend?",
-        answer:
-          "It depends on the team. If the company already has React web developers and wants to share logic with a web app, I use React Native with Expo in a monorepo. For most other cross-platform apps I use Flutter.",
-      },
-      {
-        question: "Can a React Native app share code with a React web app?",
-        answer:
-          "Yes. I set up monorepos where business logic, types, API access and form validation live in shared packages used by both the Expo app and the React web app, while each platform keeps its own screens.",
-      },
-      {
-        question: "Do you use Expo or bare React Native?",
-        answer:
-          "Expo with Expo Router for new apps, because it handles builds, updates and most native APIs well. I add custom native code only when a feature needs something Expo doesn't provide.",
-      },
-    ],
-  },
-  {
     slug: "full-stack-developer",
     kind: "service",
-    label: "Full-stack",
-    title: "Hire a Full-Stack Developer for Your App",
-    h1: "Hire a full-stack developer for your app",
+    label: "Full-stack and MVPs",
+    title: "Full-Stack, React and MVP Developer",
+    h1: "Full-stack developer for mobile and web products",
     description:
-      "I'm Anurag Singh, a full-stack developer in Mumbai, available for new projects. I build the API, admin panel and app in NestJS, Django, Laravel, React, Flutter.",
+      "I'm Anurag Singh, a Senior Software Engineer in Mumbai. I build the API, React admin panel and mobile app together, from startup MVPs to business platforms.",
     intro: [
-      "I'm Anurag Singh, a full-stack developer based in Mumbai, India, available for new projects. On most projects I build the whole product: the API, the admin console the business runs on, and the mobile app customers use.",
-      "My backends are in NestJS, Node.js with Express, Django REST Framework and Laravel, on PostgreSQL or MySQL, with React for admin consoles and Flutter or React Native for mobile.",
+      "I'm Anurag Singh, a Senior Software Engineer (Module Lead) based in Mumbai, India. On most products I build the whole stack: the API, the React and TypeScript admin console the business runs on, and the Flutter or native mobile app customers use. I have working knowledge of React Native with Expo and use it where a team already builds in React.",
+      "Alongside my role I take on selected projects, including startup MVPs, built end to end and released to the Play Store and the App Store.",
     ],
     sections: [
       {
@@ -173,8 +112,17 @@ export const topics: readonly Topic[] = [
         items: [
           "Money-moving systems with idempotency keys, state machines, signed payment webhooks and append-only audit logs.",
           "Multi-tenant SaaS platforms where every query is scoped to an organisation, with a super-admin above them.",
+          "React web apps and dense admin consoles in React and TypeScript, with Next.js sites using static export and structured data, like this portfolio.",
           "Location-aware platforms on PostGIS, and attendance systems with face recognition and geo-fencing.",
-          "AI features as separate FastAPI services next to a NestJS modular monolith, so each can ship on its own.",
+        ],
+      },
+      {
+        heading: "What a startup MVP includes",
+        items: [
+          "A Flutter app for Android and iOS, with sign-up, the core flow and push notifications.",
+          "An API in NestJS, Node.js, Django or Laravel on PostgreSQL or MySQL, with a documented contract.",
+          "A React admin panel for your team: users, content, orders, payments and reports.",
+          "Store listings, release builds and analytics, so you can launch and learn.",
         ],
       },
       {
@@ -183,16 +131,21 @@ export const topics: readonly Topic[] = [
           "API contracts first: an OpenAPI spec or shared Zod schemas that the server, the admin and the app all use.",
           "CI that fails when generated contracts drift, plus integration tests against real databases rather than mocks.",
           "Role-based access in the API and the admin, with permissions the server can change without an app release.",
-          "Docker Compose for local and production parity, health checks, and deploys from GitHub Actions.",
+          "We agree the one flow that proves the idea and build that first, with weekly demo builds and everything in your own accounts.",
         ],
       },
     ],
-    matches: (c) => has(c, "NestJS", "Node.js", "Django", "Laravel", "PHP", "FastAPI", "Firebase"),
+    matches: (c) => has(c, "NestJS", "Node.js", "Django", "Laravel", "PHP", "FastAPI", "Firebase", "React"),
     faqs: [
       {
-        question: "Can I hire you for a full-stack project?",
+        question: "Can you build the API, the admin panel and the mobile app?",
         answer:
-          "Yes. I take on full-stack projects fixed-scope or by the hour: the API, the admin panel and the mobile app, or any one of them. Send a short brief through my hire page, WhatsApp or email.",
+          "Yes. Most of my project work is exactly that: one API, a React admin console for the operations team, and a Flutter app for customers, designed against the same contract.",
+      },
+      {
+        question: "Can you build our startup MVP end to end?",
+        answer:
+          "Yes. I build the mobile app, the API and the admin panel, and release the app to both stores. If you already have part of it, such as a backend or a design, I build around what exists.",
       },
       {
         question: "Which backend technologies do you use?",
@@ -200,9 +153,9 @@ export const topics: readonly Topic[] = [
           "NestJS and Node.js with Express for TypeScript backends, Django REST Framework for Python, and Laravel for PHP, with PostgreSQL, MySQL, Redis and Prisma. I pick based on the team and the problem, not habit.",
       },
       {
-        question: "Can you build the API, the admin panel and the mobile app?",
+        question: "Do you build web apps in React?",
         answer:
-          "Yes. Most of my independent projects are exactly that: one API, a React admin console for the operations team, and a Flutter or React Native app for customers, designed against the same contract.",
+          "Yes. React and TypeScript are my web stack, for admin consoles, dashboards and Next.js sites. I have working knowledge of React Native, so for mobile I usually recommend Flutter or native.",
       },
       {
         question: "How do you handle payments safely?",
@@ -214,168 +167,61 @@ export const topics: readonly Topic[] = [
   {
     slug: "mobile-app-developer-mumbai",
     kind: "service",
-    label: "Mumbai app developer",
-    title: "Mobile App Developer in Mumbai",
-    h1: "Mobile app developer in Mumbai",
+    label: "Android and iOS",
+    title: "Android and iOS Developer, Mumbai",
+    h1: "Android and iOS app developer in Mumbai",
     description:
-      "I'm Anurag Singh, a mobile app developer in Mumbai. I build native Android and iOS apps in Kotlin and Swift, or cross-platform in Flutter and React Native.",
+      "I'm Anurag Singh, a Senior Software Engineer in Mumbai. I build native Android apps in Kotlin, native iOS apps in Swift and cross-platform apps in Flutter.",
     intro: [
-      "I'm Anurag Singh, a mobile app developer based in Mumbai, India, available for new projects. I build Android and iOS apps for startups, small and mid-size companies and agencies: native in Kotlin and Swift, or cross-platform in Flutter and React Native, with the backend and admin panel the app needs.",
-      "When you hire me you work directly with the developer who writes the code. There's no account manager in between, and I can meet on-site in Mumbai for kick-off and planning sessions.",
+      "I'm Anurag Singh, a Senior Software Engineer (Module Lead) based in Mumbai, India, with professional experience in native Android and native iOS. I write Kotlin with Jetpack Compose on Android and Swift with SwiftUI and UIKit on iOS, and I build cross-platform apps in Flutter when one codebase for both stores is the better fit.",
+      "Alongside my role I take on selected projects for startups, small and mid-size companies and agencies, remotely or on-site in Mumbai.",
     ],
     sections: [
       {
-        heading: "Android and iOS apps I build",
+        heading: "What I build on Android and iOS",
         items: [
-          "Cross-platform apps in Flutter or React Native that ship to the Play Store and the App Store from one codebase.",
-          "Native Android apps in Kotlin with Jetpack Compose and XML, and native iOS apps in Swift with SwiftUI and UIKit, when the product needs the best of each platform.",
-          "Apps with payments, KYC, wallets, maps and background GPS, chat, push notifications and offline sync.",
-          "Business apps for field teams, schools, salons, retail and networking organisations, each with its own admin panel.",
+          "Native Android apps in Kotlin with Jetpack Compose or XML, and native iOS apps in Swift with SwiftUI and UIKit, structured with MVVM and Clean Architecture.",
+          "Cross-platform apps in Flutter that ship to Google Play and the App Store from one codebase, with native Kotlin or Swift modules where a feature needs the device.",
+          "Features added to existing customer-facing apps, reviewed against the app's current patterns, without rewriting what already works.",
+          "Firebase services where they fit: authentication, Firestore, Realtime Database, push notifications and Crashlytics.",
         ],
       },
       {
-        heading: "What working with me looks like",
+        heading: "How I deliver a mobile app",
         items: [
-          "A short brief, a call, then a written proposal with scope, milestones and what you'll see each week.",
-          "Weekly demo builds you can install on your own phone, not just screenshots.",
-          "Code in your repository from the first day, and Play Store and App Store accounts in your name.",
-          "A proper handover at the end: documentation, a walkthrough and help with the first release.",
+          "REST API integration with clear error handling, and unit tests on the logic that matters.",
+          "Code review on every change, with GitHub Actions and Fastlane for repeatable builds and releases.",
+          "Google Play and App Store releases handled end to end, with the store accounts in your name.",
+          "Defect triage with QA before each release, so the release candidate is clean.",
         ],
       },
     ],
-    matches: (c) => has(c, "Flutter", "React Native", "Kotlin", "Swift"),
+    matches: (c) => has(c, "Flutter", "Kotlin", "Swift"),
     faqs: [
       {
         question: "Who can build a mobile app for my business in Mumbai?",
         answer:
-          "I can. I'm a mobile app developer based in Mumbai who builds Android and iOS apps end to end: the app, the API behind it and the admin panel your team uses. Send a short brief through my hire page, WhatsApp or email.",
+          "I can. I'm a Senior Software Engineer based in Mumbai who builds Android and iOS apps end to end: the app, the API behind it and the admin panel your team uses. Send a short brief through the project form, WhatsApp or email.",
       },
       {
-        question: "Do you build both Android and iOS apps?",
+        question: "Do you build native apps or cross-platform?",
         answer:
-          "Yes. I usually build one Flutter or React Native codebase that ships to both stores, and write native Kotlin or Swift modules when a feature needs hardware such as NFC, background sensors or a card reader.",
+          "Both. I use Kotlin or Swift when the app is single-platform or needs deep platform integration, and Flutter when you need Android and iOS from one codebase. I'll recommend one after hearing your brief.",
+      },
+      {
+        question: "Do you use SwiftUI or UIKit, and Compose or XML?",
+        answer:
+          "SwiftUI and Jetpack Compose for new screens, and UIKit or XML when I'm working in an existing codebase that uses them. I don't force a rewrite.",
+      },
+      {
+        question: "Can you add native features to my existing app?",
+        answer:
+          "Yes. I add features to existing Android and iOS apps, and I write native Kotlin or Swift modules for Flutter apps when a feature needs the device directly, such as background sensors.",
       },
       {
         question: "Can we meet in person in Mumbai?",
         answer:
           "Yes. For companies in Mumbai I can meet on-site for the kick-off, planning sessions and the handover. Day-to-day work happens remotely with weekly demos.",
-      },
-      {
-        question: "Why hire an independent developer instead of an app development company?",
-        answer:
-          "You talk directly to the person building your app, decisions are faster, and the code stays in your repository. For larger projects I can bring in other developers I've worked with, while staying your single point of contact.",
-      },
-    ],
-  },
-  {
-    slug: "android-app-developer",
-    kind: "service",
-    label: "Android",
-    title: "Hire an Android App Developer in Mumbai",
-    h1: "Hire an Android app developer in Mumbai",
-    description:
-      "I'm Anurag Singh, an Android app developer in Mumbai. I build native Android apps in Kotlin and Jetpack Compose and publish them on Google Play, API included.",
-    intro: [
-      "I'm Anurag Singh, an Android app developer based in Mumbai, India, available for new projects. I write native Android in Kotlin, with Jetpack Compose and XML layouts, and I've published apps on Google Play for commerce, jobs and beauty-services businesses.",
-      "I also work on Android inside larger products: native modules for background sensors and connected devices, and customer-app features for retail brands. When a project is better served by Flutter or React Native, I say so before we start.",
-    ],
-    sections: [
-      {
-        heading: "What I build on Android",
-        items: [
-          "Native Android apps in Kotlin with Jetpack Compose or XML, structured with MVVM and Clean Architecture.",
-          "Background and device features: sensor collection, connected-device and wearable data, and offline-first storage that syncs when the network returns.",
-          "Features inside existing customer apps, added without rewriting what already works.",
-          "Firebase services where they fit: authentication, Firestore, Realtime Database, push notifications and Crashlytics.",
-        ],
-      },
-      {
-        heading: "How I deliver an Android app",
-        items: [
-          "REST API integration with clear error handling, and unit tests on the logic that matters.",
-          "Code review on every change, with GitHub Actions running checks and builds.",
-          "Google Play releases handled end to end, with the store account in your name.",
-          "Defect triage with QA before each release, so the release candidate is clean.",
-        ],
-      },
-    ],
-    matches: (c) => has(c, "Kotlin", "Android", "Flutter", "React Native"),
-    faqs: [
-      {
-        question: "Can I hire you as an Android developer in Mumbai?",
-        answer:
-          "Yes. I take on native Android work fixed-scope or by the hour: new apps, features on an existing app, or taking over a codebase. Send a short brief through my hire page, WhatsApp or email.",
-      },
-      {
-        question: "Do you build Android apps in Kotlin or Flutter?",
-        answer:
-          "Both. I use Kotlin with Jetpack Compose when the app needs deep Android integration or you only need Android. I use Flutter or React Native when you need Android and iOS from one codebase. I'll recommend one after hearing your brief.",
-      },
-      {
-        question: "Have you published Android apps on Google Play?",
-        answer:
-          "Yes. I've published Android apps on Google Play for commerce, jobs and beauty-services businesses, and handled store releases as part of larger teams.",
-      },
-      {
-        question: "Can you add native Android features to my existing app?",
-        answer:
-          "Yes. I add features to existing Android apps, and I write native Kotlin modules for Flutter apps when a feature needs the device directly, such as background sensors.",
-      },
-    ],
-  },
-  {
-    slug: "ios-app-developer",
-    kind: "service",
-    label: "iOS",
-    title: "Hire an iOS App Developer in Mumbai",
-    h1: "Hire an iOS app developer in Mumbai",
-    description:
-      "I'm Anurag Singh, an iOS app developer in Mumbai. I build native iPhone apps in Swift with SwiftUI and UIKit and ship them to the App Store, backend included.",
-    intro: [
-      "I'm Anurag Singh, an iOS app developer based in Mumbai, India, available for new projects. I write native iOS in Swift, with SwiftUI for new screens and UIKit where an existing app uses it, and I coordinate App Store releases.",
-      "I've added native iOS features to customer apps for retail brands, and I write Swift modules that plug into Flutter apps when a feature needs the device. I'm an Android developer too, so I can keep both platforms consistent.",
-    ],
-    sections: [
-      {
-        heading: "What I build on iOS",
-        items: [
-          "Native iPhone apps in Swift with SwiftUI and UIKit, structured with MVVM and Clean Architecture.",
-          "Features added to existing customer-facing iOS apps, reviewed against the app's current patterns.",
-          "Swift modules and SDKs, including the iOS SDK of my open-source debugger DevLens.",
-          "Firebase services such as authentication, Firestore, push notifications and Crashlytics.",
-        ],
-      },
-      {
-        heading: "How I deliver an iOS app",
-        items: [
-          "REST API integration and unit tests on the business logic.",
-          "Fastlane and GitHub Actions for repeatable builds and releases.",
-          "App Store submission and release, with the developer account in your name.",
-          "Keeping iOS and Android behaviour the same, so users and your support team see one product.",
-        ],
-      },
-    ],
-    matches: (c) => has(c, "Swift", "iOS", "Flutter", "React Native"),
-    faqs: [
-      {
-        question: "Can I hire you as an iOS developer in Mumbai?",
-        answer:
-          "Yes. I take on native iOS work fixed-scope or by the hour: new apps, features on an existing app, or fixes and releases. Send a short brief through my hire page, WhatsApp or email.",
-      },
-      {
-        question: "Do you write native Swift or use Flutter for iOS?",
-        answer:
-          "Both. I use Swift when the app is iOS-first or needs deep platform integration. I use Flutter or React Native when you want iOS and Android from one codebase. I'll recommend one after hearing your brief.",
-      },
-      {
-        question: "Do you use SwiftUI or UIKit?",
-        answer:
-          "SwiftUI for new screens, and UIKit when I'm working in an existing codebase that uses it. I don't force a rewrite.",
-      },
-      {
-        question: "Can you handle App Store releases?",
-        answer:
-          "Yes. I set up Fastlane and CI for builds, prepare the release and coordinate the App Store submission, with the developer account in your name.",
       },
     ],
   },
@@ -386,9 +232,9 @@ export const topics: readonly Topic[] = [
     title: "Native or Cross-Platform App: How to Choose",
     h1: "Native or cross-platform app: how should you choose?",
     description:
-      "Native Android and iOS or Flutter and React Native? A developer who builds in all four explains when each fits, from budget and team to device features.",
+      "Native Android and iOS or Flutter? A mobile engineer who works in Kotlin, Swift and Flutter explains when each fits, from budget and team to device features.",
     intro: [
-      "I'm Anurag Singh, and I build apps natively in Kotlin and Swift and cross-platform in Flutter and React Native, so I'm not selling one answer. The right choice depends on your product, your team and how much of the phone the app has to use.",
+      "I'm Anurag Singh, and I build apps natively in Kotlin and Swift and cross-platform mainly in Flutter, with working knowledge of React Native, so I'm not selling one answer. The right choice depends on your product, your team and how much of the phone the app has to use.",
       "In short: cross-platform suits most business apps that need both stores quickly. Native suits apps that are single-platform or lean hard on the device. Many projects mix the two.",
     ],
     sections: [
@@ -443,72 +289,15 @@ export const topics: readonly Topic[] = [
     ],
   },
   {
-    slug: "app-developer-for-startups",
-    kind: "service",
-    label: "Startups",
-    title: "App Developer for Startups: MVP to Launch",
-    h1: "App developer for startups, from MVP to launch",
-    description:
-      "I'm Anurag Singh, an app developer for startups, based in Mumbai. I build your MVP end to end: the Flutter or React Native app, the API and the admin panel.",
-    intro: [
-      "I'm Anurag Singh, an app developer in Mumbai who builds MVPs for startups, end to end. That means the mobile app your customers use, the API behind it and the admin panel your team runs the business on, released to the Play Store and the App Store.",
-      "I've built the app and the backend together for a digital gold platform, a carpooling platform, an attendance SaaS, a salon chain and a networking organisation's accounting app, so I know which parts of an MVP have to be solid from day one and which can wait.",
-    ],
-    sections: [
-      {
-        heading: "What your MVP includes",
-        items: [
-          "A Flutter or React Native app for Android and iOS, with sign-up, the core flow and push notifications.",
-          "An API in NestJS, Node.js, Django or Laravel on PostgreSQL or MySQL, with a documented contract.",
-          "A React admin panel for your team: users, content, orders, payments and reports.",
-          "Payments, KYC, maps or chat if the product needs them, built so a retry can never charge a customer twice.",
-          "Store listings, release builds and analytics, so you can launch and learn.",
-        ],
-      },
-      {
-        heading: "How I keep an MVP small and safe",
-        items: [
-          "We agree the one flow that proves the idea, and build that first.",
-          "Weekly demo builds, so you can show investors and early users real progress.",
-          "Clean Architecture and typed API contracts, so version two doesn't need a rewrite.",
-          "Everything in your accounts: repository, cloud, Play Store and App Store.",
-        ],
-      },
-    ],
-    matches: (c) => has(c, "NestJS", "Django", "Node.js", "Laravel", "PHP") && has(c, "Flutter", "React Native"),
-    faqs: [
-      {
-        question: "How do I find an app developer for my startup?",
-        answer:
-          "Look for someone who has shipped complete products, not only screens: ask for live apps, case studies and how they handle payments and releases. My case studies show the full set I've built for other products, and you can send me a brief to start.",
-      },
-      {
-        question: "Can you build our MVP end to end?",
-        answer:
-          "Yes. I build the mobile app, the API and the admin panel, and release the app to both stores. If you already have part of it, such as a backend or a design, I build around what exists.",
-      },
-      {
-        question: "How long does an MVP take?",
-        answer:
-          "It depends on the core flow and the integrations, such as payments or KYC. After a short brief and a call I send a written proposal with milestones and dates, and you see a working build every week.",
-      },
-      {
-        question: "What happens after launch?",
-        answer:
-          "I can stay on for fixes and new features by the hour or on an ongoing basis, or hand over to your team with documentation and a walkthrough. The code is in your repository either way.",
-      },
-    ],
-  },
-  {
     slug: "flutter-vs-react-native",
     kind: "guide",
     label: "Flutter vs React Native",
     title: "Flutter vs React Native: Which to Choose",
     h1: "Flutter or React Native: which should you choose for your app?",
     description:
-      "Flutter or React Native? A developer who ships apps in both explains when each one fits, from team skills to native features and code sharing with a web app.",
+      "Flutter or React Native? A mobile engineer who works mainly in Flutter explains when each one fits, from team skills to native features and web code sharing.",
     intro: [
-      "I'm Anurag Singh, a Mumbai developer who builds production apps in both Flutter and React Native. Short answer: choose React Native if your team already writes React and wants to share code with a React web app; choose Flutter for most other cross-platform apps.",
+      "I'm Anurag Singh, a Senior Software Engineer who works mainly in Flutter and has working knowledge of React Native, so treat this as a practical view, not a benchmark. Short answer: choose React Native if your team already writes React and wants to share code with a React web app; choose Flutter for most other cross-platform apps.",
       "Both produce fast Android and iOS apps from one codebase, and both can call native Kotlin and Swift code. The better choice usually depends on your team and your product, not on benchmarks.",
     ],
     sections: [
@@ -572,7 +361,7 @@ export const topics: readonly Topic[] = [
     description:
       "How to hire an app developer in India: what to put in your brief, how to check past work, how to protect your code, and which way of working fits your project.",
     intro: [
-      "I'm Anurag Singh, an app developer in Mumbai who works with startups, companies and agencies. Here is how I'd hire an app developer if I were on your side: write a short brief, check real shipped work, keep the code in your own accounts, and start with a small paid milestone.",
+      "I'm Anurag Singh, a Senior Software Engineer in Mumbai who also takes on selected projects. Here is how I'd hire an app developer if I were on your side: write a short brief, check real shipped work, keep the code in your own accounts, and start with a small paid milestone.",
       "This works whether you hire me or someone else.",
     ],
     sections: [
@@ -585,12 +374,12 @@ export const topics: readonly Topic[] = [
         ],
       },
       {
-        heading: "How to check a developer",
+        heading: "How to check a developer's work",
         items: [
           "Ask for live apps or detailed case studies of work they built themselves, and what exactly their part was.",
-          "Ask how they handle payments, security and releases to the Play Store and App Store.",
           "Ask to see code or an architecture explanation, not just screenshots.",
           "Talk to the person who will write the code, not only a salesperson.",
+          "For the interview questions that show how someone will work on your app (native or cross-platform, structure, releases, support), use the companion post linked under Related reading.",
         ],
       },
       {

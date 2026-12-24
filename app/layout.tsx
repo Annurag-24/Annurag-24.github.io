@@ -1,6 +1,6 @@
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { hiringProfiles, profile, site } from "@/content/profile";
 import "./globals.css";
@@ -27,9 +27,9 @@ const figtree = localFont({
   ],
 });
 
-const shareTitle = "Anurag Singh: apps for every screen, teams that ship them";
+const shareTitle = "Anurag Singh: Senior Software Engineer and Module Lead";
 const shareDescription =
-  "Senior Software Engineer and Module Lead in Mumbai. native Android and iOS, Flutter, React Native and React, across FinTech, HealthTech and supply chain.";
+  "Mobile and web engineering lead in Mumbai. Native Android and iOS, Flutter and React, across FinTech, HealthTech and supply chain.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     username: "annuragsingh",
   },
   twitter: { card: "summary_large_image", title: shareTitle, description: shareDescription },
-  // Set these in Vercel → Settings → Environment Variables once the site is verified.
+  // Set these as GitHub repository variables (Settings, Secrets and variables, Variables) once the site is verified.
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
@@ -66,15 +66,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F1014",
-  colorScheme: "dark",
+  themeColor: "#FAF8F4",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${outfit.variable} ${figtree.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${outfit.variable} ${figtree.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-readable summary" />
         {/* rel="me" ties this site to the same person's public profiles. */}
         {[...profile.links, ...hiringProfiles].map((l) => (
@@ -82,8 +81,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ))}
       </head>
       <body>
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[70] -translate-y-24 rounded-full bg-cream px-5 py-3 font-semibold text-ink focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <JsonLd part="site" />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

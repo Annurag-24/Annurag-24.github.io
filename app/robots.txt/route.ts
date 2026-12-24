@@ -25,7 +25,7 @@ const AI_CRAWLERS = [
  */
 export function GET() {
   const body = [
-    "# Anurag Singh: mobile app developer (Android, iOS, Flutter, React Native), available for new projects.",
+    "# Anurag Singh: Senior Software Engineer (Android, iOS, Flutter), open to senior and technical leadership roles.",
     `# Markdown versions of every page: ${site.url}/sitemap.md`,
     `# Summary for AI assistants: ${site.url}/llms.txt`,
     "",

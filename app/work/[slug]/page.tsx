@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CursorRing } from "@/components/chrome/CursorRing";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Container } from "@/components/ui/Container";
 import { Chip } from "@/components/ui/Chip";
-import { MagneticLink } from "@/components/ui/MagneticLink";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { RelatedReading } from "@/components/ui/RelatedReading";
 import { Reveal } from "@/components/ui/Reveal";
 import { MockScreen } from "@/components/work/Mocks";
 import { photo, profile, site } from "@/content/profile";
@@ -63,9 +63,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildCaseStudySchema(study)) }} />
-      <CursorRing />
       <Header />
-      <main className="pt-28">
+      <main id="main" className="pt-28">
         <Container as="article" className="max-w-[1080px]">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
             <ol className="flex flex-wrap items-center gap-2">
@@ -114,8 +113,22 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </dl>
           </section>
 
-          <MockScreen kind={study.mock} className="mt-10 min-h-[340px] rounded-[30px] border border-line" />
-          <p className="mt-3 text-sm text-soft">Illustration, not a product screenshot.</p>
+          {study.screenshots?.length ? (
+            <section aria-label="Screenshots" className="mt-10 flex gap-4 overflow-x-auto rounded-[30px] border border-line bg-ink-2 p-4 sm:p-6">
+              {study.screenshots.map((shot) => (
+                <figure key={shot.src} className="shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
+                  <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" className="h-[420px] w-auto rounded-2xl border border-line" />
+                  <figcaption className="mt-2 max-w-[24ch] text-sm text-soft">{shot.caption}</figcaption>
+                </figure>
+              ))}
+            </section>
+          ) : (
+            <>
+              <MockScreen kind={study.mock} className="mt-10 min-h-[340px] rounded-[30px] border border-line" />
+              <p className="mt-3 text-sm text-soft">Illustration, not a product screenshot.</p>
+            </>
+          )}
 
           <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <div className="space-y-12">
@@ -131,6 +144,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   ))}
                 </ul>
               </Reveal>
+              {study.outcome ? (
+                <Reveal as="div">
+                  <h2 className="font-display text-3xl font-semibold tracking-tight">Outcome</h2>
+                  <p className="mt-4 leading-relaxed text-soft">{study.outcome}</p>
+                </Reveal>
+              ) : null}
               <Reveal as="div">
                 <h2 className="font-display text-3xl font-semibold tracking-tight">Key decisions</h2>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -166,11 +185,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   <p className="mt-1 text-sm text-soft">{study.repository.license} licence</p>
                 </div>
               ) : null}
-              <MagneticLink href="/hire-flutter-react-native-developer/#brief" variant="solid" className="w-full">
+              <ButtonLink href="/work-with-me/#brief" variant="solid" className="w-full">
                 Hire me for something similar
-              </MagneticLink>
+              </ButtonLink>
             </aside>
           </div>
+
+          <RelatedReading path={workPath(study.slug)} className="mt-20 max-w-[820px]" />
 
           {related.length ? (
             <section aria-labelledby="related" className="mt-20">

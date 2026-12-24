@@ -8,16 +8,16 @@ const coreCaseStudies: readonly CaseStudy[] = [
     title: "Mobile payments platform",
     domain: "FinTech",
     metaDescription:
-      "How I architected a Flutter payments wallet with NFC tap-to-pay, QR payments, end-to-end encryption and a PCI DSS-aligned design. Case study by Anurag Singh.",
+      "How I helped build a Flutter payments wallet with NFC and QR payments and a PCI DSS-aligned design, and proposed its architecture. Case study.",
     summary:
-      "I architected a Flutter wallet with NFC and QR payments, end-to-end encryption and a PCI DSS-aligned design.",
-    role: "Architecture and Flutter lead for the wallet, NFC and QR flows.",
+      "I helped build a Flutter wallet with NFC and QR payments and a PCI DSS-aligned design, and proposed its architecture.",
+    role: "Proposed the application structure and architecture approach, reviewed by a manager and the CTO, and built Flutter features.",
     stack: ["Flutter", "NFC", "QR", "Encryption"],
     mock: "payments",
     featured: true,
     page: {
       overview:
-        "The mobile payments platform is a Flutter digital wallet that lets customers pay by tapping their phone over NFC or by scanning a QR code. I owned its architecture, from the first structure proposal I reviewed with the engineering leadership through to the payment flows that went into production.",
+        "The mobile payments platform is a Flutter digital wallet that lets customers pay by tapping their phone over NFC or by scanning a QR code. I proposed its application structure and architecture approach, which a manager and the CTO reviewed, and worked hands-on on the payment flows that went into production.",
       challenge:
         "Payments leave no room for ambiguity. Every transaction has to be fast at the counter, safe on a device the company doesn't control, and traceable when something fails. The wallet needed two payment methods that behave very differently on Android and iOS, plus a security model strict enough to align with PCI DSS, the card industry's data security standard.",
       approach: [
@@ -82,7 +82,7 @@ const coreCaseStudies: readonly CaseStudy[] = [
       "How I built native Android sensor modules and offline-first sync for a HealthTech patient-monitoring app, bridged into Flutter. Case study by Anurag Singh.",
     summary:
       "Native Android background-sensor modules with offline-first sync, bridged into Flutter through Pigeon.",
-    role: "Native Android sensor modules, offline sync and the Flutter bridge.",
+    role: "Individual mobile developer: native Android (Kotlin) features, offline sync and the Flutter bridge.",
     stack: ["Flutter", "Kotlin", "Pigeon", "Offline-first"],
     mock: "vitals",
     page: {
@@ -110,25 +110,24 @@ const coreCaseStudies: readonly CaseStudy[] = [
   },
   {
     id: "oms",
-    slug: "ibm-sterling-oms-order-management",
-    title: "Order management on IBM Sterling OMS",
+    slug: "enterprise-order-management-oms",
+    title: "Enterprise order management (OMS)",
     domain: "Enterprise supply chain",
     metaDescription:
-      "How I lead enterprise order management on IBM Sterling OMS: inventory search, shipment workflows and the apps around them. Case study by Anurag Singh.",
+      "How I lead delivery on an enterprise order management system: inventory and order workflows, and the mobile and web apps around them. Case study.",
     summary:
-      "Inventory search, shipment lifecycle workflows and integrations, alongside the mobile and web apps around them.",
+      "Inventory and order workflows for an enterprise supply chain, alongside the mobile and web apps around them.",
     role: "Module lead across the mobile, web, QA and design workstreams.",
-    stack: ["IBM Sterling OMS", "React", "TypeScript"],
+    stack: ["OMS", "SCM", "Flutter", "Kotlin", "Swift"],
     mock: "shipment",
     page: {
       overview:
-        "I lead a module of enterprise supply-chain work built on IBM Sterling Order Management System (OMS), the platform large retailers use to track inventory and orders across warehouses, stores and carriers. My work covers inventory search, shipment lifecycle workflows and integration improvements, alongside the mobile and web applications that sit on top of them.",
+        "I lead a module of enterprise supply-chain work around an Order Management System (OMS), the kind of platform retailers use to track inventory and orders across warehouses, stores and carriers. The module covers inventory and order workflows, alongside the mobile and web applications that sit on top of them.",
       challenge:
         "Order management touches every part of a retail business. An order moves through inventory checks, allocation, picking, shipping and delivery, and each step can involve a different system. Changes have to be planned across mobile, web, QA and design together, because a gap in any one of them shows up as a stuck order.",
       approach: [
         "Turned client requirement workshops into module plans, estimates and sprint work for a 13-person team of mobile and web developers, QA engineers and designers.",
-        "Worked on inventory search and shipment lifecycle workflows, the states an order passes through from allocation to delivery.",
-        "Reviewed implementation approaches and code, and resolved integration dependencies between the mobile, web and OMS workstreams.",
+        "Reviewed implementation approaches and code across the native Android (Kotlin), native iOS (Swift) and Flutter workstreams, and resolved cross-team integration dependencies.",
         "Coordinated defect analysis, QA validation and release readiness across mobile and web.",
       ],
       decisions: [
@@ -149,15 +148,15 @@ const coreCaseStudies: readonly CaseStudy[] = [
     title: "Real-time social app",
     domain: "Consumer",
     metaDescription:
-      "How I designed a real-time social app on Firebase, with Firestore, Realtime Database, Cloud Functions and a React web client. Case study by Anurag Singh.",
+      "How I built a real-time social app on Firebase, with Firestore, Realtime Database, Cloud Functions and a React web client. Case study by Anurag Singh.",
     summary:
-      "Designed the Firebase backend with Firestore, Realtime Database and Cloud Functions, plus a React web client.",
-    role: "Firebase backend design and the React web client.",
+      "Built the Firebase backend with Firestore, Realtime Database and Cloud Functions, plus a React web client.",
+    role: "Firebase backend and the React web client.",
     stack: ["Firebase", "Cloud Functions", "React"],
     mock: "feed",
     page: {
       overview:
-        "This consumer social app updates in real time as people post, react and message. I designed its Firebase backend, combining Cloud Firestore, the Realtime Database and Cloud Functions, and built the React web client that runs alongside the mobile app.",
+        "This consumer social app updates in real time as people post, react and message. I built its Firebase backend, combining Cloud Firestore, the Realtime Database and Cloud Functions, and built the React web client that runs alongside the mobile app.",
       challenge:
         "Social features feel broken if they lag. Feeds, reactions and presence need to update instantly for everyone, while costs and security rules have to stay under control as usage grows. Each Firebase database is good at different things, so the data model had to put each kind of data in the right place.",
       approach: [
@@ -233,7 +232,7 @@ const ORDER = [
   "school",
   "monitoring",
   "kiosk",
-  "chapter-accounting",
+  "membership-accounting",
   "salon",
   "ai-crm",
   "oms",
@@ -264,11 +263,11 @@ const SEO_TITLES: Record<(typeof ORDER)[number], string> = {
   fleet: "Flutter Fleet App with Background GPS",
   school: "Flutter School App with Role Permissions",
   monitoring: "HealthTech Monitoring App, Offline Sync",
-  kiosk: "Flutter Self-Service Kiosk for Duty-Free",
-  "chapter-accounting": "Flutter and Laravel Accounting App",
-  salon: "Salon Booking and POS: Flutter and React",
+  kiosk: "Flutter Self-Service Kiosk, Travel Retail",
+  "membership-accounting": "Flutter and Laravel Accounting App",
+  salon: "Beauty Booking and POS: Flutter and React",
   "ai-crm": "AI Social Listening CRM: NestJS, FastAPI",
-  oms: "IBM Sterling OMS Order Management",
+  oms: "Enterprise Order Management (OMS) Delivery",
   social: "Real-Time Social App on Firebase",
 };
 

@@ -20,6 +20,10 @@ export type CaseStudy = {
   stack: readonly string[];
   mock: MockKind;
   featured?: boolean;
+  /** Real screenshots only, stored under public/work/<slug>/. Leave empty until the owner supplies NDA-safe images. */
+  screenshots?: readonly { src: `/work/${string}`; alt: string; caption: string; width: number; height: number }[];
+  /** A result the owner can stand behind. Rendered only when present; never estimate or invent one. */
+  outcome?: string;
   /** Public source code, for open-source work. Rendered as a link and as SoftwareSourceCode. */
   repository?: { url: string; license: string; languages: readonly string[] };
   /** Long-form case page content. Facts only: no client names, no metrics. */
@@ -37,7 +41,7 @@ export type Launch = {
   summary: string;
   links: readonly ExternalLink[];
   /** Shown instead of links when the work can't be linked. */
-  status?: "Under NDA" | "Private repository";
+  status?: "Under NDA" | "Private repository" | "Client name withheld";
 };
 
 export type SkillGroup = {
@@ -59,7 +63,12 @@ export type Role = {
   company: string;
   location: string;
   current?: boolean;
+  /** ISO year-month, for structured data. */
+  start: string;
+  end?: string;
   highlights: readonly string[];
+  /** Skills and domains named in this role's resume entry. Nothing else. */
+  skills: readonly string[];
 };
 
 export type SideRole = {

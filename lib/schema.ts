@@ -1,13 +1,12 @@
 import { blogPosts } from "@/content/blog";
-import { education } from "@/content/experience";
+import { education, roles } from "@/content/experience";
 import { faqs } from "@/content/faq";
-import { launches } from "@/content/launches";
 import { hiringProfiles, photo, profile, site } from "@/content/profile";
 import { caseStudies } from "@/content/work";
 import { hire } from "@/content/hire";
 import type { Topic } from "@/content/topics";
 import type { BlogPost, CaseStudy } from "@/content/types";
-import { blogIndexUrl, blogUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
+import { blogIndexUrl, blogUrl, experienceUrl, topicUrl, workIndexUrl, workUrl } from "@/lib/routes";
 
 const PERSON_ID = `${site.url}/#person`;
 const WEBSITE_ID = `${site.url}/#website`;
@@ -70,7 +69,7 @@ export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "ho
     url: site.url,
     name: site.name,
     description: site.description,
-    inLanguage: "en",
+    inLanguage: "en-IN",
     publisher: { "@id": PERSON_ID },
   };
 
@@ -82,7 +81,7 @@ export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "ho
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
     dateModified: site.lastUpdated,
-    inLanguage: "en",
+    inLanguage: "en-IN",
     hasPart: [
       {
         "@type": "ItemList",
@@ -101,25 +100,6 @@ export function buildSchemaGraph({ part = "all" }: { part?: "all" | "site" | "ho
             creator: { "@id": PERSON_ID },
           },
         })),
-      },
-      {
-        "@type": "ItemList",
-        name: "Published client apps",
-        itemListElement: launches
-          .filter((l) => l.links.some((x) => x.href.includes("play.google.com")))
-          .map((l, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": "MobileApplication",
-              name: l.name,
-              description: l.summary,
-              operatingSystem: "Android",
-              applicationCategory: "BusinessApplication",
-              url: l.links.find((x) => x.href.includes("play.google.com"))?.href,
-              creator: { "@id": PERSON_ID },
-            },
-          })),
       },
     ],
   };
@@ -160,7 +140,7 @@ export function buildCaseStudySchema(study: import("@/content/types").CaseStudy)
         url,
         mainEntityOfPage: url,
         image: `${site.url}/og/work-${study.slug}.jpg`,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         datePublished: site.lastUpdated,
         dateModified: site.lastUpdated,
         author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: site.url, image: `${site.url}${photo.src}` },
@@ -211,7 +191,7 @@ export function buildWorkIndexSchema() {
         about: { "@id": PERSON_ID },
         author: { "@id": PERSON_ID },
         dateModified: site.lastUpdated,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         mainEntity: {
           "@type": "ItemList",
           itemListElement: caseStudies.map((c, i) => ({
@@ -247,7 +227,7 @@ export function buildBlogPostSchema(post: BlogPost) {
         url,
         mainEntityOfPage: url,
         image: `${site.url}/og/blog-${post.slug}.jpg`,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         datePublished: post.publishedAt,
         dateModified: post.publishedAt,
         author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: site.url, image: `${site.url}${photo.src}` },
@@ -282,7 +262,7 @@ export function buildBlogIndexSchema() {
         about: { "@id": PERSON_ID },
         author: { "@id": PERSON_ID },
         dateModified: site.lastUpdated,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         mainEntity: {
           "@type": "ItemList",
           itemListElement: blogPosts.map((p, i) => ({
@@ -320,7 +300,7 @@ export function buildTopicSchema(topic: Topic, studies: readonly CaseStudy[]) {
         about: { "@id": PERSON_ID },
         author: { "@id": PERSON_ID },
         dateModified: site.lastUpdated,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         hasPart: {
           "@type": "ItemList",
           name: `${topic.h1}: case studies`,
@@ -362,7 +342,7 @@ export function buildHireSchema() {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         dateModified: site.lastUpdated,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         mainEntity: { "@id": `${url}#services` },
       },
       {
@@ -391,6 +371,47 @@ export function buildHireSchema() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
           { "@type": "ListItem", position: 2, name: "Hire me", item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** WebPage + ItemList of employment roles + BreadcrumbList for the experience page. */
+export function buildExperienceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${experienceUrl}#page`,
+        url: experienceUrl,
+        name: `Experience of ${profile.name}`,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        dateModified: site.lastUpdated,
+        inLanguage: "en-IN",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: roles.map((r, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: `${r.title}, ${r.company}`,
+            item: {
+              "@type": "Role",
+              roleName: r.title,
+              startDate: r.start,
+              ...(r.end ? { endDate: r.end } : {}),
+              description: r.highlights.join(" "),
+            },
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Experience", item: experienceUrl },
         ],
       },
     ],

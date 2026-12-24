@@ -4,27 +4,33 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     id: "mobile",
     title: "Mobile",
-    summary: "Native Android and iOS, plus cross-platform Flutter and React Native: the right tool for each app.",
-    items: ["Kotlin", "Jetpack Compose", "Android XML", "Swift", "SwiftUI", "UIKit", "Flutter", "Dart", "React Native (Expo)", "Platform channels", "MVVM", "Firebase", "FCM", "Crashlytics"],
+    summary: "Flutter is my strongest cross-platform stack, alongside hands-on native Android and iOS. React Native is working knowledge.",
+    items: ["Flutter", "Dart", "Flutter platform channels", "Kotlin", "Jetpack Compose", "Android XML", "Swift", "SwiftUI", "UIKit", "Android Studio", "Xcode", "React Native (working knowledge)"],
+  },
+  {
+    id: "architecture",
+    title: "Architecture and quality",
+    summary: "How a module stays maintainable as a team grows around it.",
+    items: ["Clean Architecture", "MVVM", "State management", "Modular design", "Code review", "Unit and widget tests", "Git", "GitHub Actions", "Fastlane", "CI/CD", "Release management"],
   },
   {
     id: "web",
-    title: "Web and API",
-    summary: "Front ends that share a design system, APIs that stay documented.",
-    items: ["React", "Next.js", "TypeScript", "Node.js", "Express", "PHP / Laravel", "PostgreSQL", "REST APIs"],
+    title: "Web, API and cloud",
+    summary: "Front ends and the services behind them, with Firebase for mobile back ends.",
+    items: ["React", "Next.js", "TypeScript", "Node.js", "Express", "PHP / Laravel", "PostgreSQL", "REST APIs", "Amazon API Gateway", "AWS Lambda", "Amazon CloudWatch", "SFCC OCAPI/SCAPI", "Firebase Auth", "Firestore", "Realtime Database", "FCM", "Crashlytics"],
   },
   {
     id: "delivery",
-    title: "Delivery",
-    summary: "The shell that keeps a team moving.",
-    items: ["Clean Architecture", "Code review", "Unit and widget tests", "GitHub Actions", "Fastlane", "Play Store releases", "App Store releases", "Agile sprints", "Estimation"],
+    title: "Delivery and domains",
+    summary: "Running a multidisciplinary team, in the domains I have shipped in.",
+    items: ["Requirements workshops", "Solution design", "Estimation", "Resource allocation", "Agile sprints", "Stakeholder communication", "Order management (OMS)", "Supply chain (SCM)", "FinTech", "HealthTech", "E-commerce"],
   },
 ];
 
 export const processSteps: readonly ProcessStep[] = [
   { title: "Listen", detail: "Run client requirement workshops and write down what the business actually needs." },
   { title: "Plan", detail: "Turn requirements into module plans, estimates, resourcing and sprint work." },
-  { title: "Build and review", detail: "Pair on tricky features, review every pull request, untangle cross-team dependencies." },
+  { title: "Build and review", detail: "Review implementation approaches and code, contribute to selected features, resolve cross-team dependencies." },
   { title: "Test", detail: "Work defects through with QA until the release candidate is clean." },
-  { title: "Ship", detail: "Coordinate Google Play and App Store releases and stay close for the first days live." },
+  { title: "Ship", detail: "Coordinate release readiness across mobile and web, and stay close for the first days live." },
 ];

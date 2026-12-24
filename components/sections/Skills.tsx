@@ -5,7 +5,6 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { topics } from "@/content/topics";
 import { topicPath } from "@/lib/routes";
 import { skillGroups } from "@/content/skills";
-import styles from "./skills.module.css";
 
 export function Skills() {
   return (
@@ -14,20 +13,20 @@ export function Skills() {
         <SectionHeader
           id="skills-title"
           eyebrow="Skills"
-          title="Left claw, right claw, and the shell."
+          title="The stack, and the habits that ship it."
           intro="Hands-on across the stack, with the delivery habits that keep a 13-person team shipping."
         />
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.id} delay={i * 0.12} className={styles.border} >
-              <div className="flex h-full flex-col gap-3.5 rounded-[26px] bg-card p-7 sm:p-8">
+            <Reveal key={group.id} delay={i * 0.08} className="h-full">
+              <div className="flex h-full flex-col gap-3.5 rounded-[26px] border border-line bg-card p-7 sm:p-8">
                 <h3 className="font-display text-3xl font-semibold tracking-tight">{group.title}</h3>
                 <p className="text-base text-soft">{group.summary}</p>
                 <ul className="mt-1.5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-line bg-cream/5 px-3.5 py-1.5 text-[15px] font-semibold transition hover:-translate-y-0.5 hover:bg-coral hover:text-ink"
+                      className="rounded-full border border-line bg-cream/5 px-3.5 py-1.5 text-[15px] font-semibold transition hover:border-coral/50"
                     >
                       {item}
                     </li>

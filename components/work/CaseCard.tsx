@@ -31,8 +31,8 @@ export function CaseCard({
       <div
         onPointerMove={onMove}
         className={cn(
-          "group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-line bg-card focus-within:border-coral transition-[border-color,transform] duration-500 hover:-translate-y-1.5 hover:border-coral/45",
-          "before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,0%),rgb(255_106_77/0.14),transparent_60%)] before:opacity-0 before:transition-opacity before:duration-500 hover:before:opacity-100",
+          "group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-line bg-card has-[:focus-visible]:border-coral has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-coral transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-coral/45",
+          "before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,0%),rgb(194_56_26/0.14),transparent_60%)] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100",
           wide && "md:flex-row",
         )}
       >
@@ -53,10 +53,16 @@ export function CaseCard({
               <Chip key={t}>{t}</Chip>
             ))}
           </div>
-          <p className="mt-auto border-t border-line pt-4 text-[15px] text-soft">
-            <strong className="font-semibold text-coral">My role: </strong>
-            {study.role}
-          </p>
+          <div className="mt-auto space-y-1.5 border-t border-line pt-4 text-[15px] text-soft">
+            <p>
+              <strong className="font-semibold text-coral">My role: </strong>
+              {study.role}
+            </p>
+            <p>
+              <strong className="font-semibold text-coral">Key decision: </strong>
+              {study.page.decisions[0].title}
+            </p>
+          </div>
           <span className="text-[15px] font-semibold text-cream transition-colors group-hover:text-coral" aria-hidden>
             Read the case study
           </span>

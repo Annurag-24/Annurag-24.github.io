@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CursorRing } from "@/components/chrome/CursorRing";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Container } from "@/components/ui/Container";
@@ -11,9 +10,9 @@ import { ogImage } from "@/lib/og";
 import { WORK_INDEX_PATH } from "@/lib/routes";
 import { buildWorkIndexSchema, serializeJsonLd } from "@/lib/schema";
 
-const TITLE = "Case Studies: Mobile Apps, Flutter, React Native";
+const TITLE = "Mobile Case Studies: Flutter, Android, iOS";
 const DESCRIPTION =
-  "Case studies of apps I've architected and built: FinTech, mobility, HR tech, EdTech, travel retail and SaaS, in native Android and iOS, Flutter, React Native, React and Node.js.";
+  "Case studies of apps I've built and led: FinTech, mobility, HR tech, EdTech, travel retail and SaaS, mostly in Flutter and native Android and iOS, plus React.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -35,9 +34,8 @@ export default function WorkIndexPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildWorkIndexSchema()) }} />
-      <CursorRing />
       <Header />
-      <main className="pt-28 pb-10">
+      <main id="main" className="pt-28 pb-10">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
             <ol className="flex flex-wrap items-center gap-2">
@@ -53,11 +51,12 @@ export default function WorkIndexPage() {
               Case studies
             </h1>
             <p className="mt-6 text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-soft">
-              Apps I&apos;ve architected, built and led across FinTech, mobility, HR tech, EdTech, travel retail and SaaS: Flutter and
-              React Native on mobile, React on the web, and Node.js, NestJS, Django and Laravel behind them. Client and employer names
+              Apps I&apos;ve built, reviewed and led across FinTech, mobility, HR tech, EdTech, travel retail and SaaS: Flutter and
+              native Android and iOS on mobile, React on the web, and Node.js, NestJS, Django and Laravel behind them. Client and employer names
               stay private.
             </p>
           </header>
+          <h2 className="sr-only">All case studies</h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {caseStudies.map((study, i) => (
               <CaseCard key={study.id} study={study} delay={i % 2 ? 0.1 : 0} wide={false} />

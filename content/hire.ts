@@ -1,28 +1,29 @@
 import type { Faq } from "./types";
 
 /**
- * The "hire me" page. Owner decisions: available for new projects (never the word
- * "freelance"), no rates or prices anywhere, contact by email, WhatsApp or the inquiry form.
+ * The secondary "work with me" page for selected projects. Primary identity is the
+ * senior role, so this page says so. Owner decisions: never the word "freelance", no
+ * rates or prices anywhere, contact by email, WhatsApp or the inquiry form.
  * First person, no client names, no metrics.
  */
 export const hire = {
-  slug: "hire-flutter-react-native-developer",
+  slug: "work-with-me",
   /** ≤ 45 characters before the " | Anurag Singh" suffix. */
-  title: "Hire a Mobile App Developer, Mumbai",
-  h1: "Hire a mobile app developer: Android, iOS, Flutter and React Native",
+  title: "Work With Me: Mobile and Web Projects",
+  h1: "Selected mobile and web engineering projects",
   /** 150-160 characters. */
   description:
-    "Hire Anurag Singh, a mobile app developer in Mumbai for native Android, iOS, Flutter and React Native, fixed-scope or hourly. Remote worldwide. Send your brief.",
+    "Alongside my role as a Senior Software Engineer, I take on a few mobile and web projects: Flutter, native Android and iOS apps, and the APIs behind them.",
   intro:
-    "I'm Anurag Singh, a mobile app developer based in Mumbai, India. I build native Android in Kotlin, native iOS in Swift, and cross-platform apps in Flutter and React Native, plus the backend behind them. Startups, small and mid-size companies and agencies hire me to build new apps, take over existing ones, and add the backend and admin panel behind them, on a project or hourly basis, remotely or on-site in Mumbai.",
+    "I'm Anurag Singh, a Senior Software Engineer (Module Lead) based in Mumbai, India. My full-time work is leading mobile and web engineering; alongside it I take on a small number of selected projects: Flutter, native Android and native iOS apps, plus the API and admin panel behind them. Startups, small and mid-size companies and agencies work with me on a project or hourly basis, remotely or on-site in Mumbai.",
   services: [
     {
       title: "Build a new app",
-      body: "An MVP or a full product as a native Android or iOS app, or in Flutter or React Native, with the API and admin panel it needs, published to the Play Store and the App Store under your developer account.",
+      body: "An MVP or a full product as a Flutter app or a native Android or iOS app, with the API and admin panel it needs, published to the Play Store and the App Store under your developer account.",
     },
     {
       title: "Take over or rescue an existing app",
-      body: "A native Android, native iOS, Flutter or React Native codebase another developer left behind: I stabilise it, fix crashes, update packages and SDKs, and keep shipping features.",
+      body: "A Flutter, native Android or native iOS codebase another developer left behind: I stabilise it, fix crashes, update packages and SDKs, and keep shipping features.",
     },
     {
       title: "Add a feature to your app",
@@ -69,6 +70,16 @@ export const hire = {
     "Documentation and a handover, so another developer can continue the work.",
   ],
   faqs: [
+    {
+      question: "Are you available full-time?",
+      answer:
+        "I'm in a full-time senior role today and take on a limited number of projects alongside it. If you are hiring for a senior engineering or technical leadership position, the contact section on the home page is the right place.",
+    },
+    {
+      question: "Do you build in React Native?",
+      answer:
+        "I have working knowledge of React Native and use it where a team already builds in React. Flutter is my strongest cross-platform framework, and I also work natively in Kotlin and Swift.",
+    },
     {
       question: "How much does it cost to hire you?",
       answer:

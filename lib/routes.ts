@@ -20,3 +20,6 @@ export const blogUrl = (slug: string) => `${site.url}${blogPath(slug)}`;
 /** The index of every blog post. */
 export const BLOG_INDEX_PATH = "/blog/";
 export const blogIndexUrl = `${site.url}${BLOG_INDEX_PATH}`;
+
+export const EXPERIENCE_PATH = "/experience/";
+export const experienceUrl = `${site.url}${EXPERIENCE_PATH}`;

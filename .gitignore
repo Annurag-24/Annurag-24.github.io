@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private test data (forbidden client names); see tests/helpers/forbidden.ts
+/tests/fixtures/*.local.json

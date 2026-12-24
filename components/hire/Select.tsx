@@ -99,10 +99,10 @@ export function Select({
         className={cn(
           "mt-2 flex min-h-[50px] w-full items-center justify-between gap-3 rounded-2xl border bg-ink px-4 py-3 text-left transition-colors",
           open ? "border-coral" : "border-line hover:border-cream/40",
-          "focus-visible:border-coral focus-visible:outline-none",
+          "focus-visible:border-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/30",
         )}
       >
-        <span id={`${id}-value`} className={value ? "text-cream" : "text-soft/80"}>
+        <span id={`${id}-value`} className={value ? "text-cream" : "text-soft"}>
           {value || placeholder}
         </span>
         <svg
@@ -126,7 +126,7 @@ export function Select({
           aria-labelledby={`${id}-label`}
           aria-activedescendant={`${id}-opt-${active}`}
           onKeyDown={onListKey}
-          className="absolute inset-x-0 top-full z-30 mt-2 max-h-[23rem] overflow-auto rounded-2xl border border-line bg-card p-1.5 shadow-[0_24px_60px_-20px_#000] focus:outline-none"
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-[23rem] overflow-auto rounded-2xl border border-line bg-card p-1.5 shadow-[0_24px_60px_-20px_rgb(23_24_29/0.3)] focus:outline-none"
         >
           {options.map((o, i) => {
             const selected = o === value;

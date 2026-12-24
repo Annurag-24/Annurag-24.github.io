@@ -15,7 +15,7 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
       "How I built a digital gold platform: a Django API with KYC and idempotent payments, a Flutter investing app and a React operations console. By Anurag Singh.",
     summary:
       "I built a vault-backed digital gold platform: a Django API, a Flutter investing app and a role-based React operations console.",
-    role: "Architecture and full-stack build: API, mobile app and operations console.",
+    role: "Full-stack development: API, mobile app and operations console.",
     stack: ["Django REST", "Flutter", "React", "Razorpay"],
     mock: "chart",
     page: {
@@ -50,7 +50,7 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
       "How I built a carpooling platform: a NestJS and PostGIS API, an OpenAPI-generated client, a React admin and a Flutter rider and driver app. By Anurag Singh.",
     summary:
       "I built a carpooling platform end to end: a NestJS API on PostGIS, a React admin and a Flutter app for passengers and drivers.",
-    role: "Architecture and full-stack build across API, admin and mobile.",
+    role: "Full-stack development across API, admin and mobile.",
     stack: ["NestJS", "PostGIS", "Flutter", "React", "OpenAPI"],
     mock: "route",
     page: {
@@ -82,21 +82,21 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
     title: "B2B ordering on React and React Native",
     domain: "B2B commerce",
     metaDescription:
-      "How I built a B2B fabric ordering product as one monorepo: a React 19 web app and an Expo React Native app sharing logic, types and UI. By Anurag Singh.",
+      "How I built a B2B ordering product as one monorepo: a React 19 web app and an Expo React Native app sharing logic, types and UI. By Anurag Singh.",
     summary:
       "I built a B2B ordering product as one pnpm monorepo, with a React web app and an Expo app sharing business logic, types and UI.",
-    role: "Monorepo architecture and development of the web and mobile apps.",
+    role: "Development of the web and mobile apps in a shared monorepo.",
     stack: ["React Native", "Expo", "React", "TypeScript", "Turborepo"],
     mock: "swatches",
     page: {
       overview:
-        "This product lets business customers of a textile manufacturer browse fabrics, build lists, place quick orders and track them, on the web and on their phones. I set it up as one pnpm and Turborepo monorepo with a React 19 web app and an Expo React Native app that share the same business logic.",
+        "This product lets business customers of a manufacturer browse products, build lists, place quick orders and track them, on the web and on their phones. I set it up as one pnpm and Turborepo monorepo with a React 19 web app and an Expo React Native app that share the same business logic.",
       challenge:
         "Two apps for one business usually means two copies of the same rules: pricing, validation, order states and API calls. They drift, and customers get different answers on web and mobile. The goal was both apps without paying for every feature twice.",
       approach: [
         "Created shared packages for business logic, types and utilities, cross-platform UI primitives, and common ESLint and TypeScript config.",
         "Built the web app with React 19, Vite, Tailwind CSS and shadcn/ui, using AG Grid for the dense data views business buyers work in.",
-        "Built the mobile app with Expo Router: fabric catalogue and viewer, quick order, lists, orders, addresses, payment methods and company details.",
+        "Built the mobile app with Expo Router: product catalogue and viewer, quick order, lists, orders, addresses, payment methods and company details.",
         "Shared data access and form validation through TanStack Query, React Hook Form and Zod, with Zustand for app state, so both apps behave the same way.",
       ],
       decisions: [
@@ -120,7 +120,7 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
       "How I built a multi-tenant attendance SaaS with face recognition and geo-fencing: an Express and Prisma API, a React admin and a Flutter app. By Anurag Singh.",
     summary:
       "I built a SaaS that verifies attendance with face recognition inside a geo-fence, with an Express API, a React admin and a Flutter app.",
-    role: "Architecture and full-stack build across API, web and mobile.",
+    role: "Full-stack development across API, web and mobile.",
     stack: ["Node.js", "Prisma", "AWS Rekognition", "Flutter", "React"],
     mock: "kyc",
     page: {
@@ -155,7 +155,7 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
       "How I built a Flutter fleet app for trip requests, OTP authorisation, manager approvals and background GPS, built with Riverpod and GoRouter. By Anurag Singh.",
     summary:
       "I built a Flutter app that takes a fleet trip from request to OTP authorisation, background GPS tracking and close-out.",
-    role: "Architecture and Flutter development of the driver and approver app.",
+    role: "Flutter development of the driver and approver app.",
     stack: ["Flutter", "Riverpod", "GoRouter", "Django REST"],
     mock: "route",
     page: {
@@ -190,12 +190,12 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
       "How I built one Flutter app for both teachers and students, with server-issued permissions, Clean Architecture, Riverpod and offline caching. By Anurag Singh.",
     summary:
       "I built one Flutter app for both teachers and students, where everything a user sees comes from server-issued permissions.",
-    role: "Architecture and Flutter development.",
+    role: "Flutter development.",
     stack: ["Flutter", "Riverpod", "GoRouter", "Hive", "freezed"],
     mock: "feed",
     page: {
       overview:
-        "This education platform gives teachers and students one Flutter app instead of two. What each person can see and do comes from the permission set the server issues at login. I designed the architecture and built the app.",
+        "This education platform gives teachers and students one Flutter app instead of two. What each person can see and do comes from the permission set the server issues at login. I built the app.",
       challenge:
         "Schools often want separate teacher and student apps, but two apps mean two codebases, two releases and features that drift. One app usually ends up full of role checks scattered across screens. The goal was one codebase with no duplicate routers and no teacher-or-student checks sprinkled through the UI.",
       approach: [
@@ -218,26 +218,26 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
   },
   {
     id: "kiosk",
-    slug: "flutter-airport-duty-free-kiosk-app",
-    title: "Duty-free self-service kiosk",
+    slug: "flutter-travel-retail-kiosk-app",
+    title: "Travel retail self-service kiosk",
     domain: "Travel retail",
     metaDescription:
-      "How I built a Flutter self-service kiosk for airport duty-free shopping: document scans, allowance limits, card payments and printed receipts. By Anurag Singh.",
+      "How I built a Flutter self-service kiosk for travel retail: document scans, purchase limits, card payments and printed receipts. By Anurag Singh.",
     summary:
-      "I built a Flutter kiosk where travellers scan their documents, shop within their duty-free allowance, pay and get a printed receipt.",
+      "I built a Flutter kiosk where travellers scan their documents, shop within their purchase limits, pay and get a printed receipt.",
     role: "Flutter kiosk app and hardware integration.",
     stack: ["Flutter", "Kiosk mode", "Serial devices", "POS payments"],
     mock: "kyc",
     page: {
       overview:
-        "This self-service kiosk lets travellers at an airport duty-free store shop without queuing at a counter. They scan their passport and boarding pass, browse products, see their remaining duty-free allowance, pay on the card terminal and collect a printed receipt. I built the Flutter app and its integration with the store's middleware and hardware.",
+        "This self-service kiosk lets travellers in a travel retail store shop without queuing at a counter. They scan their travel documents, browse products, see their remaining purchase limit, pay on the card terminal and collect a printed receipt. I built the Flutter app and its integration with the store's middleware and hardware.",
       challenge:
-        "A kiosk is used by a stranger in a hurry, then by the next one, with nobody watching. It must never let anyone leave the app, must enforce customs allowances correctly, and must talk to real hardware: scanners, a payment terminal and a thermal printer. Then it has to reset cleanly for the next traveller.",
+        "A kiosk is used by a stranger in a hurry, then by the next one, with nobody watching. It must never let anyone leave the app, must enforce purchase limits correctly, and must talk to real hardware: scanners, a payment terminal and a thermal printer. Then it has to reset cleanly for the next traveller.",
       approach: [
         "Locked the app in kiosk mode on Android tablets and Windows, and returned it to the welcome screen automatically after every order.",
-        "Validated each traveller's passport and boarding pass through the middleware API, which returns their allowance and purchase limits.",
-        "Synced products, prices, offers and allowances at startup, and showed discounts and the remaining allowance in real time as the cart changed.",
-        "Integrated card and UPI payment on a POS terminal, thermal receipt printing, serial-port devices and camera scanning, in English and Hindi.",
+        "Validated each traveller's documents through the middleware API, which returns their purchase limits.",
+        "Synced products, prices, offers and limits at startup, and showed discounts and the remaining limit in real time as the cart changed.",
+        "Integrated card and wallet payment on a POS terminal, thermal receipt printing, serial-port devices and camera scanning, with a multi-language interface.",
       ],
       decisions: [
         {
@@ -252,20 +252,20 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
     },
   },
   {
-    id: "chapter-accounting",
-    slug: "flutter-laravel-chapter-accounting-app",
-    title: "Chapter accounting app",
+    id: "membership-accounting",
+    slug: "flutter-laravel-membership-accounting-app",
+    title: "Membership accounting app",
     domain: "Membership organisations",
     metaDescription:
-      "How I built a mobile-first accounting app for chapter treasurers of a business networking group, with Flutter, Riverpod, Hive and Laravel. By Anurag Singh.",
+      "How I built a mobile-first accounting app for volunteer treasurers of a membership organisation, with Flutter, Riverpod, Hive and Laravel. By Anurag Singh.",
     summary:
-      "I built a mobile-first accounting app for chapter treasurers of a business networking organisation, in Flutter on a Laravel API.",
+      "I built a mobile-first accounting app for volunteer treasurers of a membership organisation, in Flutter on a Laravel API.",
     role: "Mobile app and Laravel API, from screen map and API contract to release.",
     stack: ["Flutter", "Riverpod", "Hive", "Laravel"],
     mock: "chart",
     page: {
       overview:
-        "Chapters of a business networking organisation collect member fees, pay for meetings and venues, and report back to members, and the treasurer usually does it in spreadsheets. I built a mobile-first accounting app for that job: Flutter with Riverpod, GoRouter, Dio and Hive on the phone, and a Laravel API with Sanctum and MySQL behind it.",
+        "Local groups of a membership organisation collect member fees, pay for meetings and venues, and report back to members, and the treasurer usually does it in spreadsheets. I built a mobile-first accounting app for that job: Flutter with Riverpod, GoRouter, Dio and Hive on the phone, and a Laravel API with Sanctum and MySQL behind it.",
       challenge:
         "A treasurer is a volunteer with a day job, not an accountant. Recording payments, expenses, meetings and the ledger had to be quick on a phone, the president and members needed the right view of the numbers, and financial data had to stay protected on a device that holds everything else too.",
       approach: [
@@ -289,24 +289,24 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
   {
     id: "salon",
     slug: "salon-booking-platform-flutter-react",
-    title: "Salon chain booking and POS platform",
+    title: "Beauty services booking and POS platform",
     domain: "Beauty and wellness",
     metaDescription:
-      "How I built a salon chain platform: Flutter customer and staff apps and a React web app with booking, POS and franchise tools, on a PHP API. By Anurag Singh.",
+      "How I built a beauty services platform: Flutter customer and staff apps and a React web app with booking, POS and branch tools, on a PHP API. By Anurag Singh.",
     summary:
-      "I built a salon chain's platform: Flutter apps for customers and staff, and a React web app with booking, POS and franchise tools.",
+      "I built a beauty services booking platform: Flutter apps for customers and staff, and a React web app with booking, POS and multi-branch tools.",
     role: "Full-stack development and CI/CD across mobile, web and API.",
     stack: ["Flutter", "React", "PHP", "MySQL", "Firebase"],
     mock: "feed",
     page: {
       overview:
-        "This platform runs a salon chain's customer bookings and day-to-day operations. I built two Flutter apps, one for customers and one for staff, a React and Vite web app, and the PHP API they share, with automated deployment from GitHub Actions.",
+        "This platform runs a beauty services business's customer bookings and day-to-day operations. I built two Flutter apps, one for customers and one for staff, a React and Vite web app, and the PHP API they share, with automated deployment from GitHub Actions.",
       challenge:
-        "A salon chain sells services, products and memberships across branches and franchises. Customers want to find a salon, book a slot and pay; staff need appointments, attendance and chat; the business needs point of sale, offers, VIP plans and franchise management. All of it has to agree on the same bookings and prices.",
+        "A beauty services business sells services, products and memberships across branches. Customers want to find a salon, book a slot and pay; staff need appointments, attendance and chat; the business needs point of sale, offers, VIP plans and multi-branch management. All of it has to agree on the same bookings and prices.",
       approach: [
         "Built the customer app in Flutter for salon search by location, services, offers, cart and checkout, bookings, chat and referrals.",
         "Built a separate staff app for appointments, attendance and chat, so employees see only what they need.",
-        "Built the React web app for customers and admins, including booking, point of sale, franchise, VIP, blog and careers sections.",
+        "Built the React web app for customers and admins, including booking, point of sale, multi-branch, VIP, blog and careers sections.",
         "Set up CI/CD that builds the web app and syncs the API on every push, while keeping server-side configuration out of every sync.",
       ],
       decisions: [
@@ -330,7 +330,7 @@ export const freelanceCaseStudies: readonly CaseStudy[] = [
       "How I built a multi-tenant AI social listening and CRM platform: a NestJS modular monolith, a FastAPI AI service and a React 19 front end. By Anurag Singh.",
     summary:
       "I built a multi-tenant platform for social listening and customer engagement, with a NestJS API, a FastAPI AI service and a React front end.",
-    role: "Architecture and full-stack build.",
+    role: "Full-stack development.",
     stack: ["NestJS", "FastAPI", "React", "Prisma", "Redis"],
     mock: "feed",
     page: {

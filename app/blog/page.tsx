@@ -3,7 +3,6 @@ import Link from "next/link";
 import { blogPosts } from "@/content/blog";
 import { profile, site } from "@/content/profile";
 import { PostCard } from "@/components/blog/PostCard";
-import { CursorRing } from "@/components/chrome/CursorRing";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Container } from "@/components/ui/Container";
@@ -13,7 +12,7 @@ import { buildBlogIndexSchema, serializeJsonLd } from "@/lib/schema";
 
 const TITLE = "Blog: Mobile Development Notes";
 const DESCRIPTION =
-  "Notes on native Android and iOS, Flutter and React Native, written from apps I've actually built: architecture, integrations and process.";
+  "Notes on native Android and iOS, Flutter and cross-platform mobile, written from apps I've actually built: architecture, integrations and process.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -35,9 +34,8 @@ export default function BlogIndexPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBlogIndexSchema()) }} />
-      <CursorRing />
       <Header />
-      <main className="pt-28 pb-10">
+      <main id="main" className="pt-28 pb-10">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
             <ol className="flex flex-wrap items-center gap-2">
@@ -53,10 +51,11 @@ export default function BlogIndexPage() {
               Blog
             </h1>
             <p className="mt-6 text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-soft">
-              Notes on native Android and iOS, Flutter and React Native, written from apps I&apos;ve actually built: architecture
+              Notes on native Android and iOS, Flutter and cross-platform mobile, written from apps I&apos;ve actually built: architecture
               decisions, integrations, and how I run a project.
             </p>
           </header>
+          <h2 className="sr-only">All posts</h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {blogPosts.map((post, i) => (
               <PostCard key={post.id} post={post} delay={i % 2 ? 0.1 : 0} />

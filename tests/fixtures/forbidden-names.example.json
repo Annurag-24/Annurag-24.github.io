@@ -1,0 +1,4 @@
+{
+  "clients": ["ExampleClientName", "ExampleProductName"],
+  "identifiers": ["example sector term", "example-client-domain"]
+}
